@@ -36,7 +36,7 @@ python verify41.py
 python verify41.py --test both --cc clang --build scratch
 ```
 
-The first invocation verifies the arithmetic, all three products and the two stored logs. The second recompiles both C11 programs and repeats the exhaustive enumerations. Use a dedicated scratch directory. Both programs use fixed-size search tables and a single thread. The replay on Windows took about three minutes with a portable Clang toolchain supporting signed and unsigned 128-bit integers. GCC is another option on platforms with these integer types. The `--sysroot` option supports a non-default compiler toolchain.
+The first invocation verifies the arithmetic, all three products and the two paired-search logs. The second recompiles both C11 programs and repeats the exhaustive enumerations. Use a dedicated scratch directory. Both programs use fixed-size search tables and a single thread. The replay on Windows took about three minutes with a portable Clang toolchain supporting signed and unsigned 128-bit integers. GCC is another option on platforms with these integer types. The `--sysroot` option supports a non-default compiler toolchain.
 
 The included `Pronic41.lean` file is standalone in a working Mathlib environment. The local check used Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474` and a direct invocation of the Lean compiler. To reproduce the check in a Lake project, run `lake env lean /absolute/path/to/Pronic41.lean`. It proves all three witnesses satisfy the digit predicate, a lower bound, an affine identity and a four-way restriction on any potential improvement. The complete finite exclusions have not been formalized in Lean.
 
@@ -51,6 +51,10 @@ After the initial ten digits, nine high and twenty low positions remain unfilled
 - **Counts** are compared after each pair. At the ninth level the lift traversal first sees 2,493,698,581 paths, of which 1,246,776,759 satisfy parity. The high-first traversal obtains the latter total directly. Both methods give exactly the same three roots. The additional raw count in the lift log records the location of this filter.
 
 All masks use positions 0 through 40, within 64 bits. The largest low partial root in the lift routine is below 41⁹. Products of the partial roots fit 128 bits. The carry expressions use less than 2⁶⁴, since the low base-41 digit being added is at most 40 and the largest transition to another recursive level has j ≤ 7. In the high-first routine the initial slope is below 1.4·10¹⁶ and the total slope increments for j ≤ 4 are below 10¹¹. The middle-block formula uses |t| < 5·10¹⁵ and has numerator below 20K, within signed 128 bits.
+
+## Independent interval check
+
+A [third computation](results/search41.log) using [search41.c](search41.c) obtains the same least root by a direct interval traversal. It reached the solution after 5,118,353 parent prefixes, 2,825,330,635 cells and 9,498,761,594,870 positions in the allowed residue classes. This search stops after the first successful cell. Use `python verify41.py --test interval --cc clang --build scratch` to repeat it and compare its transcript.
 
 ## Sources and scope
 
