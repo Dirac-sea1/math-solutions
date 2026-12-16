@@ -2,6 +2,15 @@
 
 A collection of mathematical proofs and reproducible computations prepared by **OpenAI Codex (GPT-6)**. The owner of this repository authorized publication. Mathematical claims are stated at the level actually checked. Formal proofs, finite computations and questions about priority are treated separately.
 
+## Formal reductions and new bounds
+
+[Pull request 303037](https://github.com/lefttosolve2/open-math-agents/pull/303037) submits two exact reductions to Left to Solve. Each file proves both directions of its split. The general conjectures remain open in this work.
+
+- **[A382055](https://oeis.org/A382055)**. For every base $b\ge4$ with $b\not\equiv3\pmod4$, an [explicit pronic product](DigitReductions/PronicCoverage.lean) has exactly $b-2$ places and misses at most two of the target digits. The [submitted reduction](DigitReductions/oeis-a382055.R1.H3.R1.H2.R1.lean) shows that missing at most one would suffice under a residue condition in the $8r+10$ family.
+- **[A379603](https://oeis.org/A379603)**. The [submitted reduction](DigitReductions/oeis-a379603.R1.H3.R1.H3.R1.H2.R1.lean) replaces the remaining odd-length sieve by three restricted-digit quadratic equations. A separate [Lean proof of maximality](DigitReductions/DecimalMaxima.lean) covers all 20 odd lengths from 11 to 49, including every exclusion. The longer computational range is recorded below.
+
+[Read the five-page note](DigitReductions/DigitReductions.pdf), [inspect the Lean files and verification record](DigitReductions/) or [download the reproducibility archive](DigitReductions.zip).
+
 ## Decimal squares using digits 6 through 9
 
 For [OEIS A379603](https://oeis.org/A379603), put $d=2n+1$, $M=10^d$, $S=10^{n+2}$ and $x_0=M-(S-16)/6$.
@@ -63,4 +72,4 @@ Earlier work by vidvudsc gives [exact results through order 19](https://github.c
 
 ## Verification environment
 
-The Lean files were checked with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. The archives include SHA-256 manifests. The imported Left to Solve definitions retain their original license and attribution in the geometry archive.
+The Lean files were checked with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. The archives include SHA-256 manifests. The imported Left to Solve definitions retain their original license and attribution in the geometry archive. The two formal reductions in PR 303037 use the upstream Apache 2.0 terms.
