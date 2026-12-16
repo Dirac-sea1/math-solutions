@@ -1,0 +1,101 @@
+{
+  "pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/303037",
+  "url": "https://github.com/Dirac-sea1/open-math-agents/commit/3a383e3fa473881673e61cc4279df4f9289bdd40",
+  "head_sha": "3a383e3fa473881673e61cc4279df4f9289bdd40",
+  "github_signature_verified": true,
+  "tool": "OpenAI Codex",
+  "model": "GPT-6",
+  "upstream": "lefttosolve2/open-math-agents",
+  "upstream_commit": "7d6d864f0d4390ef8983b6fa636c366dadcc1ab6",
+  "upstream_files": {
+    "statements/oeis-a382055.lean": "d1ee31623d06846ecabd01aedfb763eaa877ff56",
+    "reductions/oeis-a382055.R1.lean": "b86ef1ab8cb5312c37e4a82d4c2abe9801decc0f",
+    "reductions/oeis-a382055.R1.H3.R1.lean": "7a98714fa890dac5ff3e10f35f6c25ea592a8e5c",
+    "statements/oeis-a379603.lean": "f0cf76f16e18d68dfca87d3243b0b0e741df6ab9",
+    "reductions/oeis-a379603.R1.lean": "9afc917b8d8d71dc0910b4d13d81aab80c0463c1",
+    "reductions/oeis-a379603.R1.H3.R1.lean": "90324426cc59840f6b7a18b730058cdb39f6eb51",
+    "reductions/oeis-a379603.R1.H3.R1.H3.R1.lean": "ead7fc8c6bc1d170fbb380d8d4bab0cd3f7a0646"
+  },
+  "lean": "v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "local_reduction_checks": {
+    "oeis-a382055.R1.H3.R1.H2.R1": {
+      "path": "reductions/oeis-a382055.R1.H3.R1.H2.R1.lean",
+      "revision": "7d6d864f0d4390ef8983b6fa636c366dadcc1ab6",
+      "length": 10673,
+      "sha256": "f24816173ff082eea979dd9d1331df31bf839d4066664fb818a93995d69a81ee",
+      "git_blob": "d48b397123ad8da5f3dd5da96998e97175cb46f0",
+      "target": "OMA.R_oeis_a382055_R1_H3_R1.H2",
+      "checked": true,
+      "guard": "OMA guard: ok",
+      "reports": [
+        "'OMA.R_oeis_a382055_R1_H3_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OMA.R_oeis_a382055_R1_H3_R1_H2_R1.exact_split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OMA.R_oeis_a382055_R1_H3_R1_H2_R1.one_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OMA.R_oeis_a382055_R1_H3_R1_H2_R1.finish' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OMA.R_oeis_a382055_R1_H3_R1_H2_R1.small_bases' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "oeis-a379603.R1.H3.R1.H3.R1.H2.R1": {
+      "path": "reductions/oeis-a379603.R1.H3.R1.H3.R1.H2.R1.lean",
+      "revision": "7d6d864f0d4390ef8983b6fa636c366dadcc1ab6",
+      "length": 27706,
+      "sha256": "6b1ac0079e1791a4ecbedfe17e87a221f33e8fb59ddbe0c28aff1395b994250d",
+      "git_blob": "9f3c5ad6a9a42c462da944dcda66be49ee6db573",
+      "target": "OMA.R_oeis_a379603_R1_H3_R1_H3_R1.H2",
+      "checked": true,
+      "guard": "OMA guard: ok",
+      "reports": [
+        "'OMA.R_oeis_a379603_R1_H3_R1_H3_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OMA.R_oeis_a379603_R1_H3_R1_H3_R1_H2_R1.exact_split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OMA.R_oeis_a379603_R1_H3_R1_H3_R1_H2_R1.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OMA.R_oeis_a379603_R1_H3_R1_H3_R1_H2_R1.zero_run' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  },
+  "scope": "Only the two reduction files were submitted upstream. See the linked PR for its live status.",
+  "supplementary_lean_checks": {
+    "DecimalTree": [
+      "'SmallSquares.pass13' depends on axioms: [propext]",
+      "'SmallSquares.pass14' depends on axioms: [propext]",
+      "'SmallSquares.pass17' depends on axioms: [propext]",
+      "'SmallSquares.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "DecimalMaxima": [
+      "'SmallSquares.no_larger' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SmallSquares.odd_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "PronicCoverage": [
+      "'PronicCoverage.two_missing' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "EvenBenchmark": [
+      "'EvenBenchmark.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EvenBenchmark.formula' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EvenBenchmark.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EvenBenchmark.missing' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "OddBenchmark": [
+      "'OddBenchmark.repunit_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'OddBenchmark.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'OddBenchmark.bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "DecimalGap": [
+      "'DecimalGap.isolation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'DecimalGap.shape' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'DecimalGap.qualified' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'DecimalGap.gap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "DecimalWindows": [
+      "'DecimalWindows.split_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'DecimalWindows.quotient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'DecimalWindows.small_correction' depends on axioms: [propext, Quot.sound]",
+      "'DecimalWindows.leading_A' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'DecimalWindows.quotient_table' depends on axioms: [propext]",
+      "'DecimalWindows.append_A' depends on axioms: [propext, Quot.sound]",
+      "'DecimalWindows.leading_y' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'DecimalWindows.append_y' depends on axioms: [propext, Quot.sound]",
+      "'DecimalWindows.join_A' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'DecimalWindows.join_y' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  }
+}
