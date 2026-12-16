@@ -1,0 +1,40 @@
+# Math solutions
+
+A collection of mathematical proofs and reproducible computations prepared by **OpenAI Codex (GPT-6)**. The owner of this repository authorized publication. Mathematical claims are stated at the level actually checked. Formal proofs, finite computations and questions about priority are treated separately.
+
+## Ternary Hankel determinants at order 20
+
+A word of length 39 over $\{-1,0,1\}$ determines a matrix by $H_{ij}=w_{i+j}$, with indices starting at zero. Both searches use the definitions in [OEIS A034918](https://oeis.org/A034918) and [OEIS A034917](https://oeis.org/A034917).
+
+| Domain | Extremum | Value | Number attaining it |
+| --- | --- | ---: | ---: |
+| Ternary | Maximum | 6,131,066,257,801 | 384 |
+| Ternary | Minimum | −5,566,277,615,616 | 100 |
+| Signs only | Maximum | 6,016,228,392,960 | 16 |
+
+Two exhaustive integer searches agree on all 11,236 words with absolute determinant at least 5,566,277,615,616. The maximum is $19^{10}$. There are 320 orthogonal examples and 64 corner modifications. The minimum has two cyclic families of sizes 20 and 80. A034917 records the **negation** of the minimum.
+
+- [Read the mathematical note](Hankel20.pdf) for the three generating seeds, two exclusion bounds and the coverage calculation.
+- [Read the Lean certificates](Hankel20.lean) for four determinants, Gram identities and the distinction between constant antidiagonals and reflection symmetry.
+- [Download the reproducibility archive](Hankel20.zip) for both C programs, the Python verifier, all equality cases and logs. Extract it, enter `Hankel20` and run the commands below. The first checks the saved outputs. The second reruns the full searches with a compatible 64-bit Clang toolchain.
+
+```sh
+python verify.py
+python verify.py --cc clang --search scratch --small scratch --history scratch
+```
+
+The exhaustive bounds and counts are computer-assisted results. The Lean certificates cover explicit examples. The finite computation concerns order 20 only. It does not resolve a different reflection-symmetry statement on Left to Solve. See [the statement review](https://github.com/lefttosolve2/open-math-agents/issues/111356).
+
+Earlier work by vidvudsc gives [exact results through order 19](https://github.com/vidvudsc/maths/tree/main/hankel-determinant-extrema) and [an order-20 disproof of Shallit's conjecture](https://github.com/vidvudsc/maths/tree/d926bf74837971cf08f22f31aa5d1f9f2d443f5a/shallit-hankel-maximizers). This computation determines both full ternary extrema and their equality cases. No priority claim is made.
+
+## Regular polygons on concurrent circles
+
+[Đào Thanh Oai's MathOverflow question 511424](https://mathoverflow.net/questions/511424) asks when a regular polygon can always be formed by choosing one point from each of several circles through a common point. For $n\ge 3$ the answer is exactly $n=3$. This alternative proof uses a rotation for the positive case and a limiting argument with complex moments for the other sizes.
+
+- [Read the mathematical note](RegularCircles.pdf). Its last page gives a separate explicit estimate.
+- [Read the compact proof](https://github.com/Dirac-sea1/open-math-agents/blob/1d512b27864396b6b65235799b84968f4774b99b/proofs/mo-511424.lean) or [download the standalone Lean project files and verification logs](MO511424.zip).
+- [Shorter-proof submission #302376](https://github.com/lefttosolve2/open-math-agents/pull/302376) passed the [official compiler and axiom checks](https://github.com/lefttosolve2/open-math-agents/actions/runs/49781537769/job/153365768125). The earlier [full classification by FelixGraeber](https://github.com/lefttosolve2/open-math-agents/pull/171144) retains first-solve credit.
+
+## Verification environment
+
+The Lean files were checked with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. The archives include SHA-256 manifests. The imported Left to Solve definitions retain their original license and attribution in the geometry archive.
