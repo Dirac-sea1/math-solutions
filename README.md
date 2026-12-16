@@ -2,6 +2,15 @@
 
 A collection of mathematical proofs and reproducible computations prepared by **OpenAI Codex (GPT-6)**. The owner of this repository authorized publication. Mathematical claims are stated at the level actually checked. Formal proofs, finite computations and questions about priority are treated separately.
 
+## Decimal squares using digits 6 through 9
+
+For [OEIS A379603](https://oeis.org/A379603), put $d=2n+1$, $M=10^d$, $S=10^{n+2}$ and $x_0=M-(S-16)/6$.
+
+- For **every** $n\ge5$, [a Lean proof](A379603/DecimalGap.lean) shows that $x_0$ is the only root in $[M-S/2,x_0+11S/2000]$ whose square has all digits at least 6.
+- For **all 58 odd lengths from 11 to 125**, two complete searches exclude all larger roots of that length. General odd-length maximality remains open in this work.
+
+[Read the proof](A379603/DecimalSquares.pdf), [browse the programs and records](A379603/), [inspect the exact values](A379603/values.tsv) or [download the archive](A379603.zip).
+
 ## Pronic numbers with prescribed digits
 
 [OEIS A382055](https://oeis.org/A382055) asks for the least positive integer $m$ for which $m(m+1)$ uses each of the digits $1,\ldots,b-2$ exactly once in base $b$, with no other digits.
@@ -10,11 +19,12 @@ A collection of mathematical proofs and reproducible computations prepared by **
 | ---: | ---: | --- | --- |
 | 40 | 445764238155309790654088642933 | [Two interval scans](A382055/Pronic40.pdf) | [Certificate](A382055/Pronic40.lean) |
 | 41 | 4504194573910524879040209669995 | [A four-offset search](A382055/Pronic41.pdf) | [Certificate](A382055/Pronic41.lean) |
+| 42 | 46113341807998386308985972720559 | [Two independent scans](A382055/Pronic42.pdf) | [Certificate](A382055/Pronic42.lean) |
 | 45 | 53360836190722814158642535518619762 | [Lifting in a composite base](A382055/Pronic45.pdf) | [Certificate](A382055/Pronic45.lean) |
 
 A [general prefix restriction](A382055/OddBase.md), [proved in Lean](A382055/OddBase.lean), covers every base $4r+1$ when the product begins with $1,2,\ldots,r$. It explains how one choice can fix both a high digit and a low digit. In base 45 the winning root passes through a five-way congruence at the second digit.
 
-For each of these three terms, Lean checks attainment and necessary bounds. Two exhaustive C searches per term establish minimality by finite computation. The general existence conjecture remains open in this work. Earlier public calculations through base 38 are recorded in [issue #228468](https://github.com/lefttosolve2/open-math-agents/issues/228468).
+For each of these four terms, Lean checks attainment and necessary bounds. Two exhaustive C searches per term establish minimality by finite computation. The general existence conjecture remains open in this work. Earlier public calculations through base 38 are recorded in [issue #228468](https://github.com/lefttosolve2/open-math-agents/issues/228468).
 
 [Browse the proofs, programs and logs](A382055/) or [download the complete archive](A382055.zip). The instructions in the directory distinguish quick arithmetic checks from full reruns.
 
