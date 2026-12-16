@@ -1,0 +1,94 @@
+{
+  "entry": "A382055",
+  "base": 42,
+  "least_m_decimal": "46113341807998386308985972720559",
+  "product_decimal": "2126440292701291883493395326485046473755541372004339501873993040",
+  "digits_most_significant_first": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    15,
+    30,
+    35,
+    37,
+    21,
+    11,
+    27,
+    20,
+    38,
+    13,
+    31,
+    32,
+    25,
+    22,
+    12,
+    19,
+    40,
+    29,
+    17,
+    16,
+    36,
+    14,
+    33,
+    24,
+    34,
+    39,
+    18,
+    28,
+    23,
+    26
+  ],
+  "one_based_ranks_10_to_17": [
+    1,
+    5,
+    135,
+    3775,
+    101922,
+    2649956,
+    66248876,
+    1589973014
+  ],
+  "lower_bound_decimal": "46113341807998380595668487183446",
+  "records": {
+    "search42_0_2649956": {
+      "sha256_lf": "ca9e5043ac8d69d9f504d02c5767eacee86ac636ec9d97c82ba4f98e35302b53",
+      "counters": {
+        "anchors": 2649956,
+        "cells": 1589973014,
+        "window": 263622724977825,
+        "classes": 12859645123522
+      },
+      "input_sha256": "5051fbf6a1ffadeb2b940bf703ddda8255f9453c2b9e4107ff60b29cbf8fa564"
+    },
+    "replay42_0_1140048": {
+      "sha256_lf": "6df81f07d2d1b2f817d20bae3ecbdd1070d6c55833291812f4023af31f18ffb4",
+      "counters": {
+        "parents": 1140048,
+        "intervals": 684028800,
+        "positions": 160306626340042,
+        "tests": 1294645646,
+        "hits": 0
+      },
+      "input_sha256": "fe99f23795c714e73f7e6087010d193a28d51ac1aa02727c5ebb11d27db2bb1f"
+    },
+    "replay42_1140048_2649956": {
+      "sha256_lf": "9c1daeea0a8c915a467cb783fad0058c77528ed23bce766a4f8f39d8ab60014d",
+      "counters": {
+        "parents": 1509908,
+        "intervals": 905944800,
+        "positions": 212314093412022,
+        "tests": 1708472720,
+        "hits": 1
+      },
+      "input_sha256": "832a146e2eb5c5f11ff89d9f5be1bcfc2c79e4db37be4ae853f48171116ad92d"
+    }
+  },
+  "status": "Finite minimum checked by two exhaustive computations. Lean checks the reduction and attainment."
+}

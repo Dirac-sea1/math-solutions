@@ -1,0 +1,8 @@
+'Pronic42.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pronic42.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pronic42.fixed_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pronic42.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pronic42.forward_delta' depends on axioms: [propext]
+'Pronic42.reverse_delta' depends on axioms: [propext, Quot.sound]
+'Pronic42.lift' depends on axioms: [propext]
+'Pronic42.inverse_wheel' depends on axioms: [propext]
