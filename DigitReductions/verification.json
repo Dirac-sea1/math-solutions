@@ -96,6 +96,9 @@
       "'DecimalWindows.append_y' depends on axioms: [propext, Quot.sound]",
       "'DecimalWindows.join_A' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'DecimalWindows.join_y' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "DecimalZeroBlock": [
+      "'DecimalZeroBlock.short_zero_block' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ]
   }
 }

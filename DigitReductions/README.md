@@ -38,6 +38,28 @@ In each case require $0\le m<b^{(b-2)/2}$ and at most **one** missing digit. The
 
 For every $0<i<n$, if the last $2i$ places of $z$ start with $i$ zeros, their remaining $i$ places must be all threes. The branch with $c=13$ forbids this case entirely. These restrictions are proved in `rigidity` and `zero_run` and are incorporated in the submitted hypotheses. In both reductions, `main` gives the required implication and `exact_split` gives the full equivalence.
 
+**How long can this zero block be?** The standalone [zero-block proof](DecimalZeroBlock.lean) strengthens the submitted lemma. For each equation above it proves
+
+$$
+0<i<n,\quad z\bmod 10^{2i}<10^i\quad\Longrightarrow\quad n\ge 3i+2.
+$$
+
+For example, if $n=30$, the ten digits just before the final ten cannot all be zero. The result places no upper bound on $n$. Other patterns still require a proof.
+
+To see where the bound comes from, set $A=10^n$ and $T=10^i$. The leading digits of $z$ and $v$ and the bounds on the quadratic put $10^5z/A$ in one of five intervals
+
+$$
+[10300,10340],\ [12100,12340],\ [30100,30340],\ [32040,32190],\ [32225,32250].
+$$
+
+In particular $z\ge A/10$, so a zero block forces $2i<n$. Write $z=u+T^2Z$ with $u<T$ and $W=\lfloor v/T^2\rfloor\bmod T^2$. The rigidity lemma gives $3u+1=T$ and a carry of 3 out of the low $2i$ places. Reading the next $2i$ places yields $3+(50u+c)Z+W=qT^2$ for a positive integer $q$. If $n\le 3i+1$, then $T\ge 10000$ and the last equation implies
+
+$$
+\left|50\frac{z}{T^3}+3\frac{W}{T^2}-3q\right|\le 0.01.
+$$
+
+The leading digit of $W$ puts $3W/T^2$ in $[0,0.7]$ or $[0.9,1]$. Since $A/T^3$ is at most $0.1$, exactly $1$ or exactly $10$, the five intervals above exclude every positive multiple of three even with the stated error. See the lemmas `leading`, `middle`, `close` and `obstruction` in the proof.
+
 **Exact odd-length maxima.** [DecimalMaxima.lean](DecimalMaxima.lean) proves directly from the original digit condition that
 
 $$
@@ -57,13 +79,13 @@ python verify.py --tree
 
 The default checks SHA-256 values, the two Git blobs, recorded axiom lists and arithmetic examples. The second command also recomputes the three finite trees independently in Python. These are diagnostic checks.
 
-For the seven standalone Lean files, run the next command in a Mathlib project with Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. Use an absolute path to `verify.py`. The command creates a fresh subdirectory in `scratch` and leaves the compiled modules there. Set `--build PATH` to choose a different writable parent. If the Lean version manager requires a project directory, pass `--compiler` with the absolute path to the matching Lean binary.
+For the eight standalone Lean files, run the next command in a Mathlib project with Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. Use an absolute path to `verify.py`. The command creates a fresh subdirectory in `scratch` and leaves the compiled modules there. Set `--build PATH` to choose a different writable parent. If the Lean version manager requires a project directory, pass `--compiler` with the absolute path to the matching Lean binary.
 
 ~~~sh
 lake env python /absolute/path/to/verify.py --lean
 ~~~
 
-The tree evaluation took about ten minutes on the original run. The local calculations use no `native_decide`, external result table or additional axiom. All exported results listed in `verification.json` use only a subset of `propext`, `Classical.choice` and `Quot.sound`.
+To check just the zero-block bound, substitute `--zero-block` for `--lean`. The tree evaluation took about ten minutes on the original run. The local calculations use no `native_decide`, external result table or additional axiom. All exported results listed in `verification.json` use only a subset of `propext`, `Classical.choice` and `Quot.sound`.
 
 For the two submission files, provide an existing checkout of [the pinned upstream repository](https://github.com/lefttosolve2/open-math-agents/tree/7d6d864f0d4390ef8983b6fa636c366dadcc1ab6).
 

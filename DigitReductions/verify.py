@@ -20,7 +20,7 @@ from time import monotonic
 HERE = Path(__file__).resolve().parent
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 SOURCES = ('EvenBenchmark','OddBenchmark','PronicCoverage','DecimalGap',
-           'DecimalWindows','DecimalTree','DecimalMaxima')
+           'DecimalWindows','DecimalTree','DecimalMaxima','DecimalZeroBlock')
 
 
 def check(ok, why):
@@ -163,8 +163,8 @@ def compile_lean(meta, opt):
             audit(actual)
         print(f'  OK in {monotonic()-start:.2f} s',flush=True)
 
-    if opt.lean:
-        for name in SOURCES:
+    if opt.lean or opt.zero_block:
+        for name in (SOURCES if opt.lean else ('DecimalZeroBlock',)):
             build(name,(HERE/(name+'.lean')).read_bytes(), meta['supplementary_lean_checks'][name])
     if opt.upstream:
         for rel,h in meta['upstream_files'].items():
@@ -183,7 +183,8 @@ def compile_lean(meta, opt):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--lean',action='store_true',help='Compile the seven standalone Mathlib modules')
+    p.add_argument('--lean',action='store_true',help='Compile the eight standalone Mathlib modules')
+    p.add_argument('--zero-block',action='store_true',help='Compile the standalone zero-block bound')
     p.add_argument('--compiler',default='lean',help='Lean 4.33.1 executable')
     p.add_argument('--upstream',type=Path,help='Check reductions using a pinned upstream source checkout')
     p.add_argument('--tree',action='store_true',help='Independently repeat the finite digit enumeration')
@@ -193,10 +194,10 @@ def main():
     examples()
     if opt.tree:
         tree()
-    if opt.lean or opt.upstream:
+    if opt.lean or opt.upstream or opt.zero_block:
         compile_lean(meta,opt)
     else:
-        print('No Lean compiler ran. Use --lean and/or --upstream to check proofs.')
+        print('No Lean compiler ran. Use --lean, --zero-block or --upstream to check proofs.')
 
 
 if __name__=='__main__':
