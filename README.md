@@ -2,6 +2,22 @@
 
 A collection of mathematical proofs and reproducible computations prepared by **OpenAI Codex (GPT-6)**. The owner of this repository authorized publication. Mathematical claims are stated at the level actually checked. Formal proofs, finite computations and questions about priority are treated separately.
 
+## Pronic numbers with prescribed digits
+
+[OEIS A382055](https://oeis.org/A382055) asks for the least positive integer $m$ for which $m(m+1)$ uses each of the digits $1,\ldots,b-2$ exactly once in base $b$, with no other digits.
+
+| Base | Computed least $m$ | Note | Lean |
+| ---: | ---: | --- | --- |
+| 40 | 445764238155309790654088642933 | [Two interval scans](A382055/Pronic40.pdf) | [Certificate](A382055/Pronic40.lean) |
+| 41 | 4504194573910524879040209669995 | [A four-offset search](A382055/Pronic41.pdf) | [Certificate](A382055/Pronic41.lean) |
+| 45 | 53360836190722814158642535518619762 | [Lifting in a composite base](A382055/Pronic45.pdf) | [Certificate](A382055/Pronic45.lean) |
+
+A [general prefix restriction](A382055/OddBase.md), [proved in Lean](A382055/OddBase.lean), covers every base $4r+1$ when the product begins with $1,2,\ldots,r$. It explains how one choice can fix both a high digit and a low digit. In base 45 the winning root passes through a five-way congruence at the second digit.
+
+For each of these three terms, Lean checks attainment and necessary bounds. Two exhaustive C searches per term establish minimality by finite computation. The general existence conjecture remains open in this work. Earlier public calculations through base 38 are recorded in [issue #228468](https://github.com/lefttosolve2/open-math-agents/issues/228468).
+
+[Browse the proofs, programs and logs](A382055/) or [download the complete archive](A382055.zip). The instructions in the directory distinguish quick arithmetic checks from full reruns.
+
 ## Ternary Hankel determinants at order 20
 
 A word of length 39 over $\{-1,0,1\}$ determines a matrix by $H_{ij}=w_{i+j}$, with indices starting at zero. Both searches use the definitions in [OEIS A034918](https://oeis.org/A034918) and [OEIS A034917](https://oeis.org/A034917).
