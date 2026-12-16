@@ -1,0 +1,11 @@
+Verified the four-offset bounds and invertibility conditions.
+m=4504194573910524879040209669995    d=5
+m=4504194573910527451917122968364    d=14
+m=4504194573910527610160351904620    d=10
+Least candidate product = 20287768759645014767337843244102892519659181953650147012970020
+Digits = 1 2 3 4 5 6 7 8 9 10 21 23 30 22 13 29 20 38 18 11 35 14 37 15 12 36 27 25 16 31 32 17 33 24 39 28 34 26 19
+Running pair41. Progress in pair41.log.
+pair41 passed in 53.90 seconds.
+Running lift41. Progress in lift41.log.
+lift41 passed in 97.26 seconds.
+Both transcripts agree at all nine comparable depths and on the three roots.

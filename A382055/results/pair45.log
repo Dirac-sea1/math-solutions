@@ -1,0 +1,36 @@
+# digit 12 d -1 eligible 0 complete 0 hits 0
+# digit 12 d 0 eligible 1 complete 24714411 hits 0
+# digit 12 d 10 eligible 18 complete 52688857 hits 0
+# digit 12 d 11 eligible 18 complete 92492974 hits 0
+# digit 12 d 21 eligible 8 complete 119612886 hits 0
+# digit 13 d -1 eligible 0 complete 119612886 hits 0
+# digit 13 d 0 eligible 0 complete 119612886 hits 0
+# digit 13 d 10 eligible 23 complete 195280335 hits 0
+# digit 13 d 11 eligible 20 complete 273950978 hits 0
+# digit 13 d 21 eligible 0 complete 273950978 hits 0
+# digit 14 d -1 eligible 0 complete 273950978 hits 0
+# digit 14 d 0 eligible 0 complete 273950978 hits 0
+# digit 14 d 10 eligible 6 complete 309911892 hits 0
+# digit 14 d 11 eligible 8 complete 356047577 hits 0
+# digit 14 d 21 eligible 1 complete 368909114 hits 0
+# digit 15 d -1 eligible 0 complete 368909114 hits 0
+# digit 15 d 0 eligible 0 complete 368909114 hits 0
+# digit 15 d 10 eligible 29 complete 492647272 hits 0
+# digit 15 d 11 eligible 29 complete 613932535 hits 0
+# digit 15 d 21 eligible 0 complete 613932535 hits 0
+# digit 16 d -1 eligible 0 complete 613932535 hits 0
+# digit 16 d 0 eligible 0 complete 613932535 hits 0
+# digit 16 d 10 eligible 29 complete 760723172 hits 0
+hit 16 11 431510330031649 2892696726181240 3628192207167735922
+# digit 16 d 11 eligible 29 complete 894520327 hits 1
+# digit 16 d 21 eligible 0 complete 894520327 hits 1
+# depth 1 nodes 226
+# depth 2 nodes 3504
+# depth 3 nodes 49014
+# depth 4 nodes 581570
+# depth 5 nodes 5734093
+# depth 6 nodes 46050912
+# depth 7 nodes 294412362
+# depth 8 nodes 1453868448
+# depth 9 nodes 894520327
+root 2892696726181240 3628192207167735922

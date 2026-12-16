@@ -1,0 +1,7 @@
+'OddBase.digit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBase.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBase.ascending_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBase.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBase.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBase.prefix_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBase.parity_filter' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,10 @@
+m = 53360836190722814158642535518619762
+m(m+1) = 2847378838973153651930796481458585799822575075799882917162333055556406
+Digits = 1 2 3 4 5 6 7 8 9 10 11 16 25 29 35 27 40 33 18 12 34 23 26 37 42 41 22 24 28 13 17 32 14 30 15 20 43 39 21 38 19 31 36
+Verified the digit sum, three offsets, five prefix blocks and 219 lift cells.
+Cell data SHA-256 b1482b9eefb1140742cfe7cba61fe0cd56d34e02fc69c0d13c3c79bee8558322
+Running pair45. Progress in pair45.log.
+pair45 finished in 140.51 seconds.
+Running lift45. Progress in lift45.log.
+lift45 finished in 358.74 seconds.
+Both transcripts have one root and both give the same minimum.

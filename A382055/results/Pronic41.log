@@ -1,0 +1,8 @@
+'Pronic41.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pronic41.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pronic41.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pronic41.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pronic41.offsets_for_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pronic41.four_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pronic41.residual_identity' depends on axioms: [propext, Quot.sound]
+'Pronic41.carry_identity' depends on axioms: [propext]

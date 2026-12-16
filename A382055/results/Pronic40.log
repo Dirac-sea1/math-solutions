@@ -1,0 +1,5 @@
+'Pronic40.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pronic40.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pronic40.fixed_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pronic40.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pronic40.search_window' depends on axioms: [propext, Classical.choice, Quot.sound]

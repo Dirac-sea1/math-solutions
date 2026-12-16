@@ -1,0 +1,13 @@
+Verified the exact product, digit permutation, residue classes and prefix ranks.
+m = 445764238155309790654088642933 
+m(m+1) = 198705756018183744993839822076428264324605690744587659485422 
+Digits = 1 2 3 4 5 6 7 8 9 10 17 38 27 37 29 33 36 24 32 26 30 31 14 12 28 16 21 11 25 35 23 20 13 34 19 18 15 22
+Running search40. Progress in search40.log.
+# anchors 122600 intervals 67675036 window 9681688193437 classes 992993659845
+Input SHA-256 d9e7c59fb2eba8c5488528373ecd2a2077ef0b19322b32562e0b5eb9d7c0aee0
+search40 passed in 333.62 seconds.
+Running replay40. Progress in replay40.log.
+# blocks 2942393 intervals 67675036 roots 13354052663663 full 289893102 hits 1
+Input SHA-256 8d8d1d7fca673d81ccea89c36d070aef5f913e8983a41bbc88f832e98660cf20
+replay40 passed in 657.75 seconds.
+Both exhaustive searches give the same minimum.
