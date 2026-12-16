@@ -1,0 +1,4 @@
+'DecimalGap.isolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalGap.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalGap.qualified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalGap.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
