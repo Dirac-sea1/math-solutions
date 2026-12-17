@@ -1,0 +1,98 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "flags": [
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "sources": {
+    "PronicRange": "2d7d7170d083f66977c0d1c31f94e4b0244604cb83e6657f85c7edd4faaa4483",
+    "UnitEdits": "143e3bf15d68bdace79ee95ef1a5754aac43a64e9c56e6603314b542ec1bb694",
+    "OddBenchmark": "5ec9b50e01cd8955533115fa715bea5581efcf4de88d034f88cbc43bfdc9ddfb",
+    "ValidAlphabet": "202d3226a216bad2344d8596f99ca3409e773291cc843cc0a05aa53c77596ce8",
+    "PronicSummary": "aef5bd1b35375bfbf06e6c46b24412e258c44cd42689be390b67d3aeb68d5b5c",
+    "DecimalZeroBlock": "071aa4173320c13314f293dfe02fbf0e7ca242cef28abb117bd487c17b8788d1",
+    "CarryStrip": "576bc53f548028a19c4bc50b545317caa28d5caf3eee385c66df30bf10d73faa",
+    "BlockFacts": "9822dba7822402b86f466e1ea441b0a490583d55f7541e1000a70ba1c80134cc",
+    "PrefixTests": "f99568a0c6fc481e4096e6983f8886a4c9da713ea9d6580933b9115bce1de1a6",
+    "LowWindows": "21ec5efd2f845c52f8dadd6b097223b87c9fccaa471f3aea151ca35a81dee86a",
+    "DecimalSeven": "03ca848fcec5236fd5b4ed98c51e854d6a594f74314c948475d5e397a4e437bc",
+    "DecimalFour": "3d2cd73e86d3cbf91952f32456172ab6cddb8332c743835425741f7a48e38fb4",
+    "DecimalPrefix": "ff3802cd57bee7d0f2039b0bcceb6d0a2a1a8512066c16fd637403c70f0d2df4",
+    "DigitBands": "73cf4d0f4ce74f31d9db0445711ca5809938ca44b51484f41f338694938d9321",
+    "Decimal96": "5931afa0350b99eef18b39fc93f9de7f5d65b3ce38f2fd7532a5c70bffca393a",
+    "DecimalSummary": "1ce2f3379d4a3079d9087faa6636145ad4a7d1a16537faf4ccb148c8bca9aa39"
+  },
+  "reports": {
+    "PronicRange": [
+      "'PronicRange.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PronicRange.examples' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PronicRange.classification' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "UnitEdits": [
+      "'PronicEdits.family8' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PronicEdits.family10' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PronicEdits.family12' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PronicEdits.family14' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PronicEdits.even_edits' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "OddBenchmark": [
+      "'OddBenchmark.repunit_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'OddBenchmark.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'OddBenchmark.bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "ValidAlphabet": [
+      "'PronicEdits.two_low_places' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PronicEdits.profile' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PronicEdits.precise' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PronicEdits.valid_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "PronicSummary": [
+      "'PronicRange.verified' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PronicRange.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PronicRange.two_mod_eight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PronicRange.search_identity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "DecimalZeroBlock": [
+      "'DecimalZeroBlock.short_zero_block' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "CarryStrip": [
+      "'CarryStrip.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "BlockFacts": [
+      "'CarryStrip.stack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CarryStrip.start' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "PrefixTests": [
+      "'CarryStrip.certify' depends on axioms: [propext, Quot.sound]",
+      "'CarryStrip.allowed_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "LowWindows": [
+      "'CarryStrip.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "DecimalSeven": [
+      "'CarryStrip.seven' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "DecimalFour": [
+      "'SquareDecode.no_packet' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SquareDecode.four' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "DecimalPrefix": [
+      "'CarryStrip.exceptional_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "DigitBands": [
+      "'SquareDecode.fronts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SquareDecode.long_ok' depends on axioms: [propext]",
+      "'SquareDecode.short_ok' depends on axioms: [propext]"
+    ],
+    "Decimal96": [
+      "'SquareDecode.part_code' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SquareDecode.four_plus_four' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "DecimalSummary": [
+      "'DecimalSummary.zero_block' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'DecimalSummary.through253' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  }
+}
