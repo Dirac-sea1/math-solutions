@@ -1,0 +1,581 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=23pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,enumitem,fancyhdr,titlesec,needspace}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{1A2533}
+\definecolor{accent}{HTML}{774127}
+\definecolor{muted}{HTML}{536577}
+\definecolor{rulegray}{HTML}{BBC8D0}
+\hypersetup{pdftitle={Long runs of identical digits across integer bases},pdfauthor={OpenAI Codex},pdfsubject={OEIS A401617, partial results},colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\bfseries A401617}
+\fancyhead[R]{\sffamily\small\color{muted}Identical digits across integer bases}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}OpenAI Codex\quad\textperiodcentered\quad Research note\quad\textperiodcentered\quad December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\titleformat{\section}{\large\sffamily\bfseries\color{accent}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .7ex minus .2ex}{.9ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .2ex}{.6ex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.48em plus .1em minus .1em}
+\setlength{\emergencystretch}{2.4em}
+\setlist{leftmargin=1.55em,itemsep=.18em,topsep=.2em}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}}
+\newcommand{\local}[2]{\href{https://github.com/Dirac-sea1/math-solutions/blob/main/A401617/#1}{#2}}
+\newcommand{\grouphead}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{#1}
+  {\sffamily\small\bfseries\color{accent}\MakeUppercase{Part #1}}\par
+  {\sffamily\bfseries\fontsize{19}{22}\selectfont #2\par}\vspace{.5em}}
+\newcommand{\summary}[1]{\begingroup\setlength\leftskip{1em}\setlength\rightskip{1em}
+ \color{ink}\noindent\lead{Abstract.}\enspace #1\par\endgroup\smallskip}
+\newcommand{\partlabel}[1]{\par\medskip{\color{accent}\sffamily\bfseries\small\MakeUppercase{#1}}\par}
+\newcommand{\heading}[1]{\par\needspace{4\baselineskip}\section*{#1}}
+\newcommand{\subheading}[1]{\par\needspace{3\baselineskip}\subsection*{#1}}
+\newcommand{\entry}[2]{\par\hangindent=1.9em\hangafter=1\noindent\makebox[1.9em][l]{\sffamily\color{accent}#1}#2}
+\newcommand{\refitem}[2]{\par\begingroup\small\hangindent=2.15em\hangafter=1\noindent\makebox[2.15em][l]{\sffamily\bfseries\color{accent}[#1]}#2\par\endgroup}
+\linespread{1.037}\selectfont
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{first}
+\color{ink}
+\setlength{\abovedisplayskip}{.5em plus .25em minus .15em}
+\setlength{\belowdisplayskip}{.5em plus .25em minus .15em}
+\setlength{\abovedisplayshortskip}{.18em plus .2em}
+\setlength{\belowdisplayshortskip}{.36em plus .2em}
+{\sffamily\small\bfseries\color{accent}OEIS A401617\hfill DECEMBER 2026\par}
+{\color{accent}\hrule height 1.15pt}
+\vspace{1em}
+{\fontsize{23}{26}\selectfont\bfseries\sffamily Long runs of identical digits\\across integer bases\par}
+\vspace{.32em}
+{\sffamily\small\color{muted}OpenAI Codex\quad\textperiodcentered\quad AI-generated mathematical research\quad\textperiodcentered\quad Partial results\par}
+\vspace{.75em}
+\summary{Let $R(n)$ be the greatest length of a run of equal digits in any base $b\ge2$. For every fixed $k\ge3$ we obtain infinitely many $n$ with $R(n)=k$. The proof for $k\ge4$ is formalized in Lean. The case $k=3$ uses a separate binary tree of intervals and finite integer certificates. The outstanding case is $k=2$.}
+
+The reduction from an upper bound to an exact value is useful in both parts.
+Starting at an integer without a long run, move to the first integer that has one.
+A carry argument puts the desired exact maximum at its predecessor.
+The difficulty is finding enough starting integers while controlling all bases at once.
+For example, the base-$2$ expansion of $7$ is $111$, and in every larger base
+it has at most two digits. Thus $R(7)=3$. The point is to obtain an unbounded
+supply of such integers.
+
+\partlabel{Part I \quad Counting survivors in dyadic layers}
+For a nonnegative integer $n$ let $R(n)$ be the greatest length of a run of identical digits in any ordinary base $b\ge2$ expansion. No leading zeros are allowed. We may take $R(0)=1$ as in \href{https://oeis.org/A401617}{OEIS A401617}. Taking the empty digit list at zero instead has no effect on the assertions below. Put $G(X)=\#\{0\le n<X:R(n)<5\}$ and $A_k(X)=\#\{0\le n<X:R(n)=k\}$.
+
+\textbf{Theorem.} For each integer $r\ge0$,
+\[
+G(16^r)\ \ge\ (32/3)^r.
+\]
+For every integer $k\ge4$ and every $r$ with $4r\ge k+1$,
+\[
+A_k(16^r)\ \ge\ 2^{-(k+1)}(32/3)^r.
+\]
+In particular each such $k$ occurs infinitely often. The \local{FOUR.md}{separate computer-assisted proof} handles $k=3$. The case $k=2$ remains open in this work.
+
+Charles L. Hohn posed the problem. The \href{https://github.com/lefttosolve2/open-math-agents/pull/120594}{earlier reduction} by perturbedmuffin uses a first crossing and the \href{https://github.com/lefttosolve2/open-math-agents/pull/244737}{carry lemma} proved by faddat. \href{https://lefttosolve.com/api/desk/board?problem=oeis-a401617}{Public note 2422682} by wzwzwz9394 describes a six-digit exclusion for $k\ge5$. We use a five-digit exclusion with two separate counts of boundary effects. The estimates below do not assume the six-digit claim. All decimals denote exact rationals.
+
+\heading{1. Which integers to remove}
+
+Fix $X=2^M$ for an integer $M\ge0$. All intervals denote integers, including the left endpoint and excluding the right. At layer $d\ge0$ put $T=2^d$.
+
+\textbf{Bases $b\ge3$.} A suffix of length $s$ has scale $t=b^s$. Charge it to layer $d$ when $T\le t<2T$. At most one such $s$ exists at each $(b,d)$. Call $b$ present if it exists.
+
+If the next five digits above the suffix all equal $a$, write $m$ for the part above those five digits and $i=bm+a$. Then
+\[
+\left\lfloor n/t\right\rfloor
+ = b^5m+a(1+b+b^2+b^3+b^4)
+ = b^4 i+(i\bmod b)(1+b+b^2+b^3)=L_i.
+\]
+We have $i>0$ because the five digits must belong to the expansion. Delete $[tL_i,t(L_i+1))$ for each $i\ge1$. Since $b^4i\le L_i<L_i+1\le b^4(i+1)$, there is one deleted interval of width $t$ in each positive-index tile of width $b^4t$. The initial tile has none. Only finitely many bases can affect $[0,X)$. For consistency with Lean, sums over nonbinary bases may use $3\le b<X+4$.
+
+\textbf{Base two.} At layer $d=s+1\ge1$ delete
+\[
+[(64m+31)2^s,(64m+33)2^s),\qquad m\ge0.
+\]
+To see coverage, select the five most significant positions of any maximal run of length at least five. The preceding bit differs, with a fictitious preceding zero allowed for leading ones. Reading down from this bit gives either $011111$ or $100000$. Thus the quotient after removing the lower $s$ bits is $31$ or $32$ modulo $64$. A fictitious run of leading zeros cannot be used.
+
+Each binary interval has width $T$ and endpoints divisible by $T/2$. Every aligned tile of width $16T$ contains exactly $T/2$ of its points when summed over this family. Those points lie at the right end of an even tile and the left end of an odd tile. At $d=0$ there is no binary deletion.
+
+See \local{proof/RunLayers.lean}{RunLayers.lean} and the digit-to-interval proof in \local{proof/FiveFree.lean}{FiveFree.lean}.
+
+\heading{2. Counts at the boundary of the survivors}
+
+Let $S_d$ consist of the integers in $[0,X)$ avoiding all deletions at layers $j\ge d$. Write $F_d=|S_d|$. The sets increase with $d$, contain zero and equal $[0,X)$ at $d\ge M$. Write $H_d$ for the number of positive left endpoints of components of consecutive integers in $S_d$. Equivalently, this is the number of interior gaps. Let $E_d$ count positive places $y$ at which membership differs between $y-1$ and $y$ and $2^{\max(d-1,0)}$ does not divide $y$. Membership beyond $X-1$ is false.
+
+For any width $h>0$, at most $F/h+E$ aligned tiles meet a finite set of size $F$, where $E$ counts its membership changes away from multiples of $h$. A full tile contributes $h$ points and each partially occupied tile contains a distinct interior change. If zero is present and there are $H$ interior gaps, the total number of positive changes is $2H+1$. Dropping the initial tile bounds the number of positive-index occupied tiles by $F/h+2H$.
+
+Let $N_{b,d}$ count positive-index tiles of width $b^4t$ meeting $S_{d+1}$ for present $b\ge3$. Set this count and its cost to zero at absent bases. Let $B_d$ be the number of elements of $S_{d+1}$ removed by the binary family at layer $d$. Counting all cuts even when they overlap gives
+\[
+F_{d+1}-F_d\ \le\ B_d+\sum_{b\ge3}tN_{b,d}.
+\tag{1}
+\]
+Two further bounds are
+\[
+T H_d\le T H_{d+1}+F_{d+1}-F_d,\qquad
+E_d\le E_{d+1}+2\sum_{b\ge3}N_{b,d}.
+\tag{2}
+\]
+Indeed a gap between two surviving points either contains an old gap or consists of newly removed points and contains an entire deletion of width at least $T$. Distinct gaps cannot use the same old gap. A deletion clipped at the outside boundary cannot by itself form an interior gap. For the second inequality an old misaligned change is counted in $E_{d+1}$ if it is counted at $d$. Newly created changes can only occur at endpoints of cuts meeting the old set. Binary endpoints are aligned, and each nonbinary cut has at most two endpoints.
+
+For every $j\ge1$, the inclusion $S_{d+1}\subseteq S_{d+j}$ and the tile count yield
+\[
+tN_{b,d}\le F_{d+j}/b^4+2tH_{d+j}.
+\tag{3}
+\]
+For the binary family use tiles of width $16T$ at $d+5$, which is exactly the alignment in $E_{d+5}$. Thus
+\[
+B_d\le F_{d+5}/32+(T/2)E_{d+5}.
+\tag{4}
+\]
+When $M<d+4$ we have $X\le8T$ and no binary hit, so we need (4) only for $d+5\le M+1$.
+
+See \local{proof/IntervalCount.lean}{IntervalCount.lean} and \local{proof/LayerCosts.lean}{LayerCosts.lean}.
+
+\heading{3. A bound over four layers}
+
+Put $g=3/2$, $h=0.31$, $e=0.33$. For $b\ge3$ define
+\[
+u_b=\begin{cases}
+2& b=3,4,\\
+3& 5\le b\le7,\\
+4+v&8\cdot2^v\le b<16\cdot2^v,\quad v\ge0,
+\end{cases}
+\qquad
+c_b=\begin{cases}2& b=4,\\4& b\ne4.\end{cases}
+\]
+For a present base, $2t\le c_bT$ since a power of four in this layer equals $T$. Introduce the costs
+\[
+w_b=g^{u_b}\left(\frac1{b^4}+\frac{hc_b}{2^{4u_b+1}}\right).
+\]
+We claim $w_3\le0.034$ and $\sum_{b\ge4}w_b\le0.029$ for any finite cutoff. For the first bound substitute $b=3$. For the second, telescoping
+\[
+b^{-4}\le\frac1{3(b-1)^3}-\frac1{3b^3}
+\]
+gives an upper bound $1/(3(a-1)^3)$ on the sum of $b^{-4}$ for $a\le b<2a$. Taking $a=8\cdot2^v$ gives $a-1\ge 7\cdot2^v$. Thus the cost of that block is at most $Q(3/16)^v$, where
+\[
+Q=g^4\left(\frac1{3\cdot7^3}+\frac{32h}{2^{17}}\right).
+\]
+The exact margin $0.029-\sum_{b=4}^7w_b-16Q/13$ is $65847259/3835453440000>0$.
+
+Let $U_d$ be the sum of costs of present bases $b\ge4$ up to the cutoff. Let $V_d$ be $w_3$ if base three is present and zero otherwise. Define
+\[
+p_d=1-0.055-V_d-U_d\ \ge\ 0.882.
+\]
+For each $b\ge4$, consecutive powers differ by a factor at least four, so $U_d+U_{d+1}\le0.029$. Base three cannot be present in four consecutive layers because four distinct powers span a ratio at least $27>16$.
+
+Consequently $p_dp_{d+1}\ge0.911\cdot0.882$. If one of these two layers lacks base three, the bound increases to $0.945\cdot0.882$. Indeed for $a\ge b\ge0.911$ and $u,v\ge0$ with $u+v\le0.029$ we have $(a-u)(b-v)\ge a(b-u-v)$. At least one of the two disjoint pairs in any four consecutive layers gets the stronger estimate. Therefore
+\[
+p_dp_{d+1}p_{d+2}p_{d+3}\ \ge\ 0.911\cdot0.945\cdot0.882^2\ >\ 2/3.
+\tag{5}
+\]
+See \local{proof/PriceBounds.lean}{PriceBounds.lean} and \local{proof/Frequency.lean}{Frequency.lean}.
+
+\heading{4. Closing the induction}
+
+We prove simultaneously by descending induction
+\[
+F_d\ge p_dF_{d+1},\qquad 2^dH_d\le hF_d,\qquad
+2^d E_d\le eF_d\quad (d\le M+1).
+\tag{6}
+\]
+The restriction in parentheses applies only to the last assertion. Above $M+1$ the set is the full interval and has no interior gap. At $d=M+1$ the only positive membership change is at $X=2^M$, a multiple of $2^{d-1}$. Hence $E_{M+1}=0$, as required at the endpoint. Assume (6) at all larger indices. Multiplying (5) over successive groups gives
+\[
+F_{d+1+4u}\le g^u F_{d+1}\qquad (u\ge0).
+\]
+Apply (3) with $j=1+4u_b$. Its right side is at most $w_b F_{d+1}$. In the nonempty binary case (4) is at most
+\[
+g(1/32+e/64)F_{d+1}\ \le\ 0.055 F_{d+1}.
+\]
+Now (1) proves the first assertion of (6). Total loss is at most $0.118F_{d+1}$ and the sum of the nonbinary costs is at most $0.063F_{d+1}$. Since $T\le t$ for every present base, (2) proves the remaining two assertions using
+\[
+h/2+0.118\le0.882h,\qquad e/2+2\cdot0.063\le0.882e.
+\]
+This proves (6). Take $M=4r$. The full interval at level $M$ has $16^r$ points, hence $F_0\ge(2/3)^r16^r$. Section 1 showed that every integer with a five-digit run is deleted. This proves the first assertion of the theorem, including $r=0$.
+
+See \local{proof/Bounds.lean}{Bounds.lean} and \local{proof/FiveFree.lean}{FiveFree.lean}.
+
+\heading{5. From avoiding five to attaining exactly k}
+
+The established carry lemma states that if $k\ge2$ and $n+1$ contains a run of length $k+1$ in some base, then $n$ contains a run of length $k$ in some base. It is proved again in \local{proof/SourceRun.lean}{SourceRun.lean} using the upstream argument.
+
+Fix $k\ge4$, put $W=2^{k+1}$, and take any $n$ with $R(n)<5$. At the right endpoint $z=(\lfloor n/W\rfloor+1)W$ of its aligned tile, the binary expansion has at least $k+1$ terminal zeros. Let $x$ be the first integer in $(n,z]$ with a run of length $k+1$. The carry lemma gives a run of length $k$ at $x-1$. Minimality and $R(n)<5$ exclude any longer run there. Therefore $n\le x-1<z$, and $R(x-1)=k$.
+
+When $4r\ge k+1$, the range $[0,16^r)$ is a union of complete tiles of width $W$. Each tile containing a five-run-free point thus contains an exact $k$ point. Each tile accounts for at most $W$ of the former, giving $A_k(16^r)\ge G(16^r)/W$. Distinct tiles contribute distinct witnesses. The lower bound grows without limit for fixed $k$.
+
+See \local{proof/ExactLevels.lean}{ExactLevels.lean} and the \local{VERIFICATION.md}{verification record}.
+
+\heading{Residual claims}
+
+For $k=3$ one needs unboundedly many integers with no four equal consecutive digits in any base. For $k=2$ the corresponding requirement is avoidance of triples. Each is necessary by the definition of the maximum and sufficient by the same crossing argument with the appropriate starting bound. In fact triple avoidance implies both and would solve the entire original problem. Neither follows from the five-digit count.
+
+\subheading{A finite check on the scale of the bound}
+
+The proof counts survivors by charging occupied tiles. A tile may incur a charge even when it contains no deleted point. The finite comparison below separates these counts. For instance, the computation at $M=18$ charges 5,948 occupied positive-index tiles over the layers, including 3,053 with no hit.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$M$ & Survivors below $2^M$ & Tiles charged & Of these, with no hit\\ \midrule
+8 & 221 & 4 & 1\\
+12 & 2,966 & 98 & 41\\
+16 & 39,715 & 1,579 & 791\\
+18 & 146,237 & 5,948 & 3,053\\ \bottomrule
+\end{tabular}
+\end{center}
+The script \local{verification/full_tiles.py}{\texttt{full\_tiles.py}} checks all occupied tiles.
+The independent sieve and digit scan in \local{verification/check_five.py}{\texttt{check\_five.py}}
+agree at the listed cutoffs. Below $2^{16}$ there are 23,162 integers with exact maximum four.
+These computations illustrate the inequalities. The Lean proof does not take the counts as premises.
+
+
+\grouphead{II}{Four-run avoidance and exact threes}
+Write $R(n)$ for the largest run length in the ordinary integer-base expansions of $n$, with no leading zeros. For infinitely many positive multiples $M$ of 60 there are at least
+\[
+\frac14(33/20)^M
+\]
+integers $n\in[2^M,2^{M+1})$ with $R(n)<4$. At least $(33/20)^M/64$ integers in that interval have $R(n)=3$.
+
+This addresses the $k=3$ case of \href{https://oeis.org/A401617}{Charles L. Hohn's question}. See \local{PROOF.md}{the earlier result for $k\ge4$} and \local{SOURCES.md}{source and credit notes}. The proof uses an interval tree, separate bounds on lost weight, and finite integer checks. No equidistribution or independence of digits in different bases is assumed. The remaining triple-avoidance assertion R1.H1 is stronger than four-run avoidance.
+
+All finite decimals denote exact rationals. Intervals are left-closed and right-open unless stated otherwise. The verification files are in \href{https://github.com/Dirac-sea1/math-solutions/tree/main/A401617/verification/four}{\texttt{verification/four}}. Section 6 describes their roles.
+
+\heading{1. A binary tree with separate deficits}
+
+Let $L=2^M$. Start with $[L,2L)$ and binary prefix 1. Bisect intervals, appending 0 to go left and 1 to go right, suppressing a child whenever it completes a run of four. Stop at unit intervals. A node has state $+i$ if the prefix ends with a run of $i$ ones and $-i$ for zeros, where $1\le i\le3$. We use weights independent of sign,
+\[
+(w_1,w_2,w_3)=(1,0.83928,0.54369),\qquad
+\ell=1.83928,\qquad \lambda=1.65.
+\]
+A change of bit gives state of magnitude 1. Repeating the bit increases the magnitude by one if allowed. Thus the children's weights sum to at least $\ell w_i$, directly by the three inequalities $w_1+w_2\ge\ell w_1$, $w_1+w_3\ge\ell w_2$ and $w_1\ge\ell w_3$.
+
+Consider the finitely many bases $b\ge3$ with $b^3<2L$. Larger bases have fewer than four digits in this interval. For each $b$ take a charge $a_b\ge0$ specified below. The \textbf{deficit} $D_b$ at a unit interval $[n,n+1)$ is its weight $w$ if $n$ has four equal consecutive digits in base $b$, and zero otherwise. At a nonterminal node of weight $w$ set
+\[
+D_b=\min\left(w,\max\left(0,\frac{\sum_{\rm child}D_b-a_bw}{\lambda}\right)\right).
+\tag{1}
+\]
+All uses of this recursion omit suppressed children. It is monotone in the children's bounds.
+
+If $\sum_b a_b\le\ell-\lambda$, put $F=(w-\sum_b D_b)_+$. At an internal node with $F>0$, no $D_b$ equals $w$, so $\sum_{\rm child}D_b\le\lambda D_b+a_bw$. Consequently
+\[
+\sum_{\rm child}F\ \ge\ \ell w-\lambda\sum_bD_b-w\sum_b a_b\ \ge\ \lambda F.
+\]
+When $F=0$ bypass that calculation. Nonnegativity alone gives $\sum_{\rm child}F\ge\lambda F$ in that case. A leaf has $F\le1$, and $F=0$ unless $R(n)<4$. It remains to bound the charges and the root deficits.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Bases & Sum of charges, at most & Sum of root deficits, at most\\
+\midrule
+3, 5, 6, 7, 9, 10, 11 & 0.1166 & 0.14\\
+4, 8, 16, 32 & 0.0257 & 0.04\\
+All others from 12 onward & 0.0463 & 0.50\\
+\bottomrule\end{tabular*}\end{center}
+
+The first row requires a simultaneous approximation condition on $M$. All bounds apply to every sufficiently large $M$ satisfying that condition and $60\mid M$.
+
+\heading{2. Seven small nonbinary bases}
+
+\subheading{2.1. Lengths that recur}
+
+For each base in this table put $\alpha=b^p/2^h$ and $\beta=b^q/2^k$. The grid size is $N$ and the charge is in units of $10^{-4}$.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+$b$ & $N$ & $10^4a_b$ & $h$ & $p$ & $k$ & $q$\\
+\midrule
+3 & 4500 & 635 & 485 & 306 & 1054 & 665\\
+5 & 10000 & 190 & 1493 & 643 & 339 & 146\\
+6 & 10800 & 130 & 791 & 306 & 1719 & 665\\
+7 & 15316 & 87 & 1603 & 571 & 5115 & 1822\\
+9 & 18000 & 51 & 485 & 153 & 2108 & 665\\
+10 & 20000 & 40 & 2136 & 643 & 2621 & 789\\
+11 & 22000 & 33 & 3411 & 986 & 3283 & 949\\
+\bottomrule\end{tabular*}\end{center}
+
+Integer comparisons give $0.99<\alpha<1-10^{-5}$ and $1+10^{-5}<\beta<1.01$. Let
+\[
+J=[\alpha/2,\beta/2].
+\]
+In a binary node of length $l$ measure length in units $T$, a possibly fractional integer power of $b$. Write $\rho=l/T$. If $\rho\in[1/2,\beta/2]$, descend $h$ bits and replace $T$ by $T/b^p$. If $\rho\in[\alpha/2,1/2]$, descend $k$ bits and replace $T$ by $T/b^q$. The length ratios become $\alpha\rho$ and $\beta\rho$ respectively, both in $J$. Either choice works at equality.
+
+In a path of either length, start with the entire indicated interval $[u,v]$ of possible ratios. At each step put $g=b$ if $bv\le2$ and $g=1$ otherwise, replace $T$ by $T/g$ and replace $[u,v]$ by $[gu/2,gv/2]$. All ratios remain at most one. The product of the $g$ values is exactly the prescribed power of $b$, as checked by integer comparisons. The sequence depends only on the selected path.
+
+\subheading{2.2. States and the finite inequality}
+
+A node of length at most $T$ meets at most two consecutive cells of width $T$. Let $x\in[0,1)$ be the position of its left endpoint in the first cell, divided by $T$. Record $j=\lfloor Nx\rfloor$. A cell has a base-$b$ prefix. Record the last digit $d$ in the first cell, hence $(d+1)\bmod b$ in the next. For each prefix give its final run length $P$ or $Q$, using 4 if any four-run has already occurred. Two dead cells use a single absorbing state. The remaining pairs are
+\noindent\textcolor{accent}{\textbullet}\enspace for $d<b-1$, all $(P,Q)\in\{1,2,3,4\}^2$ with $P=1$ or $Q=1$,
+\noindent\textcolor{accent}{\textbullet}\enspace for $d=b-1$, the pairs $(i,i),(4,i),(i,4)$ for $i=1,2,3$.
+
+For the first list the prefixes differ only in their final digit. In the second list the number of trailing copies of $b-1$ on the left is the number of trailing zeros on the right. A previous violation may persist. Equivalently, closure of these lists follows directly from the transitions below. When the second cell is unused we may choose any allowed label for it. All descendants stay within the node.
+
+Suppose the scale is changed by $g$. For $g=b$, subdivide each cell into $b$ pieces. In piece $i$ of a cell, append digit $i$ to its prefix. A dead prefix stays dead. Otherwise set the run length to one if the appended digit differs from its predecessor, and increment it on equality. For $g=1$ keep the cells. In the resulting $2g$ cells, take the adjacent pair starting at the cell containing the child's left endpoint. A missing second label beyond the array cannot be used. For definiteness choose it to be 1, except that a live first prefix with last digit $b-1$ uses its own run length for that label.
+
+In units of the new grid the left endpoints of the two children have coordinates $Ngx$ and $Ngx+N\rho'$ relative to the start of the first old cell. Here $\rho'=g\rho/2$. If the new range of $\rho'$ is $[u',v']$, use the integer ranges
+\[
+[gj,g(j+1)),\qquad
+[gj+\lfloor Nu'\rfloor,g(j+1)+\lceil Nv'\rceil).
+\tag{2}
+\]
+These contain the respective floors. Discard indices at least $2gN$. Dividing an index by $N$ gives the starting cell and its remainder gives the new position bin.
+
+A table gives an integer bound for each pair, position bin and signed binary state in units of $10^{-5}$. Use weights $W_i=10^5 w_i$ and $c=10^4 a_b$. For each valid child take the maximum of its entries over (2), with the updated pair and binary state. For their sum $S$ return
+\[
+\min\left(W_i,\max\left(0,\left\lceil\frac{10000S-cW_i}{16500}\right\rceil\right)\right).
+\tag{3}
+\]
+Use full weight for the absorbing state. Starting with table $B$ at the end of a path and applying (3) backwards gives an upper bound at its beginning.
+
+\subheading{2.3. Certificate and terminal justification}
+
+The finite assertion is that there is a table $B$ with entries in $[0,W_i]$ which dominates both backward evaluations of itself. Require full weight for two dead cells and also whenever $P=4$ and $j+\lfloor N\alpha/2\rfloor\le N$. The latter includes every case where the entire node fits inside a dead first cell.
+
+The verification constructs $B$ starting at the required full entries and zeros elsewhere. Replace each entry by the maximum of itself and the two backward evaluations. Stop after a pass with no increases. A separate checker reads the resulting table, verifies the mandatory entries, bounds and labels, then recomputes (2) and (3) directly. This is the complete finite assertion needed here.
+
+To apply it to a finite binary tree, allow extra binary digits beyond the units place and append base-$b$ digits past that place as needed. This is only for an upper bound on the cost. Begin a path at a node whose ratio is in $J$, then repeat from its endpoint. Continue until the scale $T$ at a return is at most one and the length is at most one. Such a return exists because each path decreases both lengths by fixed factors greater than one. Every original bad unit interval has all its descendants in cells whose prefixes are dead, since each new cell of width at most one is contained in some unit interval. If a final node stays in its first cell the mandatory first-cell bound applies. If it meets both cells they are both dead. Propagating the full weights up to the original bad unit interval still gives full weight because $\ell-a_b\ge\lambda$. At an original good unit interval any nonnegative bound suffices. Thus backward evaluation from the extended horizon bounds the true deficits. At every return the bound is again at most $B$. This argument never infers an integer solution from a fractional digit condition.
+
+\subheading{2.4. Initial entries}
+
+Assume for each of these seven bases there is a positive integer $e_b$ with
+\[
+|L/b^{e_b}-1|<10^{-5}.
+\tag{4}
+\]
+At the two children of the root take $T=b^{e_b}$. Both ratios belong to $J$. For the left child the first cell index is 0 or 1, with position bin $N-1$ or 0 respectively. For the right child it is 1, with bin $N/2-1$ or $N/2$. These inclusions follow from $3N<200000$. Cells 0, 1, 2 may all use a one-digit prefix with run length one. In cell 0 the fictitious initial zero is harmless since the next digit is positive throughout the part of that cell used here. No relevant integer has a leading zero run.
+
+Take the maximum over each child's two possibilities, with binary states $-1$ and $+2$ respectively. Apply (3) once at the root.
+
+In each of the seven cases the certificate requires that this upper bound be at most 2000 in units of $10^{-5}$. This gives the claimed total bound 0.14. The per-base output and input hashes are in the verification record.
+
+\heading{3. Bases 4, 8, 16 and 32}
+
+Write $b=2^r$ for $2\le r\le5$. Since $60\mid M$, prepend $r-1$ zeros to the initial 1 to obtain complete groups of $r$ bits. Four equal base-$b$ digits are four adjacent copies of the same word of $r$ bits starting on a group boundary. Four zero words or four all-one words are impossible on the binary tree. For zero words the initial group contains a 1, so the extra padding cannot cause an exception.
+
+Use the following finite automaton for each $r$. Let $\mathcal P$ consist of all fourfold repetitions of nonconstant $r$-bit words. Store the signed binary state, the longest suffix of the padded prefix that is a proper prefix of a pattern in $\mathcal P$ (the empty word is included), and the number of bits left modulo $r$. Initially these are $+1$, the padded group and 0. To update, append a permitted bit to the stored suffix and decrement the residue. If this gives a pattern and the new residue is 0 the child has full deficit. Otherwise retain the longest suffix which is a proper pattern prefix. Indeed deleting the newly appended bit from any new nonempty match or partial match yields a proper prefix that was a suffix before the step, hence a suffix of the stored word.
+
+Enumerate all states reachable without a hit. Start their bounds at zero, repeatedly applying (3) with these transitions, counting hits at full weight. An unchanged pass proves the required inequalities at each state. This bounds the true finite-depth deficits by backward induction, because after a hit the full weight is an upper bound, and an unhit unit leaf has deficit zero.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Base & $10^4a_b$ & States & Passes including last & Root in $10^{-5}$\\
+\midrule
+4 & 193 & 32 & 30 & 2768\\
+8 & 51 & 168 & 41 & 461\\
+16 & 11 & 593 & 40 & 77\\
+32 & 2 & 1437 & 38 & 0\\
+\bottomrule\end{tabular*}\end{center}
+
+The total root deficit here is at most $0.03306<0.04$.
+
+\heading{4. All remaining bases}
+
+\subheading{4.1. Capacity of one interval}
+
+Use $D$ from (1) for arbitrary sets of marked unit leaves with fixed charge $a$. Define their capacity to be the same quantity with zero charge. Adding a set of leaves increases $D$ by at most the capacity of the added set. Indeed at each node the increase is at most $w$ and at most the sum of the child increases divided by $\lambda$. This also proves subadditivity of capacity.
+
+Fix
+\[
+d=13/18,\qquad C=147/100,\qquad 2^d\le\lambda.
+\]
+For any interval of width $u$ within or across a binary node of length $l$, the marked unit leaves contained in the interval have capacity at most
+\[
+C(u/l)^d.
+\tag{5}
+\]
+
+Here is a proof including the finite constant check. Continue valid prefixes infinitely, and use their real values in the binary interval. Every prefix has at least one such continuation. These values are strictly inside the corresponding unit interval whenever the prefix is a leaf, since an eventually constant tail is forbidden. The convex hulls for positive states, scaled to the unit interval, are
+\[
+[1/15,(15-2^i)/15]\quad(i=1,2,3).
+\]
+The lexicographically least tail is the periodic repetition of 0001, and the greatest starts with the allowed remaining ones, then repeats 0111. Negative states give the reflections. Write $m_i$ for the hull widths, namely $12/15,10/15,6/15$. At each split with two children the open interval between their hulls has width $l/15$. The only child in the unary case has the same hull as its parent. In particular any two distinct descendants of length $l'$ have hulls at distance at least $2l'/15$, by their first differing bit.
+
+Prove (5) by induction on height. If the leaf itself is marked then $u\ge l$ and the estimate holds. If only one child contains marked leaves, apply induction to the child and use $2^d\le\lambda$. Otherwise reflect to the positive state $i=1$ or $2$. The interval touches a suffix of the left child hull and a prefix of the right child hull. We can bound the cost by stopping nine \textbf{further} bits into each child, allowing full cost on each descendant hull touched. If the original tree ends earlier, extend its marked leaves to all their descendants at that depth. All those hulls are in the interval, and full weight propagates to full weight at zero charge. For a deeper original tree, the full weight upper bound at the stopping depth suffices.
+
+The following recursion makes this a small finite check. In a positive state $i$ list the hulls of its descendants $j$ steps down, ordered from either end. For each one record the distance from that end to its nearer endpoint and the upper cost of including all hulls up to and including this one. At $j=0$ the sole entry is $(0,W_i)$. To pass to $j>0$ concatenate the child lists in the selected order, reversing the direction inside a negative state by reflection. Halve the distances, then for the second child add the first child's scaled hull width and the gap $1/15$. Map each cost $v$ to
+\[
+\min(W_i,\lceil 20(v+v_{\rm old})/33\rceil)
+\]
+where $v_{\rm old}$ is zero for the first child and the full first-child weight for the second. Rounding is always upwards.
+
+At the two-child split use the lists from the left end of positive states 1 and $i+1$ at $j=9$. The first list represents a suffix of the reflected left child. For every pair $(x,v),(y,z)$ the check gives
+\[
+10^{-5}\min(W_i,\lceil20(v+z)/33\rceil)
+\le C\left(1/15+(x+y)/2\right)^d .
+\]
+The actual interval must span at least this normalized width for its last touched hull on either side. There are 63020 and 40826 pairs respectively. Distances have denominator $15\cdot2^9$ before the last halving, so raising to the 18th power gives integer comparisons. This proves (5).
+
+\subheading{4.2. Cuts and the scales to be paid for}
+
+Fix $b\ge12$ other than 16 or 32. Put
+\[
+H=b^3+b^2+b+1,\quad P=H-1,\quad B=b^4 .
+\]
+For the suffix scale $t=b^s$, $s\ge0$, delete the intervals
+\[
+[t(pB+jH),t(pB+jH+1)),\qquad p\ge0,\quad 0\le j<b,\quad (p,j)\ne(0,0).
+\]
+These are exactly the cuts for four copies of digit $j$ above the suffix. Excluding $(0,0)$ prevents fictitious leading zeros. Since $(b-1)H=B-1$, join the two cuts touching at each positive multiple of $Bt$. This gives singles of width $t$ and doubles of width $2t$. The gap between successive cuts is at least $Pt$, and between doubles at least $(B-2)t$. The first cut starts at $Ht$.
+
+Choose $b_0$ as the largest first-column value at most $b$, and use that row's $A,q$. Set $a_b=\lambda Cq/P^d$. The factor $\lambda$ is needed for the discount in (6).
+
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+$b_0$ & $A$ & $q$\\
+\midrule
+12 & 3.7 & 0.565\\
+14 & 4.3 & 0.507\\
+16 & 5.8 & 0.436\\
+20 & 6.1 & 0.421\\
+32 & 10.5 & 0.344\\
+50 & 15.6 & 0.308\\
+64 & 20.6 & 0.282\\
+128 & 25.9 & 0.242\\
+\bottomrule\end{tabular*}\end{center}
+
+We show that in any node of length $l\ge APt$ the deficit for the union of all cuts of scales at most $t$ is zero. Induct on $s$, taking no smaller cuts when $s=0$. For each $s$ it suffices to consider
+\[
+y=l/(Pt)\in[A,2A),
+\]
+since larger nodes may be bisected repeatedly until this holds. Take
+\[
+h=\lfloor\log_2(y b_0/A)\rfloor.
+\]
+Then $h\ge1$ and every depth-$h$ descendant has length $l'=l/2^h\ge APt/b_0\ge APt/b>15t$, by $A b_0^2>15$. In particular the depth fits inside the tree. Each such descendant has zero deficit from smaller scales by induction. Its full deficit is at most the capacity of its scale-$t$ cuts by the increase bound in Section 4.1.
+
+Each cut can affect at most one depth-$h$ descendant because $2l'/15>2t$. At most one double can affect the starting node, since
+\[
+m_1 y < 2m_1A < b_0-1 \le b-1=(B-b)/P < (B-2)/P .
+\]
+Here affecting a node requires a marked unit leaf inside it, hence intersection with the node's hull.
+
+\subheading{4.3. Charging the ancestors}
+
+Suppose the starting node has positive deficit. Keep it and, down to depth $h$, every positive child of a kept node. Every kept node above depth $h$ has a kept child by (1). In this argument use only the scales through $t$. Let $S_j,W'_j$ be the sums of deficits and weights at kept nodes of depth $j$, respectively. Every positive node satisfies $\lambda D_b+a_bw\le\sum_{\rm child}D_b$. Thus
+\[
+\lambda S_j+a_b W'_j\le S_{j+1}.
+\]
+Put $Z=\sum_{j=0}^{h-1}\lambda^{-j}W'_j$. Divide the level inequalities by $\lambda^{j+1}$ and sum. As $S_0>0$, this gives
+\[
+\frac{a_b}{\lambda} Z
+< S_0+\frac{a_b}{\lambda} Z \le \lambda^{-h} S_h .
+\tag{6}
+\]
+At $h=1$ this implies $S_1>a_b W'_0$, which also follows immediately from positivity.
+
+Let $k$ count the distinct scale-$t$ cuts affecting the kept nodes at depth $h$. Each kept node there needs at least one such cut. By uniqueness of its descendant, each cut is counted once. There is at most one double. By subadditivity, (5), and $2^d\le\lambda$, the right side of (6) is at most
+\[
+\lambda^{-h} C(k-1+2^d)(t/l')^d
+\ \le\ C(k+\lambda-1)/(yP)^d .
+\tag{7}
+\]
+
+To bound $Z$ below, a kept node at depth $j$ with state magnitude $i$ can contain at most
+\[
+K_i(j)=1+\lfloor m_i y/2^j\rfloor
+\]
+of the $k$ cuts assigned to the depth-$h$ nodes under it. This uses the gap $Pt$ between cuts and the hull width. Let $z_i(j,r)$ be the following relaxed minimum discounted cost starting in this node, with $r$ assigned cuts. Set $z_i(j,0)=0$. For $r>K_i(j)$ put $z_i(j,r)=+\infty$. At $j=h$ all allowed counts cost zero. Otherwise for $1\le r\le K_i(j)$ put
+\[
+z_i(j,r)=w_i+\lambda^{-1}
+\min_{u+v=r}(z_1(j+1,u)+z_{i+1}(j+1,v)),
+\]
+where both counts are nonnegative, and at $i=3$ require $v=0$ with zero cost for that missing child. Empty minima are infinite. This relaxation includes the actual allocation of all $k$ cuts, so $Z\ge z_i(0,k)$ for the initial state $i$.
+
+For the eight rows above the exact finite check is
+\[
+k+\lambda-1\ \le\ q\,z_i(0,k)\,y^d
+\tag{8}
+\]
+for all positive counts of finite cost. To see why only finitely many $y$ need testing, all cap jumps occur at integer multiples of $1/m_i$ for some $i$. Indeed a jump at depth $j$ is an integer multiple of $2^j/m_i$. Start at $A$ and test every such multiple of $1/m_i$ in $[A,2A)$. Between successive test points the cap functions stay fixed. An increase in $h$ can only increase the minimum cost, by restricting a longer allocation to the previous depths. The factor $y^d$ increases. Thus the left endpoints suffice, including the case of simultaneous jumps. Raising to the 18th power checks (8) with rationals, in 65, 74, 155, 166, 401, 852, 1461 and 2335 cases respectively.
+
+Combining (7), (8) and $z_i(0,k)\le Z$ gives
+\[
+\lambda^{-h} S_h
+\le \frac{C(k+\lambda-1)}{(yP)^d}
+\le \frac{Cq}{P^d} z_i(0,k)
+\le \frac{a_b}{\lambda} Z,
+\]
+contradicting (6). This proves the zero-deficit claim.
+
+\subheading{4.4. Root cost and the infinite sum}
+
+At the root the scales with $y\ge A$ contribute zero deficit as a group by the claim, or there are none. A larger scale that can hit $[L,2L)$ must have $Ht<2L$, hence $1/2<y<A$. At most one power of $b$ qualifies because $2A<b$. Charge it by capacity. There are at most $1+\lfloor m_1 y\rfloor$ relevant cuts with at most one double. Its root cost is bounded by
+\[
+\frac{C}{P^d}\frac{m_1 y+\lambda}{y^d}
+\ \le\ \frac{C}{P^d}(A^{1-d}+\lambda^2)
+\ <\ \frac{6C}{P^d}.
+\]
+Here $A^5\le3^{18}$ in every row.
+
+For $12\le b<128$ omit 16 and 32 and round $P^{-13/18}$ up to a multiple of $10^{-12}$ by testing integer powers. The remaining sum of $P^{-d}$ is at most
+\[
+\sum_{b\ge128}b^{-13/6}\le\int_{127}^\infty x^{-13/6}\,dx=\frac{6}{7}\,127^{-7/6}.
+\]
+Rounding the last power upwards in the same way yields
+\[
+\sum a_b\le 0.0459399315505107285 < 0.0463,\qquad
+\sum D_b(\mathrm{root})\le0.39713885197812 <0.50
+\]
+for the bases of this section.
+
+\heading{5. Infinitely many lengths and exact maxima}
+
+For any integer $Q>1$, divide the seven-dimensional unit cube into $Q^7$ half-open boxes of side $1/Q$. Place the fractional parts of the coordinates of
+\[
+j(60\log_b 2)_{b=3,5,6,7,9,10,11},\qquad j=0,\ldots,Q^7,
+\]
+in the boxes. Two occupy the same box. Taking the positive difference of the indices times 60 gives $M$ with $|M\log_b2-e_b|<1/Q$ for integers $e_b$ simultaneously. These $M$ are unbounded as $Q$ grows, since no positive power of 2 equals a power of 3. By continuity (4) holds for all sufficiently large $Q$ in this construction. No rational independence of the seven coordinates is needed.
+
+The charges in Section 1 sum to at most $0.1886<\ell-\lambda=0.18928$, and the root deficits to at most $0.68$. The weight inequality therefore gives at least $\lambda^M/4$ surviving unit intervals. This proves the first assertion.
+
+For the second, partition the original interval into aligned tiles of width 16. The right endpoint of each tile has at least four terminal zeros in base 2. Starting at any survivor inside that tile, let $x$ be the first later integer with a four-run. By \href{https://github.com/lefttosolve2/open-math-agents/pull/244737}{faddat's carry lemma}, $x-1$ has a three-run, and minimality gives $R(x-1)=3$. The predecessor stays in the tile, even when $x$ is the right endpoint. This is the first-crossing argument of \href{https://github.com/lefttosolve2/open-math-agents/pull/120594}{perturbedmuffin's reduction}. Each such tile held at most 16 survivors. The exact-three count follows, and the dyadic intervals for distinct $M$ are disjoint.
+
+\heading{6. Finite certificates and scope}
+
+\local{VERIFICATION.md}{Replay instructions and receipts} accompany this argument. \local{verification/four/phase.py}{phase.py} computes the ratio intervals in Section 2 exactly. \local{verification/four/boxes.c}{boxes.c} constructs the tables. \local{verification/four/replay.py}{replay.py} uses a separate integer construction of the length ranges, and \local{verification/four/check\_table.c}{check\_table.c} tests the exported bounds directly. \local{verification/four/powers.py}{powers.py} enumerates the aligned patterns in Section 3. \local{verification/four/tail.py}{tail.py} checks the rational inequalities of Sections 1 and 4.
+
+The result is a computer-assisted mathematical argument. The complete Lean result concerns $k\ge4$. The modules \local{proof/FourAccounting.lean}{FourAccounting} and \local{proof/FourLengths.lean}{FourLengths} verify auxiliary inequalities and a recurrence-of-lengths lemma. No official verdict or priority claim is made here.
+
+\subheading{How to inspect the numerical certificate}
+
+The two checks have different tasks. The table generator finds a candidate bound for each discrete state. The checker reconstructs the two schedules independently and verifies every inequality against those candidate numbers. Thus a search that took a different route to the same table would provide the same certificate.
+
+\begin{center}\small
+\begin{tabular}{@{}r@{\quad}rrrrrrr@{}}\toprule
+Base & 3 & 5 & 6 & 7 & 9 & 10 & 11\\
+\midrule
+Upper bound at root, in $10^{-5}$ & 0 & 0 & 464 & 857 & 0 & 484 & 274\\
+Allowed ceiling, in $10^{-5}$ & 2000 & 2000 & 2000 & 2000 & 2000 & 2000 & 2000\\
+\bottomrule\end{tabular}
+\end{center}
+Here the ceiling, rather than the smaller computed sum, is used in the proof.
+At the root the argument reserves a total of $0.14+0.04+0.50=0.68$ for deficits.
+The initial binary weight is one, so at least $0.32$ remains before replacing it by the simpler lower bound $1/4$.
+The charge comparison is separate. It uses $0.1166+0.0257+0.0463=0.1886<0.18928$.
+Both inequalities are needed.
+
+\heading{Sources and verification}
+\refitem{1}{\href{https://oeis.org/A401617}{OEIS A401617}. Charles L. Hohn's question about the maximum over all ordinary integer bases.}
+\refitem{2}{\href{https://github.com/lefttosolve2/open-math-agents/tree/8e95e68065af13984efe5b982fbcdfa1e2d7bf2f}{Left to Solve}. The statement is due to gblacher2. We use the reduction by perturbedmuffin and the carry lemma of faddat. The six-digit observation in note 2422682 is due to wzwzwz9394.}
+\refitem{3}{See \local{SOURCES.md}{the provenance record} for source versions and attribution.
+The \local{VERIFICATION.md}{reproduction guide} specifies inputs, exact checks and their scope.}
+
+\smallskip
+{\small\color{muted}\textbf{Disclosure.}
+This mathematical work and its exposition were produced with OpenAI Codex.
+The original proof files identify GPT-6. The continuation and publication used GPT-6.3 Astra. The repository owner authorized publication and is not credited with a mathematical proof.
+These results have not been certified as a solution by Left to Solve. No claim of priority is made.\par}
+\end{document}

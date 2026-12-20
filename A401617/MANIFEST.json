@@ -1,0 +1,183 @@
+{
+  "sequence": "A401617",
+  "edition": "Research note, December 2026",
+  "scope": "Infinitely many exact maxima for each fixed k at least three.",
+  "status": "Partial results. The original conjecture is not settled here.",
+  "entry": "README.md",
+  "verification": "VERIFICATION.md",
+  "provenance": "SOURCES.md",
+  "published_inputs": "Curated mathematical sources and scripts. No private working files, historical drafts, toolchains, caches, compiled binaries or generated bulk tables.",
+  "hashing": "All files in this directory except MANIFEST.json, which excludes itself.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 21,
+      "sha256": "a04c1ecee5f831666e805f64d7ab9b1f22cbb8550d7ca83bdad379e5f9a7439c"
+    },
+    {
+      "path": "A401617.pdf",
+      "bytes": 229438,
+      "sha256": "113f4c0e8c0f30dd06b0ac1ce5c10495510920cb69478b3109fe862ed58fc924"
+    },
+    {
+      "path": "FOUR.md",
+      "bytes": 24236,
+      "sha256": "d7b1d6c3c38b609a1bcfd1c3c8dad2ebe197c6709c1e0d48a771113ecc534c2d"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 1415,
+      "sha256": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    },
+    {
+      "path": "PROOF.md",
+      "bytes": 10401,
+      "sha256": "49b87f84139a50256f078aa116db53c1e945b5717b34b39ff144c2d22773e725"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2137,
+      "sha256": "23544fde82cb8046d48af7cc7f5bfb8093032f53ea2ea59094e942e542374e9f"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 2679,
+      "sha256": "9cfa4ca4830d7b5569b8a0ef1630b64558e79f3557084814ae85eb80d2fc34a0"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "bytes": 5241,
+      "sha256": "604f999380e5af6299ff556ca40f4d4d91c407c88b23013a737c8c819ce1e94e"
+    },
+    {
+      "path": "evidence/examples.json",
+      "bytes": 1539,
+      "sha256": "487258ced8cdc381ccc1072a5e9162cc94c157b1291234a46001a5d34657c23f"
+    },
+    {
+      "path": "evidence/four.json",
+      "bytes": 7904,
+      "sha256": "05a08decec1a7c8f36d6b04196b8f9700d22ed163617149f3bb4f4b06218881a"
+    },
+    {
+      "path": "evidence/lean.json",
+      "bytes": 5827,
+      "sha256": "9bb594a1d166e76660b03cf8e2aa720e13a56d45723a27f70a2135467482a524"
+    },
+    {
+      "path": "lean-files.json",
+      "bytes": 1968,
+      "sha256": "5100876a4b806ebc8df547c8bbc236e58dddb343c6debc50791744151cf0765b"
+    },
+    {
+      "path": "paper/A401617.tex",
+      "bytes": 43670,
+      "sha256": "09059b48ac6572a09bfff03b4736e90d674f9ca9eb32e34df6fb9b036d0a3c1f"
+    },
+    {
+      "path": "proof/Bounds.lean",
+      "bytes": 10089,
+      "sha256": "bcc04c3796f7ca4564a9fc920decd7d9e751ca9f041331c4191a0bc74fa8abf8"
+    },
+    {
+      "path": "proof/ExactLevels.lean",
+      "bytes": 4940,
+      "sha256": "f25d229e86aca086a6c8cd5792fb3e95d26acb9feb6c0a1b58616d8ff02b0fc8"
+    },
+    {
+      "path": "proof/FiveFree.lean",
+      "bytes": 4028,
+      "sha256": "6dfba56ea410c4b5d2841a5a15944cb248d02a3c7d81331a6b9121a5c52c4679"
+    },
+    {
+      "path": "proof/FourAccounting.lean",
+      "bytes": 3905,
+      "sha256": "91cbeae186b5436508604339e01c7ae16e3b381feb87813b3dbed07abb981526"
+    },
+    {
+      "path": "proof/FourLengths.lean",
+      "bytes": 4214,
+      "sha256": "86049f81c6d699d2b78bae0f72cbe905d39685f3b813f6fb3066464746cb1573"
+    },
+    {
+      "path": "proof/Frequency.lean",
+      "bytes": 5830,
+      "sha256": "db43674a7285fc67fafe3a4e9cc73f85b8b052bde4a775eeb2f6bbd4fdd6b323"
+    },
+    {
+      "path": "proof/IntervalCount.lean",
+      "bytes": 8903,
+      "sha256": "8224a8869c8707d851f7eb117d26a43d1b8b3ae31207e4e1b8a142ad786ba28a"
+    },
+    {
+      "path": "proof/LayerCosts.lean",
+      "bytes": 7589,
+      "sha256": "fd4721588539d4b5cd4ad29826ffd0a8a459c07297e506f1a85810b2bf465c77"
+    },
+    {
+      "path": "proof/PriceBounds.lean",
+      "bytes": 5330,
+      "sha256": "680fb3893f840f5fdcf119b779c20d17cdd1c864a2a91eca81fe520a5d70a7fa"
+    },
+    {
+      "path": "proof/RunLayers.lean",
+      "bytes": 8359,
+      "sha256": "2970a444ff3686159de971b5bd71194bcaf9b667a308ab6fb24c6d872a4be1ff"
+    },
+    {
+      "path": "proof/SourceRun.lean",
+      "bytes": 4831,
+      "sha256": "b7f3a9b580835f42d41410a232d0679ebe1f785f0825bee0851d8d11e7a9209d"
+    },
+    {
+      "path": "verification/check_five.py",
+      "bytes": 4361,
+      "sha256": "827f79ff088949a9bb45df536f219450844d36f9edc1a0798d2c45e11a2b1446"
+    },
+    {
+      "path": "verification/four/boxes.c",
+      "bytes": 6202,
+      "sha256": "7baa5294a689c53f5e6dbe78977cef18cc18120e4a7e1c672806c5bcaf7f89de"
+    },
+    {
+      "path": "verification/four/check_table.c",
+      "bytes": 4441,
+      "sha256": "3edd0200d2a45f345e591f96aac6c967cbd68e99ca1420f2b758250beb592bc5"
+    },
+    {
+      "path": "verification/four/phase.py",
+      "bytes": 1547,
+      "sha256": "2054c95fde4e27c0a83f14fa197b65c570a13b40169c00fd7d5ba8b48ae0db04"
+    },
+    {
+      "path": "verification/four/powers.py",
+      "bytes": 2071,
+      "sha256": "7f9b08e0489b652ab8f3b525719d2c5eb8308ace0721515c766d349b37937236"
+    },
+    {
+      "path": "verification/four/replay.py",
+      "bytes": 4245,
+      "sha256": "fffcb15708728b53d64ae692c95e4154733b98a45df8f33662f7fd2b5dd86032"
+    },
+    {
+      "path": "verification/four/tail.py",
+      "bytes": 4294,
+      "sha256": "e2f077b9e459c7eef53cf3d163d5ce8f2ece4e634994a56d2c11d6fcf72645a2"
+    },
+    {
+      "path": "verification/full_tiles.py",
+      "bytes": 1718,
+      "sha256": "0e14d0931156b01fb96aad371e4342f8f31a3dabac5fc70f6536ed9ce4aa2636"
+    },
+    {
+      "path": "verify_lean.py",
+      "bytes": 5416,
+      "sha256": "2aac9ef3c3d0714f432820790f854be1f78c39ca5bed964c61cb7bc2b79c945d"
+    }
+  ]
+}

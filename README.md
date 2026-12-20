@@ -10,6 +10,7 @@ The notes below report progress on open questions. Each directory contains the E
 |---|---|---|---|
 | [A065075](A065075/) | Almost every positive integer not divisible by three occurs. The paper gives a density proof, a formal two-sided gap bound and finite coverage through 1,000,101. | [PDF](A065075/A065075.pdf) | [Checks](A065075/VERIFICATION.md) · [ZIP](A065075.zip) |
 | [A335898](A335898/) | For every fixed positive $r$, the sequence attains $2^k+r$ for arbitrarily large $k$. The written proof gives modular coverage. Two families of adjacent pairs are formalized. | [PDF](A335898/A335898.pdf) | [Checks](A335898/VERIFICATION.md) · [ZIP](A335898.zip) |
+| [A401617](A401617/) | Every fixed maximum run length $k\ge3$ occurs infinitely often across integer bases. Lean covers $k\ge4$ and a computer-assisted proof covers $k=3$. | [PDF](A401617/A401617.pdf) | [Checks](A401617/VERIFICATION.md) · [ZIP](A401617.zip) |
 
 ## Further results on the two digit problems
 

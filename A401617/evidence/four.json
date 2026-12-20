@@ -1,0 +1,239 @@
+{
+  "start": "2026-12-20T17:10:18+00:00",
+  "compiler_sha256": "f8278dcae9251347a8cfe877d9ffde1694b47662b867d7880d4a6e143e7f3139",
+  "files": {
+    "boxes.c": "7baa5294a689c53f5e6dbe78977cef18cc18120e4a7e1c672806c5bcaf7f89de",
+    "check_table.c": "3edd0200d2a45f345e591f96aac6c967cbd68e99ca1420f2b758250beb592bc5",
+    "phase.py": "2054c95fde4e27c0a83f14fa197b65c570a13b40169c00fd7d5ba8b48ae0db04",
+    "powers.py": "7f9b08e0489b652ab8f3b525719d2c5eb8308ace0721515c766d349b37937236",
+    "replay.py": "fffcb15708728b53d64ae692c95e4154733b98a45df8f33662f7fd2b5dd86032",
+    "tail.py": "e2f077b9e459c7eef53cf3d163d5ce8f2ece4e634994a56d2c11d6fcf72645a2"
+  },
+  "runs": [
+    {
+      "start": "2026-12-20T17:10:18+00:00",
+      "case": [
+        3,
+        4500,
+        635,
+        485,
+        306,
+        1054,
+        665,
+        2000
+      ],
+      "boxes": [
+        "base 3 grid 4500 charge 635 rows 23 lambda 16500",
+        "iteration 1 increases 401831 maximum 100000 children 0 0 root 0",
+        "iteration 2 increases 0 maximum 0 children 0 0 root 0"
+      ],
+      "check_table": [
+        "PASS path 485 inequalities 648000",
+        "PASS path 1054 inequalities 648000",
+        "PASS base 3 root 0"
+      ],
+      "sha256": {
+        "phase.h": "ff3dfedd136aef5620321ee541aa9f239fd688eb93157c7b27571abf9bd1dfcf",
+        "audit.h": "dddaa7fce8d83b5bc9a46d3beb8f46b36cd1feadbd1ae4af31fd81a9dce5b16e",
+        "bounds.bin": "567f874d02ec1f024acd8b0c52a46de34d8495598d2925044576adb48d94c997"
+      },
+      "end": "2026-12-20T17:10:26+00:00"
+    },
+    {
+      "start": "2026-12-20T17:10:26+00:00",
+      "case": [
+        5,
+        10000,
+        190,
+        1493,
+        643,
+        339,
+        146,
+        2000
+      ],
+      "boxes": [
+        "base 5 grid 10000 charge 190 rows 37 lambda 16500",
+        "iteration 1 increases 1137675 maximum 100000 children 0 0 root 0",
+        "iteration 2 increases 0 maximum 0 children 0 0 root 0"
+      ],
+      "check_table": [
+        "PASS path 1493 inequalities 2280000",
+        "PASS path 339 inequalities 2280000",
+        "PASS base 5 root 0"
+      ],
+      "sha256": {
+        "phase.h": "d4382ab2199a210b2817e402e3fa127685e69d0712f04b80619dd8e8c038f528",
+        "audit.h": "e58af4406fa7938f5071123714befe3067563c39b33c5fe6ac176719a2bb8b69",
+        "bounds.bin": "1d13b2e4d0a625b642535111e546a0acd17a3eadad92946780b9291d9522025f"
+      },
+      "end": "2026-12-20T17:10:54+00:00"
+    },
+    {
+      "start": "2026-12-20T17:10:54+00:00",
+      "case": [
+        6,
+        10800,
+        130,
+        791,
+        306,
+        1719,
+        665,
+        2000
+      ],
+      "boxes": [
+        "base 6 grid 10800 charge 130 rows 44 lambda 16500",
+        "iteration 1 increases 1279494 maximum 100000 children 1602 462 root 464",
+        "iteration 2 increases 0 maximum 0 children 1602 462 root 464"
+      ],
+      "check_table": [
+        "PASS path 791 inequalities 2916000",
+        "PASS path 1719 inequalities 2916000",
+        "PASS base 6 root 464"
+      ],
+      "sha256": {
+        "phase.h": "1d39a9499e53ef146e0bccd397f7c6f001cbb190c859e830a102a1a279b6dddc",
+        "audit.h": "975e9f8f46f7e5e4de6163db9d302e0782e46f9a682118cc707fd7650f1d7170",
+        "bounds.bin": "12799800c35a3a1dca8d1006b92b26bf20509363e3d96f8c95e43e4d8e1ba02a"
+      },
+      "end": "2026-12-20T17:11:37+00:00"
+    },
+    {
+      "start": "2026-12-20T17:11:37+00:00",
+      "case": [
+        7,
+        15316,
+        87,
+        1603,
+        571,
+        5115,
+        1822,
+        2000
+      ],
+      "boxes": [
+        "base 7 grid 15316 charge 87 rows 51 lambda 16500",
+        "iteration 1 increases 2013539 maximum 100000 children 2278 6 root 857",
+        "iteration 2 increases 0 maximum 0 children 2278 6 root 857"
+      ],
+      "check_table": [
+        "PASS path 1603 inequalities 4778592",
+        "PASS path 5115 inequalities 4778592",
+        "PASS base 7 root 857"
+      ],
+      "sha256": {
+        "phase.h": "2a096d8a0a6a7f3c7e8f7df609cc45759afa8c70a7056f813a0c06666c737550",
+        "audit.h": "7022df3112ce99e600e50b0e95944445f962d6c46f015c6e5c03271cc6167b76",
+        "bounds.bin": "6bfc5a7f0623d0676cc127ecdeb05600414f0fde348e3d37ca5fe364ec03bd8e"
+      },
+      "end": "2026-12-20T17:14:19+00:00"
+    },
+    {
+      "start": "2026-12-20T17:14:19+00:00",
+      "case": [
+        9,
+        18000,
+        51,
+        485,
+        153,
+        2108,
+        665,
+        2000
+      ],
+      "boxes": [
+        "base 9 grid 18000 charge 51 rows 65 lambda 16500",
+        "iteration 1 increases 3392345 maximum 100000 children 0 0 root 0",
+        "iteration 2 increases 0 maximum 0 children 0 0 root 0"
+      ],
+      "check_table": [
+        "PASS path 485 inequalities 7128000",
+        "PASS path 2108 inequalities 7128000",
+        "PASS base 9 root 0"
+      ],
+      "sha256": {
+        "phase.h": "79ad42d7a5ff522f098a4ce8e490bf489d6b0b3d52e5e3e1e10f60fea6dc3adf",
+        "audit.h": "a7f271789732fbaf7b82b19863679b8c246dbcf0bccc81dfa5f3df3afafd5d42",
+        "bounds.bin": "8d0b3989b988ba74c63f86a301ac533e40f4476fb6d33068d168231e8911b0f4"
+      },
+      "end": "2026-12-20T17:16:30+00:00"
+    },
+    {
+      "start": "2026-12-20T17:16:30+00:00",
+      "case": [
+        10,
+        20000,
+        40,
+        2136,
+        643,
+        2621,
+        789,
+        2000
+      ],
+      "boxes": [
+        "base 10 grid 20000 charge 40 rows 72 lambda 16500",
+        "iteration 1 increases 3465841 maximum 100000 children 1198 0 root 484",
+        "iteration 2 increases 0 maximum 0 children 1198 0 root 484"
+      ],
+      "check_table": [
+        "PASS path 2136 inequalities 8760000",
+        "PASS path 2621 inequalities 8760000",
+        "PASS base 10 root 484"
+      ],
+      "sha256": {
+        "phase.h": "fe620a8e66633898351409a5c80c7e310f474bea76ae64701584e58285a4dac8",
+        "audit.h": "6380155392dea21f055fdbcf97046c6841e76e5ad0937dfdbe1d303601fc3992",
+        "bounds.bin": "7a53c82ad74753442ad5362c3b021652984dcaf591ed983e9638ba50d01248c1"
+      },
+      "end": "2026-12-20T17:20:39+00:00"
+    },
+    {
+      "start": "2026-12-20T17:20:39+00:00",
+      "case": [
+        11,
+        22000,
+        33,
+        3411,
+        986,
+        3283,
+        949,
+        2000
+      ],
+      "boxes": [
+        "base 11 grid 22000 charge 33 rows 79 lambda 16500",
+        "iteration 1 increases 3602551 maximum 100000 children 781 0 root 274",
+        "iteration 2 increases 0 maximum 0 children 781 0 root 274"
+      ],
+      "check_table": [
+        "PASS path 3411 inequalities 10560000",
+        "PASS path 3283 inequalities 10560000",
+        "PASS base 11 root 274"
+      ],
+      "sha256": {
+        "phase.h": "b8c74fd8d714760a387b6cbc819a1d3fe669cc03773ef9a778a39c69ee83e6d7",
+        "audit.h": "0952ee69b9e6d73993e3301960289592a5d2693b982305e4e7a6532e1aa2f0e9",
+        "bounds.bin": "3747e4cb3bdd8ff99789ed65fe71d11c80f2ac320c6973b791638b809f13b4d6"
+      },
+      "end": "2026-12-20T17:27:16+00:00"
+    }
+  ],
+  "powers.py": [
+    "power 4 states 32 cost 193 root 2768 steps 30",
+    "power 8 states 168 cost 51 root 461 steps 41",
+    "power 16 states 593 cost 11 root 77 steps 40",
+    "power 32 states 1437 cost 2 root 0 steps 38",
+    "power sum 3306 PASS"
+  ],
+  "tail.py": [
+    "capacity 1 63020 PASS",
+    "capacity 2 40826 PASS",
+    "group 12 A 37/10 q 113/200 cases 65 PASS",
+    "group 14 A 43/10 q 507/1000 cases 74 PASS",
+    "group 16 A 29/5 q 109/250 cases 155 PASS",
+    "group 20 A 61/10 q 421/1000 cases 166 PASS",
+    "group 32 A 21/2 q 43/125 cases 401 PASS",
+    "group 50 A 78/5 q 77/250 cases 852 PASS",
+    "group 64 A 103/5 q 141/500 cases 1461 PASS",
+    "group 128 A 259/10 q 121/500 cases 2335 PASS",
+    "tail charge upper 91879863101021457/2000000000000000000 root upper 9928471299453/25000000000000"
+  ],
+  "end": "2026-12-20T17:27:16+00:00",
+  "result": "PASS"
+}

@@ -1,0 +1,226 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "manifest": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+  "plan": "5100876a4b806ebc8df547c8bbc236e58dddb343c6debc50791744151cf0765b",
+  "flags": [
+    "-j2",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "modules": [
+    {
+      "name": "IntervalCount.lean",
+      "sha256": "8224a8869c8707d851f7eb117d26a43d1b8b3ae31207e4e1b8a142ad786ba28a",
+      "axioms": {
+        "DigitAvoidance.tile_count_nonzero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitAvoidance.gap_growth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "RunLayers.lean",
+      "sha256": "2970a444ff3686159de971b5bd71194bcaf9b667a308ab6fb24c6d872a4be1ff",
+      "axioms": {
+        "DigitAvoidance.gaps_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitAvoidance.active_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "LayerCosts.lean",
+      "sha256": "fd4721588539d4b5cd4ad29826ffd0a8a459c07297e506f1a85810b2bf465c77",
+      "axioms": {
+        "DigitAvoidance.loss_count": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitAvoidance.edges_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitAvoidance.binary_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "PriceBounds.lean",
+      "sha256": "680fb3893f840f5fdcf119b779c20d17cdd1c864a2a91eca81fe520a5d70a7fa",
+      "axioms": {
+        "DigitAvoidance.price_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "Frequency.lean",
+      "sha256": "db43674a7285fc67fafe3a4e9cc73f85b8b052bde4a775eeb2f6bbd4fdd6b323",
+      "axioms": {
+        "DigitAvoidance.four_steps": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "Bounds.lean",
+      "sha256": "bcc04c3796f7ca4564a9fc920decd7d9e751ca9f041331c4191a0bc74fa8abf8",
+      "axioms": {
+        "DigitAvoidance.cost_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitAvoidance.all_stages": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitAvoidance.abundance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "SourceRun.lean",
+      "sha256": "b7f3a9b580835f42d41410a232d0679ebe1f785f0825bee0851d8d11e7a9209d",
+      "axioms": {
+        "DigitAvoidance.carry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "FiveFree.lean",
+      "sha256": "6dfba56ea410c4b5d2841a5a15944cb248d02a3c7d81331a6b9121a5c52c4679",
+      "axioms": {
+        "DigitAvoidance.run_implies_deleted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitAvoidance.avoid_five": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "ExactLevels.lean",
+      "sha256": "f25d229e86aca086a6c8cd5792fb3e95d26acb9feb6c0a1b58616d8ff02b0fc8",
+      "axioms": {
+        "DigitAvoidance.exact_count": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitAvoidance.unbounded_five_free": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DigitAvoidance.from_four": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "FourAccounting.lean",
+      "sha256": "91cbeae186b5436508604339e01c7ae16e3b381feb87813b3dbed07abb981526",
+      "axioms": {
+        "FourRun.positive_node": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FourRun.mass_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FourRun.discount": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FourRun.no_positive_root": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FourRun.total_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "FourLengths.lean",
+      "sha256": "86049f81c6d699d2b78bae0f72cbe905d39685f3b813f6fb3066464746cb1573",
+      "axioms": {
+        "FourRun.simultaneous": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    }
+  ],
+  "reports": 24,
+  "status": "PASS",
+  "driver_sha256": "2aac9ef3c3d0714f432820790f854be1f78c39ca5bed964c61cb7bc2b79c945d",
+  "runs": [
+    {
+      "status": "PASS",
+      "start": "2026-12-20T17:15:45+00:00",
+      "end": "2026-12-20T17:16:24+00:00"
+    },
+    {
+      "status": "PASS",
+      "start": "2026-12-20T17:21:35+00:00",
+      "end": "2026-12-20T17:22:14+00:00"
+    }
+  ],
+  "scope": "The two builds used separate empty directories. Module hashes and axiom lists agreed. Reports may include repeated checks on the same declaration."
+}
