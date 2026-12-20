@@ -1,0 +1,113 @@
+{
+  "OMAStatements/S_oeis_a065075.lean": {
+    "sha256": "00037dbe2142de0b3062763bbdd6cbedb451c288a48a6ba1be2e435f1d90ef30",
+    "reports": []
+  },
+  "ExitCriterion.lean": {
+    "sha256": "cebaee4be8d8142634918a451ff56148106c6a023a7ac0d941ff612e6a9ae10e",
+    "reports": [
+      "term",
+      "concat",
+      "exit_reached",
+      "choose_prefix",
+      "entrance",
+      "sweep"
+    ]
+  },
+  "ReachableRanks.lean": {
+    "sha256": "b0844520430fed67b858821b3903e4cf13e3a8471dd77c10fae10415bbf5a936",
+    "reports": [
+      "shared_entry",
+      "shared_trajectories",
+      "decimal_progression"
+    ]
+  },
+  "GapCuts.lean": {
+    "sha256": "398e54564f6cc9375e5d462c14b5dc81bb8caf6674b8422e67f0a9bb8e3206dd",
+    "reports": [
+      "cut_unique",
+      "cut_power",
+      "no_cut_score",
+      "last_digit",
+      "below_cut",
+      "above_cut"
+    ]
+  },
+  "GapPath.lean": {
+    "sha256": "60891741b4b386501b3f90f69895620ef9663066070ac1a18244eba1164d9a27",
+    "reports": [
+      "large_m",
+      "digits_bound",
+      "same_phase",
+      "near",
+      "ceiling",
+      "err_bound"
+    ]
+  },
+  "UniformGaps.lean": {
+    "sha256": "c7952d2e9b39fe422902eb8b8ec530a912f31bcb181a514565e7c657dba5abbe",
+    "reports": [
+      "uniform_gaps"
+    ]
+  },
+  "PhaseCounts.lean": {
+    "sha256": "219a4e9db829cbdce46214d1acf830fac2dbfac8ffcf920bd09cd8c7761bce86",
+    "reports": [
+      "observed_hit",
+      "reindex",
+      "observation_bound",
+      "pair_hit",
+      "ticket_bound"
+    ]
+  },
+  "PairCriterion.lean": {
+    "sha256": "1ba21dd33e5fec14313066b1b18cab958bfa1798597051edb9aa9fec87b30b17",
+    "reports": [
+      "generator_pair",
+      "from_generator",
+      "two_entrances"
+    ]
+  },
+  "ProjectedPair.lean": {
+    "sha256": "b1605ed59e1040f7b8e71bd4bf36e5ca3ba3e9fcda1f6d9a6067e642b6fa47d8",
+    "reports": [
+      "shorten",
+      "odd_gap",
+      "projected_pair"
+    ]
+  },
+  "GapType.lean": {
+    "sha256": "861628169d98ecf3a51dff6f9c7ab96b081d5cc2e487c66a653d25bdb1b52cba",
+    "reports": [
+      "uniform_gaps",
+      "cut_unique",
+      "shared_trajectories"
+    ]
+  },
+  "PairType.lean": {
+    "sha256": "cc817e0b37d429fae7fa18d16dc114397354d58f93e7a1732ce4e30d076c1b97",
+    "reports": [
+      "generator_pair",
+      "from_generator",
+      "two_entrances"
+    ]
+  },
+  "PhaseType.lean": {
+    "sha256": "5ca2bd733eed8c69c23424563c828f246d9b2b1229c4b31d0b0ed125897c8cbb",
+    "reports": [
+      "pair_hit",
+      "reindex",
+      "ticket_bound",
+      "observation_bound",
+      "observed_hit"
+    ]
+  },
+  "ProjectionType.lean": {
+    "sha256": "4d2113425fb877dd173f3de5d6b7fba33b7a4ef26a0fdfb9439b8f24e2f51f6e",
+    "reports": [
+      "shorten",
+      "odd_gap",
+      "projected_pair"
+    ]
+  }
+}
