@@ -1,0 +1,249 @@
+{
+  "start": "2026-12-20T17:14:24+00:00",
+  "platform": "win32",
+  "python": "3.13.17",
+  "checks": [
+    {
+      "test": "compile exit_maps",
+      "exit": 0,
+      "start": "2026-12-20T17:14:24+00:00",
+      "end": "2026-12-20T17:14:25+00:00",
+      "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "base table",
+      "exit": 0,
+      "start": "2026-12-20T17:14:25+00:00",
+      "end": "2026-12-20T17:14:30+00:00",
+      "result_sha256": "089b1e350c7c7f38a01ced27d1e0edcdcfd4267be359f3167e4adf4c20559d78"
+    },
+    {
+      "test": "check_exits.py",
+      "exit": 0,
+      "start": "2026-12-20T17:14:30+00:00",
+      "end": "2026-12-20T17:15:00+00:00",
+      "result_sha256": "e987c4b5cf078d74cb95ebd5417cba4bd74a27757b6a59b4d7d3b9785e8678d3"
+    },
+    {
+      "test": "check_matched_paths.py",
+      "exit": 0,
+      "start": "2026-12-20T17:15:00+00:00",
+      "end": "2026-12-20T17:15:00+00:00",
+      "result_sha256": "843a4cb9d3a66cc5a21358ad17c0b654311fcf2ccfba2cb415982d8b391e4f3f"
+    },
+    {
+      "test": "compile shared_clock",
+      "exit": 0,
+      "start": "2026-12-20T17:15:00+00:00",
+      "end": "2026-12-20T17:15:01+00:00",
+      "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "check_shared_clock.py",
+      "exit": 0,
+      "start": "2026-12-20T17:15:01+00:00",
+      "end": "2026-12-20T17:15:22+00:00",
+      "result_sha256": "3b5cb68201148c16d1c67ad198b345d26fdd1cbb67d888c79a245b693a090760"
+    },
+    {
+      "test": "compile reverse_clock",
+      "exit": 0,
+      "start": "2026-12-20T17:15:22+00:00",
+      "end": "2026-12-20T17:15:22+00:00",
+      "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "complements 1",
+      "exit": 0,
+      "start": "2026-12-20T17:15:22+00:00",
+      "end": "2026-12-20T17:15:25+00:00",
+      "result_sha256": "1cfb6a090dda1f30f913edb38fcd813a3177a253d7cb5eb5c7693cb28f62e9f4"
+    },
+    {
+      "test": "complements 2",
+      "exit": 0,
+      "start": "2026-12-20T17:15:25+00:00",
+      "end": "2026-12-20T17:15:26+00:00",
+      "result_sha256": "5ca851989bade0b66f33fa742879d6e6386eaf9f112c0a0cc9fee299dfb3cb0b"
+    },
+    {
+      "test": "complements 3",
+      "exit": 0,
+      "start": "2026-12-20T17:15:26+00:00",
+      "end": "2026-12-20T17:15:27+00:00",
+      "result_sha256": "fa55404808578389d49933ca5d31b30063406c8684499b4efa9b9f27206400a9"
+    },
+    {
+      "test": "complements 4",
+      "exit": 0,
+      "start": "2026-12-20T17:15:27+00:00",
+      "end": "2026-12-20T17:15:29+00:00",
+      "result_sha256": "63606856fc795979981becd6cbf15c3257113a17f0e10017da58b99fba8e690e"
+    },
+    {
+      "test": "complements 5",
+      "exit": 0,
+      "start": "2026-12-20T17:15:29+00:00",
+      "end": "2026-12-20T17:15:34+00:00",
+      "result_sha256": "9a9b25a7f379510cb990eb1bc78709ca724fc5b0730bb48ab62c17474ea67bf9"
+    },
+    {
+      "test": "complements 6",
+      "exit": 0,
+      "start": "2026-12-20T17:15:34+00:00",
+      "end": "2026-12-20T17:15:36+00:00",
+      "result_sha256": "a37595d1695d1bdd47e68daaab7c648a8dda493f0b50608a889584f0a0f85cb4"
+    },
+    {
+      "test": "complements 7",
+      "exit": 0,
+      "start": "2026-12-20T17:15:36+00:00",
+      "end": "2026-12-20T17:15:38+00:00",
+      "result_sha256": "4e3073f96376373b3e71e0ab7d7f9f2ef845ec8b947927d3d782cb5cb837c667"
+    },
+    {
+      "test": "complements 8",
+      "exit": 0,
+      "start": "2026-12-20T17:15:38+00:00",
+      "end": "2026-12-20T17:15:39+00:00",
+      "result_sha256": "5e896fc10d47499552a377f5df904a92b307cf257090462393b3822b4e1f035e"
+    },
+    {
+      "test": "complements 9",
+      "exit": 0,
+      "start": "2026-12-20T17:15:39+00:00",
+      "end": "2026-12-20T17:15:40+00:00",
+      "result_sha256": "f7c312787cb1f4a1c5c499eb67cbe8dd6afdb1e615a0884bf925330fc124215e"
+    },
+    {
+      "test": "check_density.py",
+      "exit": 0,
+      "start": "2026-12-20T17:15:40+00:00",
+      "end": "2026-12-20T17:15:49+00:00",
+      "result_sha256": "f61f8536663aac1a03b809d2ee8ca4a2f89c7c0c04b264098fcb5fb8f62e1e85"
+    },
+    {
+      "test": "check_switches.py",
+      "exit": 0,
+      "start": "2026-12-20T17:15:49+00:00",
+      "end": "2026-12-20T17:15:49+00:00",
+      "result_sha256": "1e93534c687f5f3ce23b2edc2e77d9e427ab3cbb5a09877c1bcaa39fc2f378e7"
+    },
+    {
+      "test": "check_first_child.py",
+      "exit": 0,
+      "start": "2026-12-20T17:15:49+00:00",
+      "end": "2026-12-20T17:15:49+00:00",
+      "result_sha256": "11e27db2aae365644491d635a2fc49215273ea2e0b548fea5ce0f1077d2350bf"
+    },
+    {
+      "test": "check_uniform_gaps.py",
+      "exit": 0,
+      "start": "2026-12-20T17:15:49+00:00",
+      "end": "2026-12-20T17:15:51+00:00",
+      "result_sha256": "34aafc1ddfa89ff28bf200d2001b9f0bebb2ad8d9724ff0e0d51debd5ee3f8a1"
+    },
+    {
+      "test": "check_quantitative.py",
+      "exit": 0,
+      "start": "2026-12-20T17:15:51+00:00",
+      "end": "2026-12-20T17:15:53+00:00",
+      "result_sha256": "7cae8741911bdd24309d03171eaae89c3b272b67898d5bb43a6fa34b6ddbb03c"
+    },
+    {
+      "test": "check_nested_guards.py",
+      "exit": 0,
+      "start": "2026-12-20T17:15:53+00:00",
+      "end": "2026-12-20T17:15:53+00:00",
+      "result_sha256": "5614934287c45b767fd181e7ae79abc1a4cbfbad2a5fafa6af1e06bbd26e4b8c"
+    },
+    {
+      "test": "check_phase_budget.py",
+      "exit": 0,
+      "start": "2026-12-20T17:15:53+00:00",
+      "end": "2026-12-20T17:15:55+00:00",
+      "result_sha256": "75216953a490c4aa024b5974e426cc6964542f59284ecbe2ce81a8b8855fb05c"
+    },
+    {
+      "test": "check_forward_charges.py",
+      "exit": 0,
+      "start": "2026-12-20T17:15:55+00:00",
+      "end": "2026-12-20T17:15:57+00:00",
+      "result_sha256": "09bf4a7dfe7f86aca41bf40a9d84cbc0b3a0ef866d389f990b8168c510a5dd80"
+    },
+    {
+      "test": "check_shifted_cut.py",
+      "exit": 0,
+      "start": "2026-12-20T17:15:57+00:00",
+      "end": "2026-12-20T17:15:58+00:00",
+      "result_sha256": "b49a5f50d4ba6e90df305e69f5c5389d275e11c71cadfff4808ef741e22de115"
+    },
+    {
+      "test": "check_clock_lifts.py",
+      "exit": 0,
+      "start": "2026-12-20T17:15:58+00:00",
+      "end": "2026-12-20T17:16:01+00:00",
+      "result_sha256": "b056450028342b6a164e2545aa514fd8f485e2700de6aabf3f12854326b6887b"
+    },
+    {
+      "test": "check_growing_clocks.py",
+      "exit": 0,
+      "start": "2026-12-20T17:16:01+00:00",
+      "end": "2026-12-20T17:16:02+00:00",
+      "result_sha256": "84a4fdbe231d0b19c3ef9be0320393676b3f28dfee164b09434ac21392244f64"
+    },
+    {
+      "test": "check_lifted_h2.py",
+      "exit": 0,
+      "start": "2026-12-20T17:16:02+00:00",
+      "end": "2026-12-20T17:16:02+00:00",
+      "result_sha256": "8769c41e0642ba48dda6eb669ea215fee9fd6f23d164fcadf707aac82f3fdc55"
+    },
+    {
+      "test": "check_partition_digits.py",
+      "exit": 0,
+      "start": "2026-12-20T17:16:02+00:00",
+      "end": "2026-12-20T17:16:04+00:00",
+      "result_sha256": "af8f0b3ba67944cb88dc01937b8a7a213224c4b72768fc2ec46763ce08cc0b6e"
+    },
+    {
+      "test": "check_partition_signs.py",
+      "exit": 0,
+      "start": "2026-12-20T17:16:04+00:00",
+      "end": "2026-12-20T17:16:04+00:00",
+      "result_sha256": "fcf80cf37f2a9eeffbc36571448307adc61442800653273d99b96406e0cab00e"
+    },
+    {
+      "test": "check_partition_lift.py",
+      "exit": 0,
+      "start": "2026-12-20T17:16:04+00:00",
+      "end": "2026-12-20T17:16:06+00:00",
+      "result_sha256": "b1ebf52a6b8fdd4e579c75941eaf7b048a4f8e198cbfecad1da49c309c0ece29"
+    },
+    {
+      "test": "check_partition_separation.py",
+      "exit": 0,
+      "start": "2026-12-20T17:16:06+00:00",
+      "end": "2026-12-20T17:16:06+00:00",
+      "result_sha256": "41eeb0b1592e2df5182e26cd362195a90afdeba999a0ef41ff522e1156335082"
+    },
+    {
+      "test": "check_straight_copy.py",
+      "exit": 0,
+      "start": "2026-12-20T17:16:06+00:00",
+      "end": "2026-12-20T17:16:08+00:00",
+      "result_sha256": "ec20a5e6830375ccf783b5d4fdb60c52c5fa7f803606d156c311fe38573cbeb0"
+    }
+  ],
+  "end": "2026-12-20T17:16:08+00:00",
+  "status": "PASS",
+  "eligible": 666734,
+  "through": 1000101,
+  "next_uncovered": 1000102,
+  "base_entries": 21337888,
+  "targets": 31,
+  "latest_local_index": 739198,
+  "direct_visits": 6188294346,
+  "complement_visits": 3922499117,
+  "driver_sha256": "f6535032012f4f9368bf7331eb59ac440ba414f048608bf521474edd262c0236"
+}

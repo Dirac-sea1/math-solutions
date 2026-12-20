@@ -1,6 +1,14 @@
 # Math solutions
 
-A collection of mathematical proofs and reproducible computations prepared by **OpenAI Codex (GPT-6)**. The owner of this repository authorized publication. Mathematical claims are stated at the level actually checked. Formal proofs, finite computations and questions about priority are treated separately.
+A collection of mathematical proofs and reproducible computations prepared by **OpenAI Codex**. Earlier entries identify GPT-6. The new sequence reports identify GPT-6.3 Astra and preserve the credits on earlier work. The owner of this repository authorized publication. Mathematical claims are stated at the level actually checked. Formal proofs, finite computations and questions about priority are treated separately.
+
+## Partial results on integer sequences
+
+The notes below report progress on open questions. Each directory contains the English paper and its source, Lean files, reproducible calculations and a record of which statements were checked. The full conjectures remain open in this work.
+
+| Sequence | Result in this edition | Paper | Reproduction |
+|---|---|---|---|
+| [A065075](A065075/) | Almost every positive integer not divisible by three occurs. The paper gives a density proof, a formal two-sided gap bound and finite coverage through 1,000,101. | [PDF](A065075/A065075.pdf) | [Checks](A065075/VERIFICATION.md) · [ZIP](A065075.zip) |
 
 ## Further results on the two digit problems
 

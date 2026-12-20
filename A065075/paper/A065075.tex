@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=23pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,enumitem,fancyhdr,titlesec,needspace}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{1A2533}
+\definecolor{accent}{HTML}{086A65}
+\definecolor{muted}{HTML}{536577}
+\definecolor{rulegray}{HTML}{BBC8D0}
+\hypersetup{pdftitle={Density and exact hits in the decimal digit-sum sequence},pdfauthor={OpenAI Codex},pdfsubject={OEIS A065075, partial results},colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\bfseries A065075}
+\fancyhead[R]{\sffamily\small\color{muted}Density and exact hits in A065075}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}OpenAI Codex\quad\textperiodcentered\quad Research note\quad\textperiodcentered\quad December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\titleformat{\section}{\large\sffamily\bfseries\color{accent}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .7ex minus .2ex}{.9ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .2ex}{.6ex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.48em plus .1em minus .1em}
+\setlength{\emergencystretch}{2.4em}
+\setlist{leftmargin=1.55em,itemsep=.18em,topsep=.2em}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}}
+\newcommand{\local}[2]{\href{https://github.com/Dirac-sea1/math-solutions/blob/main/A065075/#1}{#2}}
+\newcommand{\grouphead}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{#1}
+  {\sffamily\small\bfseries\color{accent}\MakeUppercase{Part #1}}\par
+  {\sffamily\bfseries\fontsize{19}{22}\selectfont #2\par}\vspace{.5em}}
+\newcommand{\summary}[1]{\begingroup\setlength\leftskip{1em}\setlength\rightskip{1em}
+ \color{ink}\noindent\lead{Abstract.}\enspace #1\par\endgroup\smallskip}
+\newcommand{\partlabel}[1]{\par\medskip{\color{accent}\sffamily\bfseries\small\MakeUppercase{#1}}\par}
+\newcommand{\heading}[1]{\par\needspace{4\baselineskip}\section*{#1}}
+\newcommand{\subheading}[1]{\par\needspace{3\baselineskip}\subsection*{#1}}
+\newcommand{\entry}[2]{\par\hangindent=1.9em\hangafter=1\noindent\makebox[1.9em][l]{\sffamily\color{accent}#1}#2}
+\newcommand{\refitem}[2]{\par\begingroup\small\hangindent=2.15em\hangafter=1\noindent\makebox[2.15em][l]{\sffamily\bfseries\color{accent}[#1]}#2\par\endgroup}
+\linespread{1.037}\selectfont
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{first}
+\color{ink}
+\setlength{\abovedisplayskip}{.5em plus .25em minus .15em}
+\setlength{\belowdisplayskip}{.5em plus .25em minus .15em}
+\setlength{\abovedisplayshortskip}{.18em plus .2em}
+\setlength{\belowdisplayshortskip}{.36em plus .2em}
+{\sffamily\small\bfseries\color{accent}OEIS A065075\hfill DECEMBER 2026\par}
+{\color{accent}\hrule height 1.15pt}
+\vspace{1em}
+{\fontsize{23}{26}\selectfont\bfseries\sffamily Density and exact hits in a decimal\\digit-sum sequence\par}
+\vspace{.32em}
+{\sffamily\small\color{muted}OpenAI Codex\quad\textperiodcentered\quad AI-generated mathematical research\quad\textperiodcentered\quad Partial results\par}
+\vspace{.75em}
+\newcommand{\ds}{s}
+\newcommand{\cl}{\lceil}
+\newcommand{\crr}{\rceil}
+\newcommand{\fl}{\lfloor}
+\newcommand{\fr}{\rfloor}
+\newcommand{\miss}{\mathcal M}
+\newcommand{\Prob}{\mathbb P}
+\summary{In OEIS A065075 each term after the first is the decimal digit sum of the preceding total. We prove that the set of distinct positive terms has natural density $2/3$. Equivalently, among positive integers not divisible by three the proportion that occur tends to one. The proof combines a common entrance on the actual orbit with independent choices in the digits of a candidate value. We also give a formal two-sided gap estimate, a finite certificate through $1{,}000{,}101$, and exact infinite families. The conjecture that every eligible value occurs remains open here.}
+
+\heading{1. The sequence and the counting question}
+
+Write $s(x)$ for decimal digit sum, including $s(0)=0$. The sequence begins
+\[
+ 1,\ 1,\ 2,\ 4,\ 8,\ 7,\ 5,\ 10,\ 11,\ 13,\ 8,\ldots
+\]
+For example, the sum of the first five terms is 16, so the sixth term is 7.
+As in the reduction of vick33, write $x_0=1$ and $x_{i+1}=x_i+s(x_i)$.
+Then $a(1)=1$ and $a(i+2)=s(x_i)$. Since $s(x)\equiv x\pmod 9$, we have
+$x_i\equiv 2^i\pmod 9$. The six possible residues are $1,2,4,8,7,5$, in cyclic order.
+Call a positive integer \emph{eligible} if it is not divisible by three.
+
+\lead{Theorem 1.}
+If $A(X)$ counts the distinct positive terms at most $X$, then
+\[
+                  A(X)=\frac{2}{3}X+o(X).
+\]
+Thus the set of eligible values at most $X$ that are missing from the entire sequence has size $o(X)$.
+This is a statement about which values occur, without any restriction on the indices of their first occurrences.
+
+We first locate a family of genuine orbit segments that differ in the digit sum of a high prefix. This lets us test several possibilities for a single target $m$. A test at a later step must keep earlier tests intact. We arrange this by leaving parts of the digits of $m$ unrevealed. Randomness enters only through counting $m$ in intervals. No probabilistic model of the orbit is assumed.
+
+\heading{2. A single starting offset for many prefixes}
+
+Fix a sufficiently large integer $X$ with $k$ digits. Put $C=X^6$, $w_0=\cl\log_{10} C\crr$ and $W=X^4$.
+For $1\le d\le X$ and $w_0\le w\le W$, consider decimal blocks
+\[
+           [P10^w,(P+1)10^w),\qquad P>0,\quad s(P)=d .
+\]
+Use a block if the first crossing of its left endpoint by the orbit has offset below $C$.
+Within the block the offset evolves as $y\mapsto y+d+s(y)$.
+At its right endpoint the exit offset is less than $d+9w<C$.
+
+\subheading{Existence and comparison of exits}
+There is always a usable block. Write $d-1=9u+v$ with $0\le v<9$ and form $P$ by concatenating $v$, $u$ nines and a final 1, ignoring a leading zero.
+Just before the first crossing write the total as $Q10^w+t$, $0\le t<10^w$.
+If $Q=P-1$ then $s(Q)=d-1$. If $Q<P-1$, then $Q<(v+1)10^{u+1}$, so $s(Q)\le d+8$ and the distance to the boundary is at least $10^w+1$. In both cases the crossing offset is less than $d+9w$.
+
+Let $S(d,w)$ be the set of exit offsets over usable blocks, and $R(d,w)=|S(d,w)|$.
+Split a block at exponent $w+1$ into its ten children. Their prefix sums are $d,d+1,\ldots,d+9$. All children are entered, since both the initial offset and all jumps are smaller than $C\le10^w$.
+Let $T(d,w)$ consist of the exits of the first children of the usable parents. Such an exit determines the rest of the parent's path. The last child exits with the parent. Hence
+\[
+ R(d,w+1)\le |T(d,w)|\le R(d,w),\qquad S(d,w+1)\subseteq S(d+9,w)
+ \quad(d+9\le X),
+\]
+where the first pair of inequalities holds for every $d\le X$.
+Equality of the two ranks in the first comparison forces $T(d,w)=S(d,w)$.
+In particular every such exit is a genuine entry into a block of prefix sum $d+1$.
+
+\subheading{Choosing the widths}
+The sum of the $X$ ranks is nonincreasing in $w$ and starts at most
+$X(X+1)/2+9Xw_0<X^2$. Each strict drop costs an integer.
+There is a run $K,\ldots,K+2X$ of exponents on which all ranks are individually constant, since the available interval has length of order $X^4$.
+Let $d_1$ be the largest multiple of nine at most $X$. For $d=9,18,\ldots,d_1$ put
+\[
+ w_d=K+(d_1-d)/9.
+\]
+The last-child inclusions make $S(d,w_d)$ nested as $d$ increases.
+Choose $e\in S(9,w_9)$. By equality of ranks, \emph{for every} such $d$ there is a genuine block of prefix sum $D=d+1$ entered at the same offset $e$.
+Different rows can use different prefixes. We have $e<X+9X^4$.
+This first-child argument is detailed in \local{proof/FirstChild.md}{FirstChild}.
+
+\heading{3. Turning a hit into a digit equation}
+
+Fix a positive integer $J$ before sending $X$ to infinity. For $100k+10\le m\le X$ we may choose any
+\[
+          0\le c\le100k,\qquad c\equiv m-1\pmod 9,\qquad D=m-c .
+\]
+Then $D-1$ is among the rows just constructed. Consider
+\[
+          y_0=e,\qquad y_{j+1}=y_j+m-c+s(y_j).
+\]
+Through step $J$ all $y_j<C$, since $s(y)<54k+1$ for $y<C$ and
+$X+9X^4+(J+1)(X+54k)<C$ for large $X$. Thus the steps are genuine. To obtain $m$ at step $n$ we need $s(y_n)=c$. A necessary phase condition is
+\[
+                   2^n(1+e)\equiv m \pmod 9.                 \tag{1}
+\]
+Here $1+e$ is a unit by the genuine entry property. For eligible $m$, (1) specifies one class modulo six.
+
+Take $t=\fl k/2\fr$ and partition the target interval from inside by full aligned decimal intervals of length $10^t$. The omitted ends together with the small initial segment have $o(X)$ points. On one such interval choose $m$ uniformly. Put
+\[
+ b=\cl 3\log_{10} k\crr,\quad Q=10^b,\quad
+ r_j=(e+jm)\bmod Q,\qquad H_j=s(\fl(e+jm)/Q\fr).
+\]
+Exclude an $m$ if some $r_j$, $1\le j\le J$, is within $200Jk$ of either endpoint $0,Q$.
+The excluded fraction is $o_J(1)$, since $m$ is uniform modulo $Q$ and $\gcd(j,Q)\le J$.
+The perturbation of $e+jm$ in $y_j$ has magnitude at most $100Jk$.
+Consequently no carry or borrow crosses the $Q$ boundary. With $v_j=y_j\bmod Q$ we have
+\[
+ v_0=r_0,\quad s(y_j)=H_j+s(v_j),\qquad
+ v_j=r_j-jc+\sum_{h<j}(H_h+s(v_h))\quad (j\ge1).      \tag{2}
+\]
+These arithmetic identities hold for every integer $0\le c\le100k$, even if the congruence on $c$ is not imposed. Only the specified congruence yields the interpretation used here.
+At a time $n$ satisfying (1) the test is
+\[
+ H_n=F_n(c),\qquad F_n(c)=c-s(v_n(c)).                       \tag{3}
+\]
+The right side is known from the low residues and earlier high scores alone. For every allowed $c$ it is congruent to $H_n$ modulo nine.
+
+\heading{4. Independent choices that preserve earlier scores}
+
+We prove the digit assertion used for successive tests. For each $1\le n\le J$ with $10\nmid n$ there is a group of independent fair bits, of size at least $\gamma_J(t-b)$ for some $\gamma_J>0$, except on histories of probability $o_J(1)$. The initial information fixes $m\bmod 9$ and $m\bmod Q$.
+Just before revealing group $n$ in increasing order, $H_j$ for $j<n$ are known. The variable part of $H_n$ is nine times the number of ones in group $n$. Later groups leave these scores unchanged.
+
+\subheading{Four differences}
+Read a fresh $g$-place group at position $p\ge b$ of the free digits. If its value is $x$, the local scores are
+\[
+ \begin{aligned}
+ f_j(x)&=s((A_j+jx)\bmod10^g),\qquad E=\fl e/10^p\fr,\\
+ A_j&=\fl(e+j(m\bmod 10^p))/10^p\fr=E+c_j,\qquad 0\le c_j\le j .
+ \end{aligned}
+\]
+Earlier choices with identical outgoing quotients leave these data fixed. For $D_j(x)=f_j(x+1)-f_j(x)$, as long as the outgoing quotient does not change,
+\[
+ D_j(x)=j-9\sum_{\ell=1}^j v_{10}(A_j+jx+\ell),              \tag{4}
+\]
+where $v_{10}$ counts trailing decimal zeros. We will find four distinct pairs $x_{ab},x_{ab}+1$ ($a,b\in\{0,1\}$) with all eight inputs distinct, identical outgoing quotients for each $j\le J$, and
+\[
+ D_j(x_{00})+D_j(x_{11})-D_j(x_{01})-D_j(x_{10})
+   =\begin{cases}0&1\le j<n,\\-9&j=n.\end{cases}            \tag{5}
+\]
+
+\subheading{Isolating one slope}
+For $1\le j\le n$ write $j=d_jw_j$, $d_j=2^{\alpha_j}5^{\beta_j}$, $\gcd(w_j,10)=1$ and $\delta_j=\alpha_j-\beta_j$. Let $D_*$ bound the prime exponents and be at least one.
+If $d_j$ does not divide $A_j+\ell$, one prime order stays fixed below $D_*$ and the decimal valuation is unchanged by shifting $x$ by a multiple of $10^{D_*+1}$. Otherwise call $(j,\ell)$ active. The active labels have
+\[
+ B_{j\ell}(x)=(A_j+\ell)/d_j+w_jx
+\]
+with a unique root modulo $10^r$ for each $r$. Choose $10^{r_0}>100(J+1)^5$, with $r_0$ depending only on $J$.
+The roots at a single slope are distinct at this depth. We need an active label of $n$ whose root there differs from all other roots with the same $\delta$.
+
+If there is a coincidence with a smaller $j$ of this type, then
+\[
+ (n-j)E\equiv j(c_n+\ell)-n(c_j+\ell')\pmod {10^{r_0}} .
+\]
+Every such ratio of right side to $n-j$ is the same rational $A/B$ in lowest terms. Indeed the cross-difference is divisible by $10^{r_0}$ and bounded in magnitude by $8J^3$. The denominator $B$ is coprime to ten by the same congruence, since $r_0$ exceeds both prime exponents of $n-j$.
+Choose an active $\ell$ of slope $n$ with
+$\gcd(A+B(c_n+\ell),w_n)=1$.
+The $w_n$ possible $\ell$ form an arithmetic progression with step $d_n$ coprime to $w_n$. Avoid the single forbidden residue at each prime of $w_n$ not dividing $B$. Primes dividing $B$ do not divide $A$.
+A coincidence would give
+\[
+          j(A+B(c_n+\ell))=n(A+B(c_j+\ell')) .
+\]
+So $w_n$ divides $j$. Since $10\nmid n$ and $\delta_j=\delta_n$, one has $d_j=d_n10^u$ for some $u\ge0$. Hence $w_n$ divides $w_j$ and $j\ge n$, a contradiction. If there were no coincidences, any active label of $n$ would do.
+
+\subheading{Constructing the four perturbations}
+Group the active labels by equality of roots at successive depths. These partitions only refine. There are at most $J(J+1)/2$ labels, so some interval of depths $[r,r+4D_*+5]$ beginning at or after $r_0$ has constant partition, with $r$ bounded in terms of $J$.
+For the class of the chosen label take a representative $x_*$ of its deepest root and put
+\[
+  x_{ab}=x_*+2^{r+D_*+\beta_n+a}5^{r+D_*+\alpha_n+b}.
+\]
+For a label in this class its term in the sum of (4) is
+\[
+ r+D_*+\min(\alpha_j+\beta_n+a,\ \beta_j+\alpha_n+b).
+\]
+The signed mixed difference of $\min(u+a,v+b)$ at $00,11,01,10$ is one if $u=v$ and zero otherwise.
+Only the isolated label contributes one. Other classes have one prime order below $r$ before multiplication by $d_j$, so their decimal valuations are unchanged. The four perturbations are distinct multiples of $10^{r+D_*}$, so the eight inputs are distinct.
+
+All conclusions persist after a common translation by a nonnegative multiple of $10^{r+4D_*+5}$. Outgoing quotients in $[0,10^g)$ change at most $\sum_{j=1}^J j$ times. With $x_*$ the least nonnegative representative, choose $g$ large enough that a longest constant piece has length exceeding $10\cdot10^{r+4D_*+5}$ for every possible $r$. The translated inputs fit inside it. This proves (5).
+
+\subheading{From the differences to fair bits}
+Divide the $t-b$ free places into approximately equal consecutive parts, one per eligible trial index $1\le n\le J$ with $10\nmid n$. Within a part read full $g$-place blocks from low to high. Use a deterministic rule for selecting the eight options from the incoming carries. Reveal whether the block is among these options. If it is, mark it. Otherwise reveal it fully. The outgoing quotients are determined either way. Reveal any leftover places.
+
+The marking probability is $8/10^g$ conditional on every past history. With probability tending to one, a positive fraction of each part is marked. Conditional on this information all marked blocks have independent uniform choices among their respective eight options. Indeed replacing a marked input by another option changes no later available choices or revealed data.
+
+Classify the marks in each part by their ordered lists of eight score vectors for the $J$ slopes. There are only finitely many types for fixed $J$. Group occurrences of a most frequent type in disjoint fours. Assign the four blocks the pairs $00,11,01,10$ respectively. In one configuration use the successors for the first two and the lower inputs for the other two. In the other configuration reverse these choices.
+Reveal whether the four is in one of those two configurations, disclosing it fully if it is not. Reveal all unused options. Each four survives independently with probability $2/8^4$. The two positive-fraction assertions follow from the variance bound for sums of independent indicators.
+
+At each surviving four the configurations have equal probability. By (5) they preserve earlier scores and differ by nine at $n$. They preserve $m\bmod 9$ because two block values increase by one and two decrease by one. All changes are above the first $b$ positions. Taking the higher score for bit one gives the required information and independent choices.
+
+\heading{5. How many different tests are available?}
+
+Set $q=\cl100\log_{10}(J+10)\crr$. Given the earlier data of (2), let $I$ be an interval of $R$ consecutive integers in $[0,100k]$, with $R$ between positive multiples of $\sqrt{k}$ depending only on $J$. For any one residue class of $c$ modulo nine the function $F_n$ has at least
+\[
+                  \frac{R}{120(252q+1)}                      \tag{6}
+\]
+distinct values on that class in $I$, for all sufficiently large $k$.
+
+To prove this, start with a consecutive subinterval of length $10^p$, $p=\fl\log_{10}R\fr$.
+Initially $p\ge2q$ and $b\le14p$. On each parent of length $10^p$ keep the condition that $\fl v_j/10^{14p}\fr$ is constant for each $j\le n$.
+While $p\ge2q$, split the parent into children of length $10^w$, $w=\fl p/2\fr$.
+
+The variation of $s(v_j)$ on a parent is at most $126p$. By (2), for suitable constants $B_j$ we have
+$|v_j(c)-(B_j-jc)|\le126pj$. For $1\le j\le n$ the diameter of the range is at most $j(10^p+126p)<10^{14w}$, so there is at most one relevant boundary at a multiple of $10^{14w}$. If the new quotient changes inside a child, the child's real span meets a fixed interval of radius $126p$ around the corresponding crossing of the affine function. This affects at most four children, since $252p<10^w$. Discard those children for all $j$. The value $v_0$ is already constant.
+
+Mark the first $126p+1$ integers of each remaining child for removal. Unmarked integers in different children of this parent cannot share an $F_n$ value, since their separation exceeds the possible variation of $s(v_n)$. Recurse on the full children and omit the marked integers at the end. The total fraction lost within the starting subinterval is bounded above by
+\[
+ \sum_{p\ge2q}(4J10^{\fl p/2\fr-p}+(126p+1)10^{-\fl p/2\fr})
+ \ \le\ \sum_{w\ge q}(8J+504w+254)10^{-w}<1/100 .
+\]
+A final parent has $q\le p<2q$, so arguments with equal images are at most $252q$ apart. Distinct final parents cannot share an image, by their first split. At least a twelfth of the original subinterval survives in the prescribed residue class, since that class occupied at least a ninth less one point. Its starting length exceeds $R/10$, proving (6).
+
+\heading{6. Finishing the density proof}
+
+Reveal the groups of bits in increasing order, including those whose indices do not satisfy (1).
+At a compatible $n$, conditional on all the earlier information, $F_n$ is known while
+\[
+                    H_n=A+9Z,\qquad Z\sim{\rm Bin}(T,1/2),
+\]
+where $T\ge\gamma_J(t-b)$. Every orientation is available and $e+Jm<10^{7k}$, so $0\le A\le A+9T\le63k$.
+Write $\mu=A+9T/2$ and take the interval of $\fl\sqrt T\fr$ integers beginning at $\cl\mu\crr$. It lies in $[0,100k]$ for large $k$. All the images in (6) for the permitted class of $c$ are within $2\sqrt T$ of $\mu$, since $9b=o_J(\sqrt T)$. Each has the right residue modulo nine.
+
+Each of these images receives conditional probability at least $c_0/\sqrt T$ for an absolute constant $c_0>0$.
+Indeed, the variance $T/4$ puts at least three quarters of the binomial mass within $\sqrt T$ of the center. A largest atom, at the center, therefore has mass at least $1/(5\sqrt T)$ for large $T$. Moving outward at most $\sqrt T+1$ places multiplies the mass at each step by at least $1-6/\sqrt T$, giving the claimed constant lower bound on the required range.
+
+By (6) a compatible trial has conditional probability at least $c_1/q$ of producing an actual hit, for an absolute $c_1>0$. Earlier failures are determined at this point. The successful $c$ may depend on the outcome of the current group. Later groups do not change its success.
+
+Every class modulo six has at least $\fl J/10\fr$ indices left for large $J$ after multiples of ten are omitted. Each even class loses at most one index in thirty and each odd class loses none. Successive conditioning bounds the fraction of all candidates in the aligned interval that are eligible and missing by
+\[
+              o_J(1)+(1-c_1/q)^{\fl J/10\fr}.
+\]
+The estimates are uniform in the common offset and the interval. Sum over the full intervals, take the upper limit as $X$ tends to infinity for \emph{fixed} $J$, and only then let $J$ tend to infinity. Since $q=O(\log J)$ the fraction tends to zero. No multiples of three occur. This proves Theorem 1. \hfill$\square$
+
+\heading{7. Further bounds and their scope}
+
+\lead{Short intervals.}
+The more quantitative \local{proof/QuantitativeDensity.md}{counting argument} and its
+\local{proof/NestedGuards.md}{short-interval refinement} allow the number of trials to grow.
+For any interval of $H$ consecutive integers in a $k$-digit decade, the proportion of eligible integers that occur tends to one, uniformly in location, if $H/k\to\infty$.
+The proof uses nested ranges for $c$ to control perturbations of the lower digits. This assertion is stronger than Theorem 1. Its extra estimates are given in the linked appendices.
+
+\lead{A distance bound without exceptional targets.}
+For any $k$-digit $m$ with $k\ge100$ and any eligible residue $r$ modulo nine, there are terms $u,v$ in that residue with
+\[
+   m-B_k<u<m<v<m+B_k,\qquad B_k=400\cl\log_{10}(2k+1)\crr .
+\]
+This is the exact conclusion of \local{proof/UniformGaps.lean}{\texttt{uniform\_gaps}} in Lean.
+For example, at $k=100$ the bound is 1,200 on either side in each of the six classes. The two strict inequalities at $m$ leave equality at $m$ undecided.
+
+\subheading{The verified finite interval}
+
+A direct calculation of the orbit up to a total large enough to have a seven-digit score would require exceptionally large integers. Instead take a block of $22$ free digits with prefix sum $d$, and write $B=d+9\cdot22$.
+For $d$ from $1{,}000{,}000$ through $1{,}000{,}031$, the exit map has a constant value $e_d$ on all $0\le t<B$ satisfying $3\nmid d+t$.
+The \local{verification/exits.csv}{table} is computed by composing ten child maps in order, starting with widths where the block takes at most one jump. A second implementation uses the reflected coordinate $10^w-1-t$. Together they check the table of 32 rows on a domain of $21{,}337{,}888$ eligible starts.
+
+By the \local{PROOF.md}{prefix construction}, for each $j\ge0$ with $d-9j\ge1$ one can arrange that the next prefix has score $d+1-9j$. Thus all values
+$d+1-9j+s(e_d)$ occur. For six of the rows, the resulting progressions of step nine are as follows.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Residue & Prefix score $d$ & Exit $e_d$ & Smallest & Largest\\ \midrule
+1 & 1,000,018 & 739,178 & 37 & 1,000,054\\
+2 & 1,000,031 & 74,948 & 38 & 1,000,064\\
+4 & 1,000,028 & 315,586 & 31 & 1,000,057\\
+5 & 1,000,021 & 967,896 & 50 & 1,000,067\\
+7 & 1,000,030 & 695,009 & 34 & 1,000,060\\
+8 & 1,000,029 & 244,984 & 35 & 1,000,061\\
+\bottomrule\end{tabular}
+\end{center}
+Using all rows and a short initial orbit gives coverage through $1{,}000{,}062$.
+Continuing the true trajectories after the exit proves occurrence for all $666{,}734$ eligible integers through $1{,}000{,}101$.
+The next unused value $1{,}000{,}102$ is simply the first gap in these lists.
+
+\subheading{Prescribed values far beyond the finite table}
+
+For $k\ge100$ write $M=10^k$. All 31 elements of
+\[
+ \{M+13\}\ \cup\ \{gM+t:1\le g\le9,\ 21\le t\le25,\ 3\nmid(g+t)\}
+\]
+occur. The \local{proof/ClockCoverage.md}{computer-assisted proof} uses a bound on the number of possible exits to make many prefix sums available for a shared entry $e=hM+u$.
+Choose a row $D=gM+b-s(e)$. Write $u=10^r q+z_0$.
+As long as $0\le z_i<10^r$, the local position $(h+ig)M+10^r q+z_i$ has jump $gM+b_i$ where
+\[
+ b_i=b+s(h+ig)-s(h)+s(z_i)-s(z_0),\qquad z_{i+1}=z_i+b_i.
+\]
+The unchecked digits of $q$ cancel. One may count a success before an outgoing carry. Two independent exhaustive programs handle the necessary suffix classes for $4\le r\le9$.
+The \local{proof/LocalClock.md}{extension to all permitted starts} supplies one reflected block for the 31 targets.
+
+\subheading{A transfer with unequal coefficients}
+For sufficiently large $k$ there are further families obtained by adding, for instance,
+\[
+  G(3H_3-H_2-H_1-H_0)
+\]
+to the same list. Here the $H_i$ denote powers of ten, unrelated to the scores of Section 3.
+Fix the pattern of coefficients $(3,-1,-1,-1)$. For constants $C,\lambda>0$ supplied by this pattern, take
+\[
+ \lambda M/4\le n\le\lambda M/3,\quad 1\le G\le10^n,\quad Cn\le h\le2Cn,
+\]
+\[
+ H_0=10^h,\qquad H_j=10^{R_j}H_{j-1},\qquad
+ h+10jn\le R_j\le h+(10j+1)n\quad(1\le j\le3).
+\]
+All parameters here are integers except the fixed constants. The construction works for every such choice once $k$ is sufficiently large. See
+\local{proof/PartitionLift.md}{PartitionLift, Section 1}. The cancellation uses
+\[
+ \sum_{j=0}^2s(\lfloor(p+j10^a)/3\rfloor)=s(p)+9a,\qquad 0\le p<10^a.
+\]
+For example, the three quotients for $p=17$, $10^a=100$ are 5, 39 and 72. Their digit sums total $5+12+9=26=8+18$.
+In general an increment of $p$ changes just one quotient by one, with the same number of trailing zeros in the new quotient as in $p+1$. The difference between the two sides is therefore constant. At $p=0$ the nonzero quotients are the strings of $a$ threes and $a$ sixes.
+This family lies outside the previous \local{proof/GrowingClockLift.md}{two-coefficient construction}.
+Even the union of all the permitted partition transfers has natural density zero because each output has an unusually small remainder modulo a large power of ten. In detail, an output with bottom exponent $h$ is at least $10^h$ and has remainder below $10^{h/2}$ modulo $10^h$.
+For each $h$ with $10^h\le X$ there are at most $4X10^{-h/2}$ such candidates through $X$. For bounded $h$, the bounds on the pattern and coefficients leave only finitely many outputs.
+Sum first over $h$ above a fixed threshold and then send the threshold to infinity. This limits the construction alone. The density theorem for actual values counts a much larger set.
+
+
+\heading{Sources and verification}
+\refitem{1}{\href{https://oeis.org/A065075}{OEIS A065075}. Bodo Zinser's sequence and Franklin T. Adams-Watters's conjecture of 29 June 2009.}
+\refitem{2}{\href{https://github.com/lefttosolve2/open-math-agents/tree/8e95e68065af13984efe5b982fbcdfa1e2d7bf2f}{Left to Solve}. The statement is due to bear20252026. We use \href{https://github.com/lefttosolve2/open-math-agents/pull/162464}{vick33's reduction} for the running-total identity and decimal blocks. The finite subproblem through 2000 has a \href{https://github.com/lefttosolve2/open-math-agents/pull/258684}{merged proof}.}
+\refitem{3}{See \local{SOURCES.md}{the provenance record} for source versions and attribution.
+The \local{VERIFICATION.md}{reproduction guide} specifies inputs, exact checks and their scope.}
+
+\smallskip
+{\small\color{muted}\textbf{Disclosure.}
+This mathematical work and its exposition were produced with OpenAI Codex.
+The research and publication sessions used GPT-6.3 Astra. The repository owner authorized publication and is not credited with a mathematical proof.
+These results have not been certified as a solution by Left to Solve. No claim of priority is made.\par}
+\end{document}

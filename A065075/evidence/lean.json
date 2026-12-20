@@ -1,0 +1,353 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "manifest": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+  "plan": "631f954811750ad6fe6d415cf2c35fe3c19a4864d89a0c9dec674d7d5c63fc1d",
+  "flags": [
+    "-j2",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "modules": [
+    {
+      "name": "OMAStatements/S_oeis_a065075.lean",
+      "sha256": "00037dbe2142de0b3062763bbdd6cbedb451c288a48a6ba1be2e435f1d90ef30",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "ExitCriterion.lean",
+      "sha256": "cebaee4be8d8142634918a451ff56148106c6a023a7ac0d941ff612e6a9ae10e",
+      "axioms": {
+        "A065075Exit.term": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Exit.concat": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Exit.exit_reached": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Exit.choose_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Exit.entrance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Exit.sweep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "ReachableRanks.lean",
+      "sha256": "b0844520430fed67b858821b3903e4cf13e3a8471dd77c10fae10415bbf5a936",
+      "axioms": {
+        "A065075Rank.shared_entry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Rank.shared_trajectories": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Rank.decimal_progression": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "GapCuts.lean",
+      "sha256": "398e54564f6cc9375e5d462c14b5dc81bb8caf6674b8422e67f0a9bb8e3206dd",
+      "axioms": {
+        "A065075Gap.cut_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Gap.cut_power": [
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Gap.no_cut_score": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Gap.last_digit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Gap.below_cut": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Gap.above_cut": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "GapPath.lean",
+      "sha256": "60891741b4b386501b3f90f69895620ef9663066070ac1a18244eba1164d9a27",
+      "axioms": {
+        "A065075Gap.Scale.large_m": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Gap.digits_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Gap.same_phase": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Gap.Scale.near": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Gap.Scale.ceiling": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Gap.err_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "UniformGaps.lean",
+      "sha256": "c7952d2e9b39fe422902eb8b8ec530a912f31bcb181a514565e7c657dba5abbe",
+      "axioms": {
+        "A065075Gap.uniform_gaps": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "PhaseCounts.lean",
+      "sha256": "219a4e9db829cbdce46214d1acf830fac2dbfac8ffcf920bd09cd8c7761bce86",
+      "axioms": {
+        "A065075Budget.observed_hit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Budget.reindex": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Budget.observation_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Budget.pair_hit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Budget.ticket_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "PairCriterion.lean",
+      "sha256": "1ba21dd33e5fec14313066b1b18cab958bfa1798597051edb9aa9fec87b30b17",
+      "axioms": {
+        "A065075Pair.generator_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Pair.from_generator": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Pair.two_entrances": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "ProjectedPair.lean",
+      "sha256": "b1605ed59e1040f7b8e71bd4bf36e5ca3ba3e9fcda1f6d9a6067e642b6fa47d8",
+      "axioms": {
+        "A065075Project.shorten": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Project.odd_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Project.projected_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "GapType.lean",
+      "sha256": "861628169d98ecf3a51dff6f9c7ab96b081d5cc2e487c66a653d25bdb1b52cba",
+      "axioms": {
+        "A065075Gap.uniform_gaps": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Gap.cut_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Rank.shared_trajectories": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "PairType.lean",
+      "sha256": "cc817e0b37d429fae7fa18d16dc114397354d58f93e7a1732ce4e30d076c1b97",
+      "axioms": {
+        "A065075Pair.generator_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Pair.from_generator": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Pair.two_entrances": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "PhaseType.lean",
+      "sha256": "5ca2bd733eed8c69c23424563c828f246d9b2b1229c4b31d0b0ed125897c8cbb",
+      "axioms": {
+        "A065075Budget.pair_hit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Budget.reindex": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Budget.ticket_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Budget.observation_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Budget.observed_hit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "ProjectionType.lean",
+      "sha256": "4d2113425fb877dd173f3de5d6b7fba33b7a4ef26a0fdfb9439b8f24e2f51f6e",
+      "axioms": {
+        "A065075Project.shorten": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Project.odd_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A065075Project.projected_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    }
+  ],
+  "reports": 47,
+  "status": "PASS",
+  "driver_sha256": "d6ca8849bccc4b593594a63f166d5a4085cd9bb8c52298a8f489bf312a157913",
+  "runs": [
+    {
+      "status": "PASS",
+      "start": "2026-12-20T17:13:25+00:00",
+      "end": "2026-12-20T17:15:45+00:00"
+    },
+    {
+      "status": "PASS",
+      "start": "2026-12-20T17:16:58+00:00",
+      "end": "2026-12-20T17:19:21+00:00"
+    }
+  ],
+  "scope": "The two builds used separate empty directories. Module hashes and axiom lists agreed. Reports may include repeated checks on the same declaration."
+}
