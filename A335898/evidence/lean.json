@@ -1,0 +1,319 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "manifest": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+  "plan": "cdc8e7e6f955d898d714aa87a059eccec83fa02a1c9d612fbda248148732d7e3",
+  "flags": [
+    "-j2",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "modules": [
+    {
+      "name": "OMAStatements/S_oeis_a335898.lean",
+      "sha256": "68e8046eb2bd26504e1b3d8764ca4ae0fdc2c538c19534c23c089a6f9bdb7433",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "OMAReductions/R_oeis_a335898_R1.lean",
+      "sha256": "76b6aeac664d0f3b0ec49e3d6a4156b856a1ac8d9448de9cd41eab95c4ea9861",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "OffsetCore.lean",
+      "sha256": "3783ebe7ea659973df729d98f99029967dbd71d1f0d89e98d0f24f3bd0df3ef2",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "Plateau.lean",
+      "sha256": "16ebaef30a72f8bf2aaf4b06961494b9b7f636255102bf095fc776fed10bfde5",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "Barrier.lean",
+      "sha256": "77e80d41586f009ee83870d1aa493176bfb7b9a76de0488de6df112ca9312eff",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "Internal.lean",
+      "sha256": "b461bf98f329b8f3a56795cc00f71d53337a7dde04c4c0aa6202693fe015ed01",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "FirstStrip.lean",
+      "sha256": "d8fff7a8da71e3a6eea6da7ec37302f9389f6f7904c33c82ece9aea4fcfcae10",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "TwoPhases.lean",
+      "sha256": "f8f2c928b979db2ce45c91ea1e6dbcc22680e1511e7395f20f502077dab1e3a9",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "Windows.lean",
+      "sha256": "ae4fff011a620e5e2e4a7eff45503c75411ba99b895e5ee1abd6f5bc309ea423",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "PlusTwo.lean",
+      "sha256": "8a937d159c5411d11b6ccdaf656547a4fa4cd3aa6c36336994a458880dd3cd5c",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "Audit.lean",
+      "sha256": "79bf38472b3c9eb5b48e39e304a10724b7352abfecd616cbc59aab1ba9630487",
+      "axioms": {
+        "BookerAlkanOffsets.sum_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.Rule.range": [
+          "propext"
+        ],
+        "BookerAlkanOffsets.from_zero_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.binary_hit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.window_hit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.h1_of_offsets": [
+          "propext"
+        ],
+        "BookerAlkan.recurrence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkan.basic": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a335898_R1.main": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.P_succ": [
+          "propext"
+        ],
+        "BookerAlkanOffsets.P_ge": [
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.M_ge": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.Plateau.extend": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.Plateau.next": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.bands": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.transition_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.sample_low": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.sample_ge": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.Good.value": [
+          "propext"
+        ],
+        "BookerAlkanOffsets.Good.lo": [
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.good_base": [
+          "propext"
+        ],
+        "BookerAlkanOffsets.strip_rule": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.pulse_tile": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.good_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.initial_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.two_phases": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.base_window": [
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.first_two_blocks": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.first_window": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.lift_window": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.all_windows": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.rise_of_window": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.wide_rise": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.indexed_rise": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.plus_two_rise": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.plus_two": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.plus_two_first": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkan.index_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.prefix_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.Barrier.next_cap": [
+          "propext"
+        ],
+        "BookerAlkanOffsets.Barrier.next_start": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.Barrier.early": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.Barrier.extend": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.Barrier.next": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.Barrier.endpoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.seed_six": [
+          "propext"
+        ],
+        "BookerAlkanOffsets.scaled_six": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BookerAlkanOffsets.internal_drop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    }
+  ],
+  "reports": 48,
+  "status": "PASS",
+  "driver_sha256": "205ebee7b7f184dc5e47a4a41280a2106049c88bb9bbd7605542ab9d4a9cfffe",
+  "runs": [
+    {
+      "status": "PASS",
+      "start": "2026-12-20T17:11:17+00:00",
+      "end": "2026-12-20T17:13:24+00:00"
+    },
+    {
+      "status": "PASS",
+      "start": "2026-12-20T17:19:21+00:00",
+      "end": "2026-12-20T17:21:35+00:00"
+    }
+  ],
+  "scope": "The two builds used separate empty directories. Module hashes and axiom lists agreed. Reports may include repeated checks on the same declaration."
+}

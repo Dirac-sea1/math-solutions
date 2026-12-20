@@ -1,0 +1,153 @@
+{
+  "sequence": "A335898",
+  "edition": "Research note, December 2026",
+  "scope": "Fixed offsets, modular coverage, adjacent rises and drops.",
+  "status": "Partial results. The original conjecture is not settled here.",
+  "entry": "README.md",
+  "verification": "VERIFICATION.md",
+  "provenance": "SOURCES.md",
+  "published_inputs": "Curated mathematical sources and scripts. No private working files, historical drafts, toolchains, caches, compiled binaries or generated bulk tables.",
+  "hashing": "All files in this directory except MANIFEST.json, which excludes itself.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 21,
+      "sha256": "a04c1ecee5f831666e805f64d7ab9b1f22cbb8550d7ca83bdad379e5f9a7439c"
+    },
+    {
+      "path": "A335898.pdf",
+      "bytes": 267441,
+      "sha256": "e1dc64d88a0efb7d3c412ac8481ce494e3b64041b266af7027cdc3206b7cdc8a"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 1415,
+      "sha256": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2183,
+      "sha256": "ed9b0f310ac568ccdf3b43684b5535a6beec1d223e3183b9215f3ff34ae4c258"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 2794,
+      "sha256": "b7fd98a33031b67119acd1741c646998fd6ef491844264286ae37e78b72f4a7b"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "bytes": 4134,
+      "sha256": "b909a6a434a8bfdc11c15a4650d5262151064c9fb9cd2b4bf33438b7bd99ef84"
+    },
+    {
+      "path": "evidence/examples.json",
+      "bytes": 1724,
+      "sha256": "334bd9619fbc1cffe4a04b5d30e4eb0147b4f163099ea1164cbd3be7bca7ae61"
+    },
+    {
+      "path": "evidence/lean.json",
+      "bytes": 8513,
+      "sha256": "1458da883ecfd5ed0472f65c29a25112f7a19ff8c1bc73561d33d501f06f3eab"
+    },
+    {
+      "path": "lean-files.json",
+      "bytes": 3324,
+      "sha256": "cdc8e7e6f955d898d714aa87a059eccec83fa02a1c9d612fbda248148732d7e3"
+    },
+    {
+      "path": "paper/A335898.tex",
+      "bytes": 43776,
+      "sha256": "df338e308257a20e2cb1b94f1922981ebcb166a6533b090ffa77c315ddfd20c3"
+    },
+    {
+      "path": "proof/Audit.lean",
+      "bytes": 2162,
+      "sha256": "79bf38472b3c9eb5b48e39e304a10724b7352abfecd616cbc59aab1ba9630487"
+    },
+    {
+      "path": "proof/Barrier.lean",
+      "bytes": 5013,
+      "sha256": "77e80d41586f009ee83870d1aa493176bfb7b9a76de0488de6df112ca9312eff"
+    },
+    {
+      "path": "proof/DyadicOffsets.md",
+      "bytes": 35569,
+      "sha256": "1fd10389a715995185796ac0b900769c39fa5f8b4651e1320ea0105c7c5e523f"
+    },
+    {
+      "path": "proof/FirstStrip.lean",
+      "bytes": 5879,
+      "sha256": "d8fff7a8da71e3a6eea6da7ec37302f9389f6f7904c33c82ece9aea4fcfcae10"
+    },
+    {
+      "path": "proof/Internal.lean",
+      "bytes": 3794,
+      "sha256": "b461bf98f329b8f3a56795cc00f71d53337a7dde04c4c0aa6202693fe015ed01"
+    },
+    {
+      "path": "proof/Internal.md",
+      "bytes": 2680,
+      "sha256": "30090eaf67f8c56a468cbde411514176c6893a4ca6eba7e0c74d06a23d8ae846"
+    },
+    {
+      "path": "proof/OMAReductions/R_oeis_a335898_R1.lean",
+      "bytes": 17022,
+      "sha256": "76b6aeac664d0f3b0ec49e3d6a4156b856a1ac8d9448de9cd41eab95c4ea9861"
+    },
+    {
+      "path": "proof/OMAStatements/S_oeis_a335898.lean",
+      "bytes": 1557,
+      "sha256": "68e8046eb2bd26504e1b3d8764ca4ae0fdc2c538c19534c23c089a6f9bdb7433"
+    },
+    {
+      "path": "proof/OffsetCore.lean",
+      "bytes": 4965,
+      "sha256": "3783ebe7ea659973df729d98f99029967dbd71d1f0d89e98d0f24f3bd0df3ef2"
+    },
+    {
+      "path": "proof/Plateau.lean",
+      "bytes": 5534,
+      "sha256": "16ebaef30a72f8bf2aaf4b06961494b9b7f636255102bf095fc776fed10bfde5"
+    },
+    {
+      "path": "proof/PlusTwo.lean",
+      "bytes": 3465,
+      "sha256": "8a937d159c5411d11b6ccdaf656547a4fa4cd3aa6c36336994a458880dd3cd5c"
+    },
+    {
+      "path": "proof/PlusTwo.md",
+      "bytes": 6136,
+      "sha256": "6c3958c1a4f5eec4bcce7ab6dafe709ccff0b7089b84e941657d978baa5cab8b"
+    },
+    {
+      "path": "proof/TwoPhases.lean",
+      "bytes": 2353,
+      "sha256": "f8f2c928b979db2ce45c91ea1e6dbcc22680e1511e7395f20f502077dab1e3a9"
+    },
+    {
+      "path": "proof/Windows.lean",
+      "bytes": 6415,
+      "sha256": "ae4fff011a620e5e2e4a7eff45503c75411ba99b895e5ee1abd6f5bc309ea423"
+    },
+    {
+      "path": "verification/check_offsets.py",
+      "bytes": 7153,
+      "sha256": "ede3983d3f04806b6c9de9d986508bb15237363b275831d6d65d67d41fb0e800"
+    },
+    {
+      "path": "verification/witnesses.py",
+      "bytes": 676,
+      "sha256": "bb7d0e2d92d72c039e84dc1e150f97c282d21bfb82b8b029fcd81adad7603ad4"
+    },
+    {
+      "path": "verify_lean.py",
+      "bytes": 5416,
+      "sha256": "205ebee7b7f184dc5e47a4a41280a2106049c88bb9bbd7605542ab9d4a9cfffe"
+    }
+  ]
+}
