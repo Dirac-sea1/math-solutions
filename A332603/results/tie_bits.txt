@@ -1,0 +1,3 @@
+All square-free inputs of lengths 1 through 9 agree with direct tests.
+{"end": 1244, "strict_after_lock": 175, "maximum_cut": 1002, "digest": "58b6c2d7cc2aa2ac9ab716d3fdbfa122c2976a24a7219c99c86ce00c6b7f143d", "terminal_moves": [[0, "1"], [0, "2"]]}
+{"end": 4242, "strict_after_lock": 585, "maximum_cut": 3590, "digest": "1240413fa41402a1dee034810f204906093961346ff791fcb7ead911d7143a60", "terminal_moves": [[0, "1"], [0, "2"]]}

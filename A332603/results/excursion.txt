@@ -1,0 +1,5 @@
+initial 12-words 264 total paths across all layers 3546
+maximal depth incl first prepend 32 maximum positive cut 8
+steps by cut [(1, 1116), (2, 228), (3, 504), (4, 246), (5, 708), (6, 60), (7, 180), (8, 240)]
+all labelings agree 6 first pairs
+PASS finite over-approximation only. No common hidden suffix is required.

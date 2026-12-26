@@ -1,0 +1,5 @@
+length 11 normalized states 34 nontrivial transitions 68
+deletion table and square tests PASS {'0 to 2': 5, '2 to 0': 3, 'marked predecessor checks': 5}
+maximum projected cut-2 visits 2 fixed point 5
+counts by source maximum [(0, 16), (1, 13), (2, 5)]
+No survival or stabilization of the first two positions inferred.

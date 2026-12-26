@@ -1,0 +1,6 @@
+changed ties [(1040, '0', '1'), (1044, '0', '1'), (1056, '1', '2'), (1063, '0', '1'), (1068, '1', '2')]
+five changes, then 175 exact moves
+terminal length 1244 legal pairs [(0, '1'), (0, '2')]
+changed ties [(75, '0', '1'), (79, '0', '1'), (91, '1', '2'), (98, '0', '1'), (103, '1', '2')]
+hidden blockers, then 614 exact moves
+terminal length 4242 legal pairs [(0, '1'), (0, '2')]

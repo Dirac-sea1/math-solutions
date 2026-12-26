@@ -1,0 +1,12 @@
+PASS first 1000 words and exact source-table digest
+PASS checks/barrier.py
+PASS checks/endpoints.py
+PASS checks/excursion.py
+PASS checks/front.py
+PASS checks/frozen.py
+PASS checks/gaps.py
+PASS checks/marked.py
+PASS checks/seed20.py
+PASS checks/tie_bits.py
+PASS checks/ties.py
+PASS all ten finite checks. The genuine positive-cut condition remains open.

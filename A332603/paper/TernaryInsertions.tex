@@ -1,0 +1,784 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=26pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,enumitem,fancyhdr,titlesec,needspace}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{1A2533}
+\definecolor{accent}{HTML}{155E5B}
+\definecolor{muted}{HTML}{486363}
+\definecolor{rulegray}{HTML}{B7CDCB}
+\hypersetup{pdftitle={Square-free insertions on three letters},pdfauthor={OpenAI Codex},pdfsubject={OEIS A332603, partial results},colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\bfseries A332603}
+\fancyhead[R]{\sffamily\small\color{muted}Square-free insertions on three letters}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}OpenAI Codex\quad\textperiodcentered\quad Research note\quad\textperiodcentered\quad December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\titleformat{\section}{\large\sffamily\bfseries\color{accent}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .7ex minus .2ex}{.9ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .2ex}{.6ex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.48em plus .1em minus .1em}
+\setlength{\emergencystretch}{2.4em}
+\setlist{leftmargin=1.55em,itemsep=.18em,topsep=.2em}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}}
+\newcommand{\subhead}[1]{\par\needspace{3\baselineskip}\subsection*{#1}}
+\newcommand{\sheet}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sheet#1}
+ {\sffamily\bfseries\fontsize{17}{20}\selectfont\color{ink}\textcolor{accent}{#1}\quad #2\par}\vspace{.4em}}
+\newcommand{\refitem}[2]{\par\begingroup\small\hangindent=2.15em\hangafter=1\noindent\makebox[2.15em][l]{\sffamily\bfseries\color{accent}[#1]}#2\par\endgroup}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\linespread{1.035}\selectfont
+
+\newcommand{\pos}{\mathsf{Pos}}
+\newcommand{\genuine}{\mathsf{G}}
+\newcommand{\cut}[2]{\ensuremath{#1\mid #2}}
+\newcommand{\wdg}[1]{\texttt{#1}}
+\newcommand{\pp}{\mathcal{P}}
+\newcommand{\br}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\eqn}[1]{\par\smallskip\noindent\colorbox{accent!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\centering\color{ink}#1\par\vspace{3pt}}}\par\smallskip}
+\renewcommand{\arraystretch}{1.13}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\thispagestyle{first}
+\pdfbookmark[1]{Results and status}{cover}
+{\sffamily\bfseries\color{accent}OEIS A332603\quad / \quad A332604\hfill 26 December 2026\par}
+\vspace{3mm}
+{\sffamily\bfseries\fontsize{26}{29}\selectfont
+Square-free insertions\\on three letters\par}
+\vspace{1.5mm}
+{\sffamily\color{muted}OpenAI Codex \enspace\textperiodcentered\enspace GPT-6.3 Astra
+\hfill Partial results\par}
+\vspace{1.5mm}
+{\color{rulegray}\hrule}
+\smallskip
+
+Grow a word by inserting a single letter as far to the right as possible, using
+the least legal letter there. A trial fails if it creates two consecutive copies
+of the same nonempty block. Does the resulting sequence go on forever?
+Does each position eventually settle? These are the ternary nonchalant word
+questions of Grytczuk, Kordulewski and Niewiadomski [1--3].
+
+\subhead{One local condition captures both questions}
+Call a cut \emph{positive} if at least one letter is to its left. The cut
+after the last letter counts. Let $\pos$ be the assertion that every word
+reached by the specified rule admits a legal insertion at some positive cut.
+In particular, a last word of a finite run is tested.
+\eqn{\textbf{Theorem 1.}\quad
+$\pos\quad\Longleftrightarrow\quad
+\text{survival and letterwise convergence}.$}
+The attached Lean development proves both implications for the exact
+registered statement. \textbf{The truth of $\pos$ remains open.} Under
+survival, there is a dichotomy. A forced prepend would make the first letter
+change infinitely often. If it never happens, all letters settle.
+
+\subhead{How much history can a rejection require?}
+For every trial rejected before a successful move, take the shortest
+half-length of a square in the trial word. Let $K$ be the largest such
+minimum through length $N$, with a floor of one.
+\eqn{\textbf{Theorem 2.}\quad $N<2^{4615K}$ \quad for every reached $N\ge2$.}
+This bound requires neither survival nor a bound on the distance from
+the insertion to the right end. Its proof uses a finite computation on
+insertion gaps and a counting argument for physical letters.
+
+\subhead{Why a finite exact tail does not settle the question}
+\lead{Theorem 3.} For any $h$, keep the true first 1,000 words and
+always choose the rightmost legal cut. Allow different letter choices at
+some intermediate appends. A first loss of every positive cut is then
+possible even after more than $h$ consecutive final moves following the
+full rule. These altered histories do not answer the question about
+the genuine run.
+
+{\small\color{muted}Sections 01--03 give Theorem 1. Sections 04--10 give the
+gap and rejection bounds. Sections 11--13 give the history obstruction.
+Section 14 records evidence and references.}
+\sheet{01}{Two stable letters suffice}
+\fontsize{13}{16.4}\selectfont
+Use letters $0<1<2$, obtained by subtracting one from the
+registered letters $1,2,3$. The seed is $0$. A cut $i$ in a word of
+length $n$ has $i$ letters to its left. Try $i=n,n-1,\ldots,0$, and
+at each cut try the three letters in order. Stop at the first square-free
+trial. If all trials fail, the process ends. Write $V_n$ for the word
+of length $n$ when it exists. A limit means a single infinite word $x$
+such that for each $i$ there is a time after which $V_n[i]=x[i]$.
+We index letters from zero and use half-open slices.
+
+\subhead{A bound for arbitrary insertion choices}
+Consider any chain of ternary square-free words, adding one letter per
+step. Fix $j\ge2$. In an interval of steps with old lengths at least
+$j+9$ and all cuts at least $j$, cut $j$ occurs at most twice.
+
+To see where the bound comes from, erase the first $j-2$ letters.
+The remaining suffix has length at least eleven. Its first two letters
+are fixed and distinct, so rename them $0,1$. The question is now
+about cut 2. A move there toggles the third letter between 0 and 2.
+All other allowed moves preserve that letter.
+
+Give a prefix of length eleven rank 2 if it starts with one of
+\[
+ \wdg{012101},\qquad \wdg{012102010},\qquad \wdg{0121020121}.
+\]
+Give it rank 1 if its third letter is 0 and rank 0 otherwise.
+For a trial at relative cut $i\ge2$ the new rank is at most the old
+rank, with a strict drop at $i=2$. Here is a finite test of the entire
+assertion, including all possible tails.
+
+\begin{enumerate}
+\item Generate all square-free words of length eleven starting with
+$\wdg{01}$, by appending and rejecting a doubled suffix. There are 34.
+\item At each cut $2,\ldots,10$ try each letter. Test every adjacent pair
+of equal-length nonempty blocks in the resulting twelve letters.
+For each survivor compare the two ranks using its first eleven letters.
+\item The 68 surviving moves satisfy the inequalities. A later cut
+leaves all eleven letters unchanged. Every legal move on a longer
+suffix passes this necessary test. The program \texttt{marked.py}
+also computes the largest possible number of cut-2 moves from each state.
+\end{enumerate}
+
+The rank proves the bound. In a chain with two eventually fixed first
+letters, cuts 0 and 1 eventually cease, since each such insertion changes
+the letter at its cut. Apply the bound at $j=2$, then after its last use
+at $j=3$, and continue. Every fixed coordinate eventually stops changing.
+\sheet{02}{The first possible prepend}
+The first nineteen prescribed insertions all have positive cuts.
+The twentieth word in our normalized alphabet is
+\[
+ V_{20}=\wdg{01020120210120102012}.
+\]
+The order of the trials matters in computing this seed. For example,
+the first four words are $\wdg{0},\wdg{01},\wdg{010},\wdg{0102}$.
+For the rest of this section we allow arbitrary legal choices after
+$V_{20}$, with the sole restriction that no letter is prepended.
+
+\subhead{A certificate for cut 1}
+Keep the first twenty letters. For every cut from 1 to 19 and every
+letter form the proposed 21-letter prefix. Reject it if it contains
+a square. Otherwise keep its first twenty letters as a successor.
+Cuts at 20 or farther right leave the state unchanged. All legal
+full-word moves are represented, even when some projected paths have
+no legal continuation on the full words.
+
+Starting at $V_{20}$, closure gives 17 states and 28 nontrivial arcs.
+Group the states by their first thirteen letters. The last column gives
+every move between distinct classes, written as cut $\to$ new class.
+
+\begin{center}
+\small
+\begin{tabular}{@{}c l c l@{}}
+\toprule
+Class & Prefix & Allowance & Class changes\\
+\midrule
+0&\wdg{0102012021012}&3&$1\to1$\\
+1&\wdg{0210201202101}&2&$1\to2$\\
+2&\wdg{0121020120210}&1&$3\to3$\\
+3&\wdg{0120102012021}&1&$1\to5,\ 4\to4$\\
+4&\wdg{0120210201202}&1&$1\to6$\\
+5&\wdg{0212010201202}&0&$5\to6$\\
+6&\wdg{0212021020120}&0&$5\to7$\\
+7&\wdg{0212012102012}&0&none\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+An arc that stays in a class has cut at least 16. The allowance never
+increases and falls at every use of cut 1. Thus \textbf{cut 1 can occur
+at most three times} before a first prepend. The independent check
+\texttt{seed20.py} starts from all 1,060 square-free length-21 words
+beginning with 0 and deletes one letter to recover possible preimages.
+
+\subhead{Sufficiency in Theorem 1}
+Under $\pos$ the candidate list always has a legal trial before it reaches
+cut 0. Induction gives words of every length, all subsequent cuts are
+positive, and the table forces the first two letters eventually to settle.
+Section 01 gives the common limiting word.
+\sheet{03}{A prepend freezes the old word}
+Take any square-free ternary word $W$ of length at least eleven.
+Suppose the rightmost legal cut is 0. Every positive insertion in $W$
+creates a square. After prepending, each later word has the form $XW$.
+Indeed, any insertion strictly beyond cut $|X|$ would leave, as a
+suffix, a failed positive insertion in $W$. Induction keeps $W$ intact.
+
+\subhead{Why the next prepend is close}
+After the first prepend, test how long an interval of positive moves
+can last. Write $W=SZ$ with $|S|=11$. Rename the first two letters of
+$S$ as 0 and 1. Letter priority will play no role. Keep the visible
+word $w=XS$ and a set $F$ of visible trials $v$ for which $vZ$ has
+failed. The unseen suffix $Z$ is fixed.
+
+\begin{enumerate}
+\item Initially $|X|=1$ and $F$ is empty. Include every square-free
+$XS$ of this form. This can only enlarge the set of possibilities.
+\item Try cuts $|X|,|X|-1,\ldots,1$. At each cut the only candidate
+avoiding equal neighbors uses the third letter. Discard a trial $v$
+if it contains a visible square or ends in a member of $F$. The latter
+test is sound because the entire failing word still occurs as a suffix
+after $Z$ is restored.
+\item For each remaining trial create a child with visible part $v$.
+Its new forbidden set is $F$ together with all earlier trials still
+under consideration at this step. Those trials must have failed in the full word
+if this choice was made. This accounts even for squares reaching
+into the hidden suffix.
+\end{enumerate}
+
+Counting paths with multiplicity, the layer sizes for $|X|=1$ through
+33 are
+\begin{center}\small\ttfamily
+44 15 9 7 10 13 11 9 17 21 21 27 25 26 13 15\\
+16 25 23 23 30 27 28 13 14 14 21 15 12 19 14 14 0.
+\end{center}
+No retained cut exceeds 8. A prepend can be followed by at most
+31 consecutive positive insertions. Reapply the calculation at each
+prepend. In a surviving run every subsequent 32-step interval after
+that first prepend contains a prepend.
+
+\subhead{Necessity in Theorem 1}
+If survival holds but $\pos$ fails, some move must be a prepend.
+The seed check places it at length at least twenty. Every prepend
+changes the first letter, so convergence is impossible. The Lean
+proof uses width six and a bound of 36 for this implication. The
+sharper bounds 8 and 32 above use the two finite checkers.
+\sheet{04}{How many times can a gap split?}
+In a word of length $n\ge22$, call a gap \emph{internal} if it has
+at least two letters on each side. Inserting in a gap splits it in
+two. Following both children recursively defines its family.
+
+\lead{Gap lemma.} An internal gap and all of its descendants together
+receive at most 21 insertions. When each side initially has at least
+eleven letters, the bound is four. These conclusions hold for any
+legal choices.
+
+\subhead{The finite inequalities}
+Retain up to eleven letters on either side. At most one side is short.
+Reverse if necessary so the right side has eleven, let $d$ be the left
+length, and rename colors by first appearance. Write $r(u)$ for the
+nonnegative rank of a normalized window $u$. For a square-free
+insertion at cut $i$ of $u$ let $v$ be the result. Normalize each
+retained successor.
+\begin{itemize}
+\item If $i\ge d$, include $v$ with its last letter removed.
+\item If $i\le d$, include all of $v$ for $d<11$, or remove the first
+letter for $d=11$.
+\end{itemize}
+For $i=d$ keep \emph{both} children, with multiplicity. Require the
+old rank to be at least the sum of the successor ranks plus
+$\mathbf{1}_{i=d}$. Insertions farther outside the window leave it
+unchanged, except that a short side already extends to the true edge.
+The check includes offset zero. At $d=11$ it also verifies rank
+invariance under reversal.
+
+\begin{center}\small
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+$d$&2&3&4&5&6&7&8&9&10&11\\
+\midrule
+States&57&76&103&133&174&232&305&398&530&691\\
+Largest rank&21&10&9&6&5&4&4&4&4&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The program \texttt{gaps.py} generates constraints by deletion, then
+checks every inequality by direct insertion. Starting at zero for each
+$d$ from 11 down to 2, raise the ranks simultaneously to satisfy the
+current lower bounds until unchanged. At width eleven on each side,
+the numbers at ranks 0 through 4 are $463,54,132,38,4$. Only the final
+checked inequalities are needed.
+
+Summing the ranks over the descendants of the original gap gives a
+quantity that never increases. Each insertion in that family reduces
+the sum by at least one. This proves the lemma.
+\sheet{05}{The cost of avoiding both ends}
+Let $\pp(W)$ be the sum of the ranks of the internal gaps of $W$.
+There are $n-3$ of them, so $0\le\pp(W)\le21(n-3)$.
+An insertion in an internal gap reduces $\pp$ by at least one.
+The two children are internal, and no boundary gap becomes internal.
+
+At cut 0 or 1 a new internal gap appears at cut 2. Of the old ranks,
+only those at positions 2 through 11 can change. A later gap keeps
+the same retained window. Thus it suffices to compare the ranks at
+2 through 11 in the first 22 letters with those at 2 through 12 in
+the new first 23. Delete letter 0 or 1 by position from every normalized
+square-free 23-letter prefix, retaining square-free preimages.
+The two maxima are 10 and 14, respectively, from 903 and 242 cases.
+Reversal gives the same bounds at the right end.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Cut & $0,n$ & $1,n-1$ & $2,\ldots,n-2$\\
+\midrule
+Largest change in $\pp$ & $+10$ & $+14$ & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In any $m$ moves let $e$ count endpoint moves and $f$ their immediate
+neighbors, with the cut numbers referred to the word just before each
+move. Summing the inequalities and using nonnegativity gives
+\eqn{$m\le \pp(W)+11e+15f.$}
+In particular, if a run converges, cuts 0 and 1 eventually cease.
+After that time the last two cuts together have lower density at
+least $1/15$. This estimate concerns their combined frequency.
+
+\subhead{An obstruction at the right end}
+Say that a suffix $B$ is \emph{blocked} if all insertions at positive
+cuts of $B$, including the final cut, create a square inside the
+modified suffix. Once such a suffix occurs it persists. For
+$|B|\ge2$ it prevents both right boundary moves.
+
+Suppose a chain through $V_{20}$ has used only positive cuts since
+that seed and reaches a word $W$ of length at least 22 with such a
+suffix. Until the first prepend we have $e=0$ and $f\le3$, by the
+seed table. Thus at most $\pp(W)+45$ further positive steps are
+possible. With rightmost priority the process must either reach a
+word with no legal move or use a prepend. This is the obstruction
+exploited in Sections 11--13.
+\sheet{06}{What a rejection has to remember}
+A \emph{rejection} is a trial visited before a successful choice. Every
+square in it contains the inserted letter. For a trial at cut $i$ let
+its \emph{left context} be the minimum of $i-s$ over all witnessing
+squares starting at $s$. We put no bound on how far right a witness
+may extend. Its shortest period is the minimum half-length over all
+witnesses. The two minima can come from different squares.
+
+\lead{One-sided criterion.} Under survival, convergence is equivalent
+to unbounded left context among rejections. The shortest periods are
+unbounded in either branch. We give the finite quantitative argument
+for the latter assertion in Sections 07--10.
+
+\subhead{Reconstructing the right side}
+Distinguish letters physically, by insertion time. Fix $m\ge1$.
+At any length $n\ge\max(22,m+2)$ mark the penultimate physical
+letter. Split $W=LR$ just after it, so initially $|R|=1$.
+Follow that split thereafter. Right moves include cut $|L|$.
+
+\begin{center}
+\setlength{\fboxsep}{6pt}\small
+\begin{tabular}{@{}ccc@{}}
+\colorbox{rulegray!35}{\strut\hspace{3mm}$\cdots$\hspace{3mm}}&
+\colorbox{accent!12}{\strut\quad$\ell_1\ \ell_2\ \cdots\ \ell_{m-1}\ \boldsymbol{\ell_m}$\quad}&
+\colorbox{accent!22}{\strut\quad$r_1\ \cdots\ r_k$\quad}\\
+\textcolor{muted}{Hidden} & Retained $m$ letters & Right word $R$\\
+\end{tabular}
+\end{center}
+The last retained letter is the physical marker. Initially $k=1$.
+
+Call a marking protected if every subsequent rejected right trial
+still fails when the left portion is shortened to its last $m$
+letters. Record those initial $m$ letters, the one initial right
+letter, and every later change to the retained left suffix by offset
+and color. Its $m-1$ internal gaps each start with at least two
+letters on both sides in $W$. Only descendants of these gaps can
+affect the suffix. Section 04 bounds the number of changes by
+$21(m-1)$. Thus there are at most
+\[
+ S_m=3^{m+1}\sum_{j=0}^{21(m-1)}(3m)^j
+\]
+records. A uniform left-context bound $m$ protects every marking.
+
+For a protected marking, test all right trials in priority order using
+the retained suffix and $R$. The first local success is the actual
+right choice whenever a next step exists. Otherwise an earlier
+rejection would have passed, contrary to protection. If no right
+trial passes, read the next recorded change before right progress
+can resume. Left moves invisible to this test can be suppressed.
+Thus equal records give the same successive right words up to the
+shorter history's end, even when the two histories stop at different
+times. The record makes no prediction of a stopping time.
+\sheet{07}{Repeated records force a square}
+In a converging chain each marked physical letter eventually occupies
+a fixed position. After the final uses of cuts 0 and 1, all remaining
+gaps preceding a marked letter with a follower, from cut 2 onward,
+have finite family budgets. Only finitely many moves can occur there.
+The marked position then stops changing, and the right word grows without bound.
+
+Infinitely many distinct penultimate letters can therefore be marked.
+If all were protected, two would share a record. In the limiting word
+their infinite tails would agree at two distinct positions. Taking the
+distance between them as a block length gives a square, impossible
+because every finite prefix of the limit occurs in a square-free word.
+Hence some rejection needs more than $m$ letters on the left.
+
+Conversely, under survival a failure of convergence entails a first
+prepend at some length $n_0$. At each prepend the old word freezes.
+Each subsequent completed block frozen in front of it has length at
+most 32. At a positive cut use the physical letter immediately to its
+left. If frozen, the trial keeps the rejection square from the time
+that letter's block froze. That cut was at most $n_0$ for the original
+block or at most 32 for a later block. The unfinished block has
+length at most 32 as well. Thus all left contexts are bounded by
+$\max(n_0,32)$. This proves the one-sided criterion.
+
+\subhead{A finite substitute for the infinite tails}
+Take a segment through length $n$ with no prepend. From length
+$M\ge22$ onward mark immediately before every move at either of the
+last two cuts. If $n>M$, their number $A$ satisfies
+\[
+ n-M\le21(M-3)+15(A+3),\qquad n\le22M+15A.
+\]
+After that move each marked letter has at least two permanent followers,
+so it cannot be marked twice. Suppose we can encode each marker by one of $S$ records
+with the reconstruction property in Section 06.
+
+Group equal records. Their final right lengths are distinct since the
+markers are distinct. Let $R_r$ be the right word at right length $r$
+for the group member with longest final right word. At each other
+member's final length $r$, $R_r$ must be a suffix of the final
+$n$-letter word. These selected $R_r$ are nested suffixes. The nesting is needed only at these final lengths.
+\begin{center}\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}r@{\hspace{6pt}}rr@{}}
+Longer final suffix &\colorbox{rulegray!45}{\strut\quad$d$ letters\quad}&
+\colorbox{accent!13}{\strut\qquad $R_r$\qquad}\\
+Shorter final suffix &&\colorbox{accent!13}{\strut\qquad $R_r$\qquad}
+\end{tabular}
+\end{center}
+\sheet{08}{Counting the nested suffixes}
+Fix an integer $D\ge1$. Take adjacent selected lengths $r,r+d$ in
+one group with $r\ge D+1$ and $1\le d\le D$. Some intervening right
+move must use a relative cut in $0,\ldots,d-1$. Otherwise the
+first $d$ letters of $R_r$ persist at the beginning of $R_{r+d}$.
+By nesting they also occur at position $d$, a square.
+
+When the longest history reaches right length $D+1$, its first $D$
+right cuts all have at least two letters on both sides in the full
+word. Every later insertion at one of the first $D$ right cuts lies
+in one of these $D$ original families. A more distant gap cannot move
+left past the original letters. Section 04 permits at most $21D$ such
+charges. The half-open intervals $[r,r+d)$ use disjoint right steps.
+If the longest right length is at most $D$, there is nothing to charge.
+
+At most $D$ selected lengths are below $D+1$. Count one starting length
+among the others, at most $21D$ short jumps and at most $n/D$ long
+ones. Taking $D=30S$ yields
+\begin{align*}
+ A &\le S(22D+1+n/D),\\
+ n &\le 22M+15S(660S+1)+n/2,\\
+ n &\le 44M+19800S^2+30S.
+\end{align*}
+The final bound also covers $n\le M$. For example, with left context
+bounded by $m$, take $M=\max(22,m+2)$ and $S=S_m$ from Section 06.
+
+\subhead{After the first prepend}
+Through any reached length $N$ let $K$ be as in Theorem 2. Let $n$ be
+the old length at the first prepend, or $N$ if none occurred. After a
+prepend all chosen cuts are at most 8. Put $D'=2K+8$ and
+$b_0=\max(n,D')$. From length $b_0$ the first $D'$ letters determine
+the next chosen cut and letter whenever another move is made.
+Try cuts 8 down to 0 inside this prefix. Earlier rejections at these
+cuts have witnesses of length at most $2K$ entirely visible.
+
+If $N\ge b_0+2\cdot3^{D'}$, a prefix repeats at lengths $i<j$ by
+$b_0+3^{D'}$. Each step emits one letter beyond the prefix. The same
+$j-i$ outputs repeat by time $2j-i$, accumulating in reverse order
+in the untouched suffix. This is a square. Hence
+$N<b_0+2\cdot3^{D'}$. Even on this branch, the shortest periods of
+rejections at cuts 0 through 8 cannot stay bounded forever.
+\sheet{09}{A bound on hidden obstructions}
+To obtain a logarithmic bound we need a more efficient record.
+Keep the last $b\ge2K$ letters of $L$ together with all of $R$.
+Write $q=|L|-b$. Suppose the actual choice is inside that left
+window at absolute cut $q+j$, where $1\le j<b$. List every cut
+strictly inside those $b$ letters that admits a square-free insertion
+in the \emph{whole visible word}, in the prescribed order. There is
+at most one admissible letter per internal cut. If $t$ is the
+one-based rank of the actual choice, then
+\eqn{$t\le1024\, b/j.$}
+
+For $j\le7$ use $t\le b$. Otherwise consider any earlier listed cut
+$i=q+k$ with $j<k<b$. Its trial failed globally. Choose a witnessing
+square of half-length $p\le K$. It must begin before $q$ because it
+passed the visible test. It contains the insertion at $i$, so
+$2p\ge k+2$ and $p>j/2$.
+
+\subhead{One trial per bin}
+In a dyadic band $P\le p<2P$ we have $P\ge4$. Bin both the period and
+the visible cut offset in widths $P/4$. Record also which half
+contains the new letter and whether its longer side within that half
+is left or right, breaking ties to the left. For clarity, the twin
+of the inserted letter has old index
+\[
+ u=i+p-1\quad\text{in the first-half case},\qquad
+ u=i-p\quad\text{in the second-half case}.
+\]
+A left-side block just before $i$ equals the one just before $u$.
+A right-side block starting at $i$ equals the one starting at $u+1$.
+The chosen block has length at least $\br{p/2}$. The resulting shifts are
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Inserted letter & Left-side copy & Right-side copy\\
+\midrule
+First half & $p-1$ & $p$\\
+Second half & $-p$ & $1-p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two trials in the same bins with the same labels have cuts less than
+$P/4$ apart. Their old blocks overlap in more than $P/4$ letters.
+The two copies of this overlap differ in position by the absolute
+period difference. If positive, that difference is less than $P/4$,
+forcing a square. For equal periods take $i<i'$ with twins $u,u'$.
+On the left the match at $i'$ equates the old letters at $i$ and $u$.
+On the right the match at $i$ equates those at $i'-1$ and $u'$.
+Either case forces a trial to duplicate its neighbor.
+
+Thus a band contributes at most $4\lceil4b/P\rceil\cdot4\le80b/P$
+trials, since $P\le b/2$. Summing over $P>j/4$ gives fewer than
+$640b/j$ earlier trials. Including the chosen one proves the bound.
+\sheet{10}{Compressing the history of a marker}
+Set $H=2K$ and $M=\max(22,2H+2)$. Use the markers of Section 07 in
+the segment before a first prepend, or through length $N$ if there
+is none. For each marker we may choose any integer width
+\[
+ H\le b\le2H-1.
+\]
+Every right rejection has a short witness, which uses fewer than $2K$
+letters to the left of the insertion. All the retained widths therefore
+allow reconstruction of successive right words.
+
+When an insertion strictly inside the retained left suffix changes it,
+store only the rank $t$ of Section 09. From the current visible word
+the ordered list recovers the cut and color, after which its first
+letter is discarded. Left moves outside this suffix have no effect.
+Encode $t$ by its binary expansion preceded by one fewer zeros than
+the number of digits. This is self-delimiting and takes
+$2\br{\log_2 t}+1$ bits.
+
+\subhead{Averaging the cost}
+Consider all changes within the longer left suffix of length $2H$.
+There are at most $21(2H-1)$ by the gap lemma. At one such step let
+$d$ be the number of left letters following the cut, counting the
+marker. For $d\ge b$ the cost is zero. Otherwise $j=b-d$ and the
+rank bound gives a cost of at most $21+2\log_2(2H/j)$ bits.
+
+As the width varies, the contributing $j$ are distinct positive
+integers. Integration of the decreasing logarithm gives
+\[
+ \sum_{j=1}^{2H}\log_2(2H/j)
+ \le \int_0^{2H}\log_2(2H/x)\,dx
+ = 2H\log_2 e <3H .
+\]
+The average contribution per change is at most 27 bits. Encode $b-H$
+in $H$ bits and the $b+1$ initial letters in two bits each. Some
+width costs less than $5H+27\cdot42H<1140H$ bits in total.
+The finite string has a known end. Equal strings give equal widths,
+initial letters and successive ranks. We can use $S=2^{2300K}$ as
+an upper bound on their number.
+
+\subhead{Conclusion of Theorem 2}
+Since $M\le22K$ and $K\le S^2$, Section 08 gives
+$n\le44M+19800S^2+30S\le20798S^2$. The extra term
+$2\cdot3^{2K+8}$ is at most $S^2$. Consequently
+$N<2^{15} S^2\le2^{4615K}$. This covers every reached length,
+including the terminal word of a finite run.
+\sheet{11}{Five altered choices}
+A candidate induction for $\pos$ might keep the true initial segment
+and a long record of exact choices immediately before the current
+word. The next examples test precisely that idea. We keep the
+rightmost cut throughout. We relax only the choice of letter at
+some intermediate appends.
+
+\subhead{From the true thousandth word}
+Starting with $V_{1000}$, take the prescribed next move except for
+the following five choices of the second legal letter at the final
+cut. Row labels refer to the length \emph{before} the move.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Old length & 1040 & 1044 & 1056 & 1063 & 1068\\
+\midrule
+Least letter & 0&0&1&0&1\\
+Chosen letter & 1&1&2&1&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+At length 1,069 the word ends in the 47-letter suffix
+\[
+ B=\wdg{12010210120212010210121020102101202120102101202}.
+\]
+Of its 144 trials only prepending 0 or 2 works. The entire word can
+still grow to its left. Another 175 moves obeying the full rule reach
+length 1,244. The only legal insertions there prepend 1 or 2.
+
+\subhead{A longer exact ending}
+First form $Y$ from $V_{75}$ by 29 steps with the second legal
+append choices at lengths $75,79,91,98,103$. This gives $|Y|=104$
+and suffix $B$. Set $X=V_{75}[5:71]$. For each row below in order
+set $A=TX$ and then $X=A\,Y[0:i]\,c\,A$.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$i$ & 79 & 91 & 98 & 103\\
+\midrule
+$c$ & 0 & 1 & 0 & 1\\
+$T$ & \wdg{102} & \wdg{0212012} & \wdg{12021020121012} & \wdg{0212012102}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Now $|X|=2546$. With $P=V_{1000}\wdg{0102012}$, the word $PXV_{75}$
+is square-free, so its construction after $V_{1000}$ needs only appends.
+From here the exact rule reaches $PXY$ in 29 steps. It takes another
+585 positive moves to reach length 4,242 with only prepends 1 and 2
+legal. The two checkers \texttt{ties.py} and \texttt{tie\_bits.py}
+independently reproduce both endings.
+\sheet{12}{A construction for every history length}
+Fix $h\ge0$. We will produce a word beginning with $V_{1000}$,
+ending in $B$, and admitting more than $h$ exact positive moves
+before a first loss of all positive cuts. Use the parity $t(i)$ of
+the binary digit sum of $i$, and set
+\[
+ T(i)=1+t(i+1)-t(i).
+\]
+The Thue--Morse word $t$ contains no length-$2p+1$ factor of period
+$p>0$. For a least such $p$, an even period gives a smaller example
+by reading every second bit, using $t(2i)=t(i)$ and
+$t(2i+1)=1-t(i)$. For odd $p$, each pair of neighboring bits in
+the first $p+1$ places agrees with a pair $p$ places later. One pair
+starts at an even index, so both alternate. The first and last bits
+of the $p+1$ places differ, contrary to periodicity.
+
+It follows that $T$ is square-free. A square of half-length $p$
+starting at $i$ makes $t(i+p+j)-t(i+j)$ constant for $0\le j\le p$.
+Twice that integer is $t(i+2p)-t(i)$, so it vanishes. This gives the
+forbidden factor of $t$.
+
+\subhead{Two fixed joins}
+For $q\ge12$ take
+\[
+ L=V_{1000}\wdg{0},\qquad C=T[13:2^q+356],\qquad
+ R=\wdg{120210}B,\qquad W=LCR.
+\]
+Their lengths are $1001,2^q+343,53,2^q+1397$. The join markers,
+one letter from $L$ and six from $C$, or six from $C$ and one from
+$R$, are $\wdg{0102012}$ and $\wdg{0121021}$. Neither occurs in $T$.
+To check this, use the length-eight binary blocks $\wdg{01101001}$
+and its complement. Every aligned block of $t$ has one of these forms.
+Taking eight bits from two such blocks at offsets 0 through 7 gives
+a list of 22 possible seven-letter differences in $T$.
+
+Direct comparison verifies $W$ at $q=12$. The first $2(1001+7)$
+letters of $C$ are independent of $q$, as are its last $2(53+7)$
+by $t(2^q+j)=1-t(j)$ for $0\le j\le356$. A square across the left
+join of period below $1001+7$, or across the right join below $53+7$,
+would already occur at $q=12$. At or above the respective threshold the first half
+at the left join, or the second half at the right join, contains
+the entire corresponding marker. Its twin is inside $C$, since
+$p\le |W|/2\le |C|-6$. This is impossible. Thus $W$ can be built from $V_{1000}$ by legal appends.
+\sheet{13}{Why the protected sites last}
+In $C$ take the disjoint blocks $T[128j:128j+127]$ for
+$1\le j<2^{q-7}$. Each equals $T[0:127]$ or its complement
+$0\leftrightarrow2$. At offset 38 insert 2 in the first case and 0
+in the second. The two modified blocks are square-free. The
+seven-letter markers ending or starting at the inserted position are
+\[
+ \wdg{0120212},\quad \wdg{2012102},\quad
+ \wdg{2102010},\quad \wdg{0210120}.
+\]
+All four are absent from the finite list of Section 12.
+The script \texttt{barrier.py} verifies the markers, both insertions
+and both joins.
+
+Let $U$ result from $s\le h$ legal insertions into $W$. Mark the
+$1054$ original letters of $L$ and $R$ and all $s$ new letters
+as exceptional. At least $2^{q-7}-1-s$ designated blocks remain
+intact. A square obstructing such a trial must contain the inserted
+letter. Periods up to 12 would lie wholly in the checked block.
+For $p\ge13$, the longer side of the letter in its half contains at
+least six letters, so the half contains a marker. Its twin in $U$
+must touch an exceptional letter. Otherwise it is a factor of $T$.
+There are at most $7(1054+s)$ possible twin starts.
+
+\subhead{At most two trials per scale}
+Fix the twin start, the side chosen and which half contains the
+insertion. This fixes the old position $u$ of the twin of the new
+letter. At cut $i$ we have $u=i+p-1$ or $u=i-p$. For periods
+$p,p'$ in $[2^d,2^{d+1})$, the matched old blocks at the two cuts
+have a common part of length at least $2^{d-1}$ because both
+match the same side at $u$. In a square-free word equal factors
+of length $r$ start more than $r$ positions apart. Therefore
+$|p-p'|=|i-i'|>2^{d-1}$ for distinct trials. At most two fit a band.
+
+Choose $q$ so large that
+\[
+ 2^q>1398+h,\qquad 2^{q-7}-1-h>56q(1054+h).
+\]
+Every period is then below $2^q$. Assign one witness to each failed designated insertion.
+The two choices of half, two sides and at most $2q$ trials per fixed
+group give at most $56q(1054+s)$ such failures among the intact blocks.
+A positive move thus exists after every $s\le h$ steps. Continue with full priority. The
+blocked suffix $B$ persists, so Section 05 forces a first loss within
+$\pp(W)+45$ steps. This proves Theorem 3. Whether the endpoint admits
+a prepend is left open.
+\sheet{14}{Verification and sources}
+\subhead{What the accompanying files establish}
+\lead{Lean.} The seven modules use the registered alphabet $1,2,3$.
+The source defines $a(n)=\mathrm{run}(n-1)$, so $a(0)$ repeats the seed
+by natural subtraction. Survival is quantified for $n\ge1$ and this
+extra value has no effect on a limit. The template theorem is replaced by
+its proposition. In \texttt{Audit.lean}, \texttt{StatementCheck.exact\_iff}
+proves Theorem 1 against that proposition, with all 52 named axiom reports
+available. The width-six calculation in Lean rules out an infinite tail
+of positive choices after a prepend under survival and a stable first letter.
+
+\lead{Finite computation and written proofs.} The stronger numerical
+bounds in Section 03 and the claims in Sections 04--13 combine direct
+mathematics and exhaustive finite checks. Their numerical obligations
+are documented in \texttt{VERIFICATION.md}. The ten Python tests include
+independent generation and deletion of the seed graph, two representations
+of the frozen failures, and separate comparisons of alternate histories.
+These tests are finite. The proofs in Sections 06--13 explain how their
+consequences extend beyond tested lengths.
+
+\lead{Remaining work.} The greedy run must be shown to avoid a first
+loss of all positive cuts. In particular, a bound on the rejection periods
+alone cannot provide that proof. No claim of priority or external peer
+review is made.
+
+\subhead{Sources and prior approaches}
+\refitem{1}{J. Grytczuk, H. Kordulewski and A. Niewiadomski,
+\href{https://doi.org/10.37236/9264}{\emph{Extremal Square-Free Words}},
+Electronic Journal of Combinatorics 27 (2020), P1.48, pp.\ 8--9,
+Conjectures 14 and 15.}
+\refitem{2}{E. K. Hng and S. Rathke,
+\href{https://arxiv.org/abs/2608.10591}{\emph{No extremal square-free words
+over alphabets of size at least 5}}, Conjectures 1.3 and 1.4.
+The positive result for at least five letters leaves the ternary case.}
+\refitem{3}{OEIS \href{https://oeis.org/A332603}{A332603} and
+\href{https://oeis.org/A332604}{A332604}. The first 1,000 words match
+the table supplied by M. S. Branicky. The registered
+\href{https://github.com/lefttosolve2/open-math-agents/blob/58afff8e7c1a4b34aecef17aefbbfba5ddf060a5/statements/oeis-a332603.lean}{Lean statement}
+is credited to Sudharsan Rajendiran.}
+\refitem{4}{Left to Solve,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/331080/files}{PR 331080}
+on period counts and
+\href{https://github.com/lefttosolve2/open-math-agents/pull/333472/files}{PR 333472}
+on forbidden factors. The arguments here use neither proposed hypothesis.}
+\refitem{5}{For the geometry behind Section 09 see the
+\href{https://github.com/lefttosolve2/open-math-agents/pull/355463/files}{packing reduction}
+and \href{https://github.com/lefttosolve2/open-math-agents/pull/357621/files}{its first step}.
+Desk note 2437611 on the survival question excludes simultaneous bounded
+insertion depth and bounded shortest rejection period.}
+\end{document}

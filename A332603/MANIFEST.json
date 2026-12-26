@@ -1,0 +1,177 @@
+{
+  "sequence": "A332603",
+  "companion": "A332604",
+  "edition": "Square-free insertions on three letters, December 2026",
+  "entry": "README.md",
+  "scope": "The original conjunction is equivalent to a positive-cut condition, which remains open. The logarithmic bound and history obstruction are written results.",
+  "files": {
+    ".gitattributes": {
+      "bytes": 21,
+      "sha256": "a04c1ecee5f831666e805f64d7ab9b1f22cbb8550d7ca83bdad379e5f9a7439c"
+    },
+    "LICENSE": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "NOTICE": {
+      "bytes": 1914,
+      "sha256": "138a1d7917ce7c1a1502fa7df352ca21a28a60e68d0159730684025a5be2bf2e"
+    },
+    "README.md": {
+      "bytes": 3687,
+      "sha256": "95a47f71db5f8c4267c20848273dce07880c49c17c9e8d95fc2d1abece950214"
+    },
+    "SOURCES.md": {
+      "bytes": 4284,
+      "sha256": "9151dfa47140cca8a8d5f1ab636733d430c986ec81b4488530c8be5f35823c8a"
+    },
+    "TernaryInsertions.pdf": {
+      "bytes": 267914,
+      "sha256": "748c8e23cde37800c3841227a3dd773d35b4065b8c5952d319e070c02a625da6"
+    },
+    "VERIFICATION.md": {
+      "bytes": 5635,
+      "sha256": "409aa6e25f040a622e259ef8a7a4349bb820ee73ba664358e7a4c388e6fe0edc"
+    },
+    "checks/barrier.py": {
+      "bytes": 2150,
+      "sha256": "fcba08056bfc401f4986e6df9e78c9afccd1980e73203ee69bcad32fe2484094"
+    },
+    "checks/endpoints.py": {
+      "bytes": 1609,
+      "sha256": "a859863962bad9374c3d572a0e64d0b084739e7ab98e9072c070c2ca2da97b66"
+    },
+    "checks/excursion.py": {
+      "bytes": 2833,
+      "sha256": "e4d511db3f7f44fbc0e2efed4d4534c9c958acf9205636ac8fb2eb3b0e0a1ef9"
+    },
+    "checks/front.py": {
+      "bytes": 1827,
+      "sha256": "dcd08de55c9967959e4205e407bf66e6521852424b210ebf4c1893ae44237048"
+    },
+    "checks/frozen.py": {
+      "bytes": 1573,
+      "sha256": "00ea2642602cb918385abad5607132fefa3a4124aba318ecda51d32005125680"
+    },
+    "checks/gaps.py": {
+      "bytes": 3657,
+      "sha256": "4251ee4936b90d6f6c46f2c9f389138f4311e777ce9b0737a302cb4fdb24494f"
+    },
+    "checks/marked.py": {
+      "bytes": 3674,
+      "sha256": "80e875cf1c65c6fb1922d37351a3a00ee4884db31f3784f60b52af81b65c1778"
+    },
+    "checks/regenerate.py": {
+      "bytes": 1426,
+      "sha256": "8c97178fe6d30c0412d343953f0cd1acedfa37b3b64641e84b0f8c2630a2ed8b"
+    },
+    "checks/seed20.py": {
+      "bytes": 2750,
+      "sha256": "4dfdf9d6c6072e321eff94af9a970c714045e0a7665f120490ff69e9a8d3122f"
+    },
+    "checks/tie_bits.py": {
+      "bytes": 3909,
+      "sha256": "023f75dec5e52f2cf86b8ddf5645e0db638f71ab92fa342b10ae3278a8539f9a"
+    },
+    "checks/ties.py": {
+      "bytes": 4243,
+      "sha256": "32f567ddc2bd99d5d2d552222c2ca27ab2fe6544f62f6d200e9f305f9653941e"
+    },
+    "evidence/computations.txt": {
+      "bytes": 353,
+      "sha256": "68ae335c9e4c4c3cc931a4d19818d8d4b45f1e6ab8ba413206e5b0216bbde3ad"
+    },
+    "evidence/lean-1.json": {
+      "bytes": 7604,
+      "sha256": "436158e4446ee80ec942d1c7269f6338a9bc19c9fb04a70dc44ca37d16e0afda"
+    },
+    "evidence/lean-2.json": {
+      "bytes": 7604,
+      "sha256": "462ad1a4cf6e22b56f4e98c9e8cbec4cace23b2030695210cd03183484141c9a"
+    },
+    "lean-files.json": {
+      "bytes": 3147,
+      "sha256": "8fed509e7c9718087aec626f8781be086cf4f2d4a1a46a7fea91df6329b72995"
+    },
+    "paper/TernaryInsertions.tex": {
+      "bytes": 38597,
+      "sha256": "d3ff8b70aeafda40b7dbf2b387f4fb620a8cd30f4af198473c5819663392b26f"
+    },
+    "proof/Audit.lean": {
+      "bytes": 3042,
+      "sha256": "9c1964c54f84bed5fd5355cd8c9cecd7906e398d352365cc06da12c46d9f830a"
+    },
+    "proof/Excursion.lean": {
+      "bytes": 1811,
+      "sha256": "f9e641bd47de67d37fe35936262497c33cf16e315b2bad1f0121f1bf4cf74dcd"
+    },
+    "proof/ExcursionSound.lean": {
+      "bytes": 7316,
+      "sha256": "bddc617508a5e4ea75a9ab8f8c65c1ee3bbdb97c57b0f9e51b1e321d0b4c94be"
+    },
+    "proof/Necessity.lean": {
+      "bytes": 9502,
+      "sha256": "bd2c01939b5f07416b3ef74a090ba2ab0bba7d63c7d6f1ca8ef0ebe59eb98635"
+    },
+    "proof/OMAStatements/S_oeis_a332603.lean": {
+      "bytes": 2602,
+      "sha256": "f3509a8ade1fb4e4fbefeed2d788a48b9c372ed1a2ebb27f3b5e6a1555b4703f"
+    },
+    "proof/Registered.lean": {
+      "bytes": 4600,
+      "sha256": "39709d21bb540771e777ee8a75d73f48ab9625bb8022c14e4fff07ed69a9d419"
+    },
+    "proof/TwoLetters.lean": {
+      "bytes": 14435,
+      "sha256": "e4ea417c0d3135201b8676109624383ca36eb0b67b71130f50ebbb12f301ae47"
+    },
+    "results/barrier.txt": {
+      "bytes": 441,
+      "sha256": "39364dcbf48d96c310b8310d82d99e1abd599162bc3e375a51f656ae272827c5"
+    },
+    "results/endpoints.txt": {
+      "bytes": 403,
+      "sha256": "106ea74eb57e58c15b0df5209722a98e1df31ed04efe70101a68efcaa2a65449"
+    },
+    "results/excursion.txt": {
+      "bytes": 317,
+      "sha256": "21e71211052e11d96093d22e1db11b0b230b5c123626c5d65172cb615343cf20"
+    },
+    "results/front.txt": {
+      "bytes": 608,
+      "sha256": "da83f430d91de8b817263beb2ebfe7d268c68c9a6ccf6a906195786c2208fa83"
+    },
+    "results/frozen.txt": {
+      "bytes": 344,
+      "sha256": "81fac4920538a1c0cbc2fac9c77448d8a0765072b89f17dd5a8ffa404c7aac3e"
+    },
+    "results/gaps.txt": {
+      "bytes": 884,
+      "sha256": "960ef390e0b9d734f8e13c7bd0ccbe9961c7b55673758bb371679d0598930e5c"
+    },
+    "results/marked.txt": {
+      "bytes": 318,
+      "sha256": "37809725df791a94da08d7e12250593eb24e6f96ecb8857b53fe85e1aeabe85f"
+    },
+    "results/seed20.txt": {
+      "bytes": 292,
+      "sha256": "7ec91ce044e2051e7b48d96756d5a68f7de46b9aee54e3bf7b8811c26c3d1c15"
+    },
+    "results/tie_bits.txt": {
+      "bytes": 429,
+      "sha256": "ee7116f9539b4dd249b544675e84496a5b65a48d2f570064e07c56ab5ef99f6f"
+    },
+    "results/ties.txt": {
+      "bytes": 380,
+      "sha256": "8c4e9842604c582589870357ba2a0648d649d7c759d29d2d2bf9abacf57ca377"
+    },
+    "verify_computations.py": {
+      "bytes": 4174,
+      "sha256": "69c7cb384cba5595b69e3ed73dae5d7aba5c8e3d5df7e6235cec56c3dcf3ca94"
+    },
+    "verify_lean.py": {
+      "bytes": 5940,
+      "sha256": "8d228be6aa0b98f134da4375f6eb0c4add90e70580c22341aa5ac995486d8b06"
+    }
+  }
+}

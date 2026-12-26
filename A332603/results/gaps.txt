@@ -1,0 +1,13 @@
+left 11 states 691 rank counts [(0, 463), (1, 54), (2, 132), (3, 38), (4, 4)]
+left 10 states 530 rank counts [(0, 334), (1, 31), (2, 114), (3, 46), (4, 5)]
+left 9 states 398 rank counts [(0, 269), (1, 15), (2, 67), (3, 40), (4, 7)]
+left 8 states 305 rank counts [(0, 190), (1, 14), (2, 53), (3, 38), (4, 10)]
+left 7 states 232 rank counts [(0, 125), (1, 13), (2, 37), (3, 45), (4, 12)]
+left 6 states 174 rank counts [(0, 89), (1, 7), (2, 33), (3, 38), (4, 6), (5, 1)]
+left 5 states 133 rank counts [(0, 34), (1, 7), (2, 32), (3, 55), (4, 2), (5, 1), (6, 2)]
+left 4 states 103 rank counts [(0, 14), (1, 5), (2, 28), (3, 41), (5, 10), (6, 2), (7, 1), (9, 2)]
+left 3 states 76 rank counts [(0, 3), (1, 2), (3, 51), (6, 17), (10, 3)]
+left 2 states 57 rank counts [(0, 2), (6, 12), (10, 16), (14, 24), (18, 2), (21, 1)]
+cut 0 cases 903 largest rise 10
+cut 1 cases 242 largest rise 14
+PASS

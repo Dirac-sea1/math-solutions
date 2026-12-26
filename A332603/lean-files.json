@@ -1,0 +1,83 @@
+{
+  "OMAStatements/S_oeis_a332603.lean": {
+    "sha256": "f3509a8ade1fb4e4fbefeed2d788a48b9c372ed1a2ebb27f3b5e6a1555b4703f",
+    "reports": []
+  },
+  "TwoLetters.lean": {
+    "sha256": "e4ea417c0d3135201b8676109624383ca36eb0b67b71130f50ebbb12f301ae47",
+    "reports": []
+  },
+  "Registered.lean": {
+    "sha256": "39709d21bb540771e777ee8a75d73f48ab9625bb8022c14e4fff07ed69a9d419",
+    "reports": []
+  },
+  "Excursion.lean": {
+    "sha256": "f9e641bd47de67d37fe35936262497c33cf16e315b2bad1f0121f1bf4cf74dcd",
+    "reports": []
+  },
+  "ExcursionSound.lean": {
+    "sha256": "bddc617508a5e4ea75a9ab8f8c65c1ee3bbdb97c57b0f9e51b1e321d0b4c94be",
+    "reports": []
+  },
+  "Necessity.lean": {
+    "sha256": "bd2c01939b5f07416b3ef74a090ba2ab0bba7d63c7d6f1ca8ef0ebe59eb98635",
+    "reports": []
+  },
+  "Audit.lean": {
+    "sha256": "9c1964c54f84bed5fd5355cd8c9cecd7906e398d352365cc06da12c46d9f830a",
+    "reports": [
+      "TernaryInsertions.free_drop",
+      "TernaryInsertions.free_take",
+      "TernaryInsertions.front_pass",
+      "TernaryInsertions.covered",
+      "TernaryInsertions.clean_pass",
+      "TernaryInsertions.all_moves",
+      "TernaryInsertions.move_bound",
+      "TernaryInsertions.put_drop",
+      "TernaryInsertions.put_take",
+      "TernaryInsertions.put_late",
+      "TernaryInsertions.tail_bound",
+      "TernaryInsertions.rank_step",
+      "TernaryInsertions.exhaust",
+      "TernaryInsertions.advance_cut",
+      "TernaryInsertions.cuts_escape",
+      "TernaryInsertions.converges",
+      "TernaryInsertions.pair_check",
+      "TernaryInsertions.two_letters",
+      "TernaryInsertions.graph",
+      "TernaryInsertions.seed_step",
+      "TernaryInsertions.from_twenty",
+      "TernaryInsertions.Registered.chosen",
+      "TernaryInsertions.Registered.trajectory",
+      "TernaryInsertions.Registered.twentieth",
+      "TernaryInsertions.Registered.joint",
+      "TernaryInsertions.Excursion.finite",
+      "TernaryInsertions.Excursion.option_iff",
+      "TernaryInsertions.Excursion.unblocked",
+      "TernaryInsertions.Excursion.permitted",
+      "TernaryInsertions.Excursion.forbidden",
+      "TernaryInsertions.Excursion.no_stop",
+      "TernaryInsertions.Excursion.normalized",
+      "TernaryInsertions.Excursion.free_of_map",
+      "TernaryInsertions.Excursion.free_map",
+      "TernaryInsertions.Excursion.put_map",
+      "TernaryInsertions.Excursion.move_map",
+      "TernaryInsertions.Excursion.properties",
+      "TernaryInsertions.Excursion.finite_excursion",
+      "TernaryInsertions.Registered.best",
+      "TernaryInsertions.Registered.best_cut",
+      "TernaryInsertions.Registered.through_left",
+      "TernaryInsertions.Registered.through_right",
+      "TernaryInsertions.Registered.restrict",
+      "TernaryInsertions.Registered.infinite_prefix",
+      "TernaryInsertions.Registered.fixed_head",
+      "TernaryInsertions.Registered.facts_of_run",
+      "TernaryInsertions.Registered.early",
+      "TernaryInsertions.Registered.backward",
+      "TernaryInsertions.Registered.necessary",
+      "TernaryInsertions.Registered.equivalence",
+      "StatementCheck.input_eq",
+      "StatementCheck.exact_iff"
+    ]
+  }
+}
