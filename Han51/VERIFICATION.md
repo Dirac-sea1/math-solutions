@@ -2,6 +2,10 @@
 
 [Han51.pdf](Han51.pdf) contains both arguments, with a map of the calculations on page 15. The tested environment is Windows x64, CPython 3.13.17 and TeX Live 2026. All integer computations use the standard library. Start in the directory containing this file. Keep the scripts together and use a fresh directory if extracting the archive.
 
+## Check the Lean addendum
+
+The [separate proof and build instructions](lean/README.md) cover all pairs from odd parts up to 31. They require the stated Lean and Mathlib revisions. The original paper predates this addendum. All original paper and Python bytes are preserved. Both consecutive orders in each pair are checked, with only order four zero.
+
 ## Check the computations
 
 ```powershell

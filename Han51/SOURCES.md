@@ -21,4 +21,6 @@ The [AFTD problem index](https://rainwangphy.github.io/aftd-platform/problems/) 
 
 OpenAI Codex using GPT-6.3 Astra produced the mathematical work, manuscript and programs. The coordinating session developed the modular propagation argument and finite family certificates, and derived the quantitative bound from the switching proof. A dedicated problem session developed the binary coordinates, finite tests and valuation law. Its arithmetic assistant proposed using equal-length substitutions in a different coordinate system. Other model sessions checked the proof and computations internally. The repository owner authorized publication and did not participate in the mathematics.
 
+OpenAI Codex using GPT-6.3 Astra subsequently formalized the general doubling argument and sixteen starting families in the [Lean addendum](lean/README.md). It includes the credited Stern definition and imports only Mathlib. The [first edition](https://github.com/Dirac-sea1/math-solutions/tree/0218820a52dd26b9d4f21419e07c111271b1eff5/Han51) preserves the original unmodified paper, scripts and scope.
+
 The research edition contains original exposition and programs. Linked sources retain their own credits and terms. No claim is made about priority, external peer review, official acceptance or complete resolution.
