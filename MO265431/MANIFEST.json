@@ -1,0 +1,40 @@
+{
+  "problem": "MO265431",
+  "edition": "A loss of radius before rounding, December 2026",
+  "entry": "README.md",
+  "scope": "Written counterexample to three sufficient estimates. Uniform survival and the original problem remain open.",
+  "files": {
+    ".gitattributes": {
+      "bytes": 21,
+      "sha256": "a04c1ecee5f831666e805f64d7ab9b1f22cbb8550d7ca83bdad379e5f9a7439c"
+    },
+    "README.md": {
+      "bytes": 2237,
+      "sha256": "4b42a22ebcc0874d42fe6eae06970c53564e0507e4775da3442a42a18e325b9f"
+    },
+    "Rounding.pdf": {
+      "bytes": 241967,
+      "sha256": "42cec80d05daf0dea8ea7ab0edfa174d0a8101b8778a37169f29868a82939090"
+    },
+    "SOURCES.md": {
+      "bytes": 3703,
+      "sha256": "b68292e63e2a28bbb26e70d6f0ebdbefa2d5ae4347dbf0c8212581f05a5f135d"
+    },
+    "VERIFICATION.md": {
+      "bytes": 2540,
+      "sha256": "9128bbe02889bb6895b889f4481dacbe1cd30b15b608f97feb73205d859fb279"
+    },
+    "paper/Cells.pdf": {
+      "bytes": 8859,
+      "sha256": "eb857c022c4e068e6c0385a3d50d3ff2f6c347e523614c54eaddec1c2c40cb4d"
+    },
+    "paper/Rounding.tex": {
+      "bytes": 21964,
+      "sha256": "d82829a13f64ddacab1e897055592f45a94b57d5103ed8e6ec64fe12678f9ec2"
+    },
+    "paper/figure.py": {
+      "bytes": 2444,
+      "sha256": "482dd0e71270eee0086b95d73e863a6e1848edd00c06a326d105906331b5a663"
+    }
+  }
+}
