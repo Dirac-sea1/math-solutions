@@ -1,0 +1,7 @@
+PASS checks/check_base.py
+PASS checks/check_certificate.py
+PASS checks/check_deviation.py
+PASS checks/check_linear.py
+PASS checks/check_moving.py
+PASS checks/stress_moving.py
+PASS all six finite checks. The uniform excess bound remains open.

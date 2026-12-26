@@ -1,0 +1,13 @@
+through partial sum 205000000 maximum needed 124982403
+rows tested 112 excess [(0, 112)]
+r f h B I E cumulative_rejections
+40 1998 5 56 1025 0 13
+41 2098 5 78 1086 0 19
+50 3047 6 207 1625 0 34
+60 4442 7 376 2407 0 51
+80 7773 10 849 4309 0 116
+100 12341 12 1475 6906 0 205
+120 17834 15 2210 10020 0 301
+140 24135 17 3011 13571 0 378
+151 28067 18 3517 15790 0 432
+PASS checked selected positions and all following h positions only

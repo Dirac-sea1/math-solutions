@@ -1,0 +1,137 @@
+{
+  "sequence": "A399907",
+  "companion": "A399908",
+  "edition": "Moving windows in a greedy array, December 2026",
+  "entry": "README.md",
+  "scope": "A single uniform excess bound implies the two registered conclusions. The finite seed is certified. The uniform bound remains unproved.",
+  "files": {
+    ".gitattributes": {
+      "bytes": 21,
+      "sha256": "a04c1ecee5f831666e805f64d7ab9b1f22cbb8550d7ca83bdad379e5f9a7439c"
+    },
+    "LICENSE": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "MovingWindows.pdf": {
+      "bytes": 214790,
+      "sha256": "a0cb288184cc08257d5c2d5e220142ec095a27248eacc09f5afed9d1ff9b1862"
+    },
+    "NOTICE": {
+      "bytes": 1914,
+      "sha256": "138a1d7917ce7c1a1502fa7df352ca21a28a60e68d0159730684025a5be2bf2e"
+    },
+    "README.md": {
+      "bytes": 3614,
+      "sha256": "9b1b5174444ba5d676838ec1a5403662e21475734578520c623ef43dc048fdcb"
+    },
+    "SOURCES.md": {
+      "bytes": 3706,
+      "sha256": "b6c619c81a80c4e7fd6f768ecb904939d94b01d0b4dd560e3acdd4714f0536be"
+    },
+    "VERIFICATION.md": {
+      "bytes": 5112,
+      "sha256": "a965c07a8a84c0581104db1a63b230b85ca6d829becc80912e6ae8c6153a8b9e"
+    },
+    "checks/check_base.py": {
+      "bytes": 3430,
+      "sha256": "855a7be17c87f483395b419af6c0071b5febe109c47992e85279ad6f7642672e"
+    },
+    "checks/check_certificate.py": {
+      "bytes": 2084,
+      "sha256": "bb9850d4aeb4a49e85f7188a95f38058040ed8817d47ac7acb690da2d1e450f5"
+    },
+    "checks/check_deviation.py": {
+      "bytes": 5042,
+      "sha256": "d0846a116c4347ab3c080547852c6f555d8335b31b131174cbc1e8e25e29ace3"
+    },
+    "checks/check_linear.py": {
+      "bytes": 3136,
+      "sha256": "d2a705b017dacf5d57db3627119d59d270ae9a7eb2eb2f664e19d27891b42200"
+    },
+    "checks/check_moving.py": {
+      "bytes": 3548,
+      "sha256": "7db2a51dbe2fd226e4f8b2bd52c4c6f4ecd765b374ac5d7ac527e0efd9c618c5"
+    },
+    "checks/stress_moving.py": {
+      "bytes": 3939,
+      "sha256": "da2577444941eb90ab17f704832cffcb523760b5dc4b62e3148ff07879db48a6"
+    },
+    "evidence/computations.txt": {
+      "bytes": 242,
+      "sha256": "ea209e8139755faa0d453263e3dda68d32b4ef358ec856d78f8533e1ff238e29"
+    },
+    "evidence/lean-1.json": {
+      "bytes": 10340,
+      "sha256": "627b80c85666fc67e3133cf369c349ccef9b8e8a46e33c35b93a140798d09840"
+    },
+    "evidence/lean-2.json": {
+      "bytes": 10340,
+      "sha256": "dbf1a6f77aecc3eb33c55bb2c28084043286ba1a2bf45298c8b231fb909ab1c2"
+    },
+    "lean-files.json": {
+      "bytes": 3638,
+      "sha256": "7609f1cf6a28262bb751db8f6e6576d30a484b4a254a5b48589543a43e334b7e"
+    },
+    "paper/MovingWindows.tex": {
+      "bytes": 25636,
+      "sha256": "489a7d1dbc92c5c5c5372505b2618e5a2aced7464c1733f35f2b728bd1852767"
+    },
+    "proof/Audit.lean": {
+      "bytes": 3699,
+      "sha256": "53f52c1e68f8295ef75afbaaac3cefabdfacc40d6ad2c7a32e492f9d059db5d7"
+    },
+    "proof/FiniteSeed.lean": {
+      "bytes": 140656,
+      "sha256": "c946299433f5ed525533f24c7abf91775dffe6274daafc9c6eedd2056b519f39"
+    },
+    "proof/OMAReductions/R_oeis_a399907_R3.lean": {
+      "bytes": 31332,
+      "sha256": "dad7829dfb64e14113c9093fec9a9ad996179c948276f61962538daa5d06aa6d"
+    },
+    "proof/OMAReductions/R_oeis_a399907_R3_H2_R1.lean": {
+      "bytes": 79213,
+      "sha256": "21e6f580ec3d5fe5cff55f4150acaf3fc78f232de3742eb5292e4344fdbade32"
+    },
+    "proof/OMAStatements/S_oeis_a399907.lean": {
+      "bytes": 2640,
+      "sha256": "4e88b9419e777b8be41f95e84eaa631ff76742e70fd028ddc5a831aa7dc21438"
+    },
+    "proof/Result.lean": {
+      "bytes": 705,
+      "sha256": "70fb73e6f5c836afb88830f1a4933b657d1e8136453d53519e301f4750906bcc"
+    },
+    "results/check_base.json": {
+      "bytes": 560,
+      "sha256": "8e113faddca3e60335c6bf7e5fe411a25bd318548fee6c3e326a4347f2937966"
+    },
+    "results/check_certificate.json": {
+      "bytes": 684,
+      "sha256": "9aaf9f7d3231c8ac100a7f24bef62a472364f2ac505d4477eba6bc7125fb3a2e"
+    },
+    "results/check_deviation.json": {
+      "bytes": 329,
+      "sha256": "cb5652a34ab6b8f8f552769357cf95d3d26c8bf46f1e32d0270d605b3c12e413"
+    },
+    "results/check_linear.json": {
+      "bytes": 659,
+      "sha256": "5b8b977b64f110aaa19bb45b4ec513d7aba588ca9a160a8af2c9372a4c18e9c8"
+    },
+    "results/check_moving.txt": {
+      "bytes": 429,
+      "sha256": "3f59ce566c93ec3a9b6c39372297eb8aba12b7498da4640cde9926ae8e5cc025"
+    },
+    "results/stress_moving.txt": {
+      "bytes": 484,
+      "sha256": "764ab851ea3c7bffc57f4cb12661766d0d0a2220a77fde82310b47d1a0a08e30"
+    },
+    "verify_computations.py": {
+      "bytes": 2887,
+      "sha256": "26cb043664d5ff98c94787c5548a83081ac85e2bc3a48ed4f9ac9a731ddc328e"
+    },
+    "verify_lean.py": {
+      "bytes": 5940,
+      "sha256": "323b75c133f7a8aa3d7018ce6325d5274cfcd58f5ec9b9f35a1886bec55779d6"
+    }
+  }
+}

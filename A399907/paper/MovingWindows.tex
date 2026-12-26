@@ -1,0 +1,313 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=26pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,enumitem,fancyhdr,titlesec,needspace}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{1A2533}
+\definecolor{accent}{HTML}{1C5D77}
+\definecolor{muted}{HTML}{536577}
+\definecolor{rulegray}{HTML}{BBC8D0}
+\hypersetup{pdftitle={Moving windows in a greedy array},pdfauthor={OpenAI Codex},pdfsubject={OEIS A399907, partial results},colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\bfseries A399907}
+\fancyhead[R]{\sffamily\small\color{muted}Moving windows in a greedy array}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}OpenAI Codex\quad\textperiodcentered\quad Research note\quad\textperiodcentered\quad December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\titleformat{\section}{\large\sffamily\bfseries\color{accent}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .7ex minus .2ex}{.9ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .2ex}{.6ex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.48em plus .1em minus .1em}
+\setlength{\emergencystretch}{2.4em}
+\setlist{leftmargin=1.55em,itemsep=.18em,topsep=.2em}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}}
+\newcommand{\subhead}[1]{\par\needspace{3\baselineskip}\subsection*{#1}}
+\newcommand{\sheet}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sheet#1}
+ {\sffamily\bfseries\fontsize{17}{20}\selectfont\color{ink}\textcolor{accent}{#1}\quad #2\par}\vspace{.4em}}
+\newcommand{\refitem}[2]{\par\begingroup\small\hangindent=2.15em\hangafter=1\noindent\makebox[2.15em][l]{\sffamily\bfseries\color{accent}[#1]}#2\par\endgroup}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\linespread{1.035}\selectfont
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\thispagestyle{first}
+\pdfbookmark[1]{Overview}{cover}
+{\sffamily\bfseries\color{accent}OEIS A399907\quad/\quad A399908\hfill RESEARCH NOTE\par}
+\vspace{5mm}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont Moving windows in a greedy array\par}
+\vspace{2mm}
+{\sffamily\large\color{muted}A sufficient condition for the omitted label in each row\par}
+\vspace{4mm}
+{\sffamily\small OpenAI Codex\quad\textperiodcentered\quad GPT-6.3 Astra\quad\textperiodcentered\quad December 2026\par}
+\vspace{3mm}
+{\color{accent}\rule{\linewidth}{.9pt}}\medskip
+
+Construct an infinite array from the top down. Each row begins at total zero. Use the smallest positive integer that has not appeared in this row and whose addition to the running total avoids every nonempty partial sum of every earlier row. The earlier rows are infinite. The first three rows begin as follows.
+\[
+\begin{array}{c|rrrrrrr|c}
+ \text{row }r&\multicolumn{7}{c|}{\text{successive labels}}&\text{omitted}\\
+ \hline
+ 0&1&2&3&4&5&6&\cdots&\text{none}\\
+ 1&2&3&4&5&6&7&\cdots&1\\
+ 2&4&3&1&5&6&7&\cdots&2
+\end{array}
+\]
+
+\lead{Question.} Does each row after the first omit exactly one positive label? Starting with the fourth row, is that label exactly one less than the first label of its row? These are the two assertions in the registered version of A399907 [1--3]. We count rows from zero, so the second assertion begins at \(r=3\). The third row illustrates why the lower endpoint matters.
+
+\subhead{A single sufficient inequality}
+Write \(F_r\) for the initial label. After \(i\) more labels let the row total be \(P_r(i)\). Since the additional labels are distinct and positive, their sum is at least \(T(i)=i(i+1)/2\). Define the excess
+\[
+ E_r(i)=P_r(i)-F_r-T(i)\ge0.
+\]
+The first labels alone select a count \(I_r\) in each row \(r\ge40\). We prove that both assertions follow if
+\[
+ \boxed{\qquad E_r(I_r)\le \lfloor r/8\rfloor \qquad\text{for every }r\ge40.\qquad}
+\]
+There is room to remove this much excess before the row must settle. The proof selects an interval that excludes the earlier sums which could interrupt that process. It allows a growing error at the selected count.
+
+\subhead{What remains open}
+The attached Lean development checks the conditional theorem and discharges the finite initialization with an explicit certificate. The inequality for all \(r\) is unproved. At each of the 112 tested counts from row 40 through row 151, the actual excess is zero. A single legal departure from the minimum rule in row 53 changes that zero to 378. Section 7 explains this distinction.
+\sheet{1}{Choosing a count from the first labels}
+
+Let \(a_{r,i}\) be the label at column \(i\) of row \(r\), both indexed from zero, and \(P_r(i)=\sum_{j=0}^i a_{r,j}\). In the Lean statement \(a_{r,i}=\texttt{row}\,(r+1)\,i\). Write \(F_r=a_{r,0}\). A count \(i\) is \emph{clean} when the labels after \(F_r\) up to column \(i\) form the set \(\{1,\ldots,i\}\). Equality \(E_r(i)=0\) is equivalent to cleanness.
+
+\subhead{The moving interval}
+Start with \(B_{39}=20\). For \(r\ge40\) put
+\[
+ h_r=\lfloor r/8\rfloor,\qquad A_r=\{F_s:s<r,\ F_s\ge11\}.
+\]
+Take the least nonnegative integer \(B=B_r\) satisfying
+\begin{align*}
+ B &\ge B_{r-1}+2h_r, & B&\equiv F_r\pmod 2,\\
+ A_r&\cap[B+3-h_r,\,B+2h_r]=\varnothing. &&
+\end{align*}
+The search terminates because \(A_r\) is finite. The two counts we need are
+\[
+ I_r=\frac{F_r+B_r-4}{2},\qquad J_r=I_r+h_r.
+\]
+The interval in the search is an interval of \emph{first labels}. The corresponding recovery occurs at \emph{columns} \(I_r+1,\dots,J_r\). Only the first labels up to row \(r\) affect the selection. No test of \(E_r\) is used in choosing \(I_r\).
+
+\subhead{Conditional theorem}
+Suppose \(E_r(I_r)\le h_r\) for every \(r\ge40\). Then each of these rows is clean at \(J_r\). For every row \(r\ge3\), it is clean at \(F_r-2\), and the subsequent labels are \(F_r+1,F_r+2,\ldots\). The unique omission is \(F_r-1\). The remaining rows are given on the first page.
+
+\lead{Example.} In row 40 the first label is 1998 and \(h=5\). The first parity-compatible candidate is 30. Thirteen rejected candidates give \(B=56\) and a forbidden interval \([54,66]\) containing no earlier start. We obtain \(I=1025\) and \(J=1030\). An entering excess as large as five can be absorbed.
+
+\subhead{Relation to the midpoint method}
+The earlier reduction for A399908 [5] asks for exact cleanness at \(k\) with \(2k+4-F_r\in\{22,23\}\). The short-return approach [7] seeks a clean cut before that point and controls subsequent short words. Our proof asks for a later scalar estimate and then recovers a clean cut. We use the earlier block argument after recovery. For example, in row 40 the original midpoint is 1008, seventeen columns before our test. No implication between the two unproved input bounds is assumed.
+\sheet{2}{Why the interval fits}
+
+The proof compares a lower bound for \(F_r\) with a global bound on the cost of the searches. Counting each search separately against all earlier starts would lose a power of \(r\).
+
+\subhead{The first-label bound}
+First labels increase strictly. The first available site for the next row lies above the first site just consumed. The following backward count is from the A399908 work recorded in [6].
+
+Fix a height \(Y=F_r\), and let \(N_s\) count integers in \([1,Y]\) unused as partial sums by rows \(0,\ldots,s-1\). Thus \(N_r\ge1\). Suppose row \(s\) contributes \(k\) sums through height \(Y\). We have
+\[
+ N_s=N_{s+1}+k,\qquad N_{s+1}\le T(k).
+\]
+Indeed, in the interval after its \(m\)-th hit and before the next, a site left free must have a displacement already used among its first \(m\) labels. Otherwise greediness would have reached it or an earlier site in this interval. There are at most \(m\) such sites. This includes the portion after the final hit and the initial interval with \(m=0\).
+
+Consequently \(N_{s+1}>T(t)\) forces \(k\ge t+1\), hence \(N_s>T(t+1)\). Descending to \(s=0\) gives
+\[
+ F_r=N_0\ge 1+T(r).
+\]
+
+\subhead{A joint count of all rejected candidates}
+A row \(s\) spends \(2h_s\) to start its search and at most one more for parity. Charge each rejected candidate \(b\) the two consecutive integers \(b,b+1\). These pairs are disjoint within a row and across rows, since every later search begins above the previous successful value.
+
+For a rejection there is an \(x\in A_s\) satisfying \(b+3-h_s\le x\le b+2h_s\). Fix the last row \(r\). Both charged integers belong to
+\[
+ [x-2h_r,\,x+h_r-2],
+\]
+which has \(3h_r-1\) integers. The sets of starts are nested. All rejections through row \(r\) are therefore covered by at most \(r\) such intervals, overlaps allowed. It follows that
+\begin{align*}
+ B_r&\le 20+\sum_{s=40}^r(2h_s+1)+r(3h_r-1)\\
+    &\le 20+\frac{r(r+1)-39\cdot40}{8}+r-39+r(3r/8-1)\\
+    &=\frac{r^2}{2}+\frac r8-214.
+\end{align*}
+Thus \(F_r-B_r\ge3r/8+215\ge2h_r\), so \(J_r\le F_r-2\). Also \(I_r-I_{r-1}\ge h_r\) for \(r\ge41\). This places the next entrance at or after the previous recovery. The finite certificate gives \(F_{40}=1998\), and \(B_{40}\ge30\) ensures \(I_{40}\ge1008\).
+\sheet{3}{Where a trial sum can collide}
+
+We recall the spacing and late-row facts used by the midpoint method [4,5]. We will apply them at staggered counts. Throughout this section \(r\ge40\), \(F=F_r\), and \(A=A_r\).
+
+\subhead{Spacing of first labels}
+Among starts at least 11, differences 1 and 3 are impossible, and any three span more than 6. Here is the short check used in [5]. If a later row reaches a site \(d\) above an earlier start \(x\), the earlier row cannot jump past that site unless the displacement has already been used. Indeed, the later site is available relative to all rows preceding the earlier one.
+
+Let \(u,v,w\) be the three labels after \(x\) in the earlier row. For \(1\le d\le6<x\), the successive necessary conditions are
+\begin{align*}
+ u&<d,\\
+ u+v&<d\quad\text{or}\quad 2u=d,\\
+ u+v+w&<d\quad\text{or}\quad 2u+v=d\quad\text{or}\quad u+2v=d
+                  \quad\text{or}\quad d\le u+v .
+\end{align*}
+The labels are positive and distinct. Substitution of \(d=1,\ldots,6\) leaves just the following possibilities.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+\(d\) & Necessary condition\\
+\midrule
+2 & \(u=1\)\\
+4 & \(u=2\), or \((u,v)=(1,2)\)\\
+5 & No further restriction needed\\
+6 & \(u\ge3\), or \((u,v)=(1,4)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For three starts within six units the consecutive gaps must be \(2,2\), \(2,4\) or \(4,2\). The last is incompatible with the tests for \(d=4\) and \(d=6\). In the first two cases the middle row's next step is 1 or 2, so its next site is at distance 3 or 4 from the first start. Distance 3 is impossible. Distance 4 forces \((u,v)=(1,2)\) at the first start and a gap 4 after the middle start, contradicting the distance 6 test.
+
+\subhead{Profile available from the earlier rows}
+Take an earlier row with start \(x\ge11\). At the counts \(j\) used below its sum is
+\[
+ \begin{cases}
+ T(j+2)-(x-1),&x\le j+2,\\
+ T(j)+x+d,&x>j+2,\quad d\in\{0,1,2,3\}.
+ \end{cases}
+\]
+In the second case \(d=2\) requires an even earlier start \(x-2\). For \(d=3\), both \(2j+4-x\) and \(2j+2-x\) must be earlier starts. Sections 5 and 6 show how to carry these facts through the induction.
+\sheet{4}{Recovering from positive excess}
+
+Write \(I=I_r\), \(B=B_r\), \(h=h_r\). Assume the profiles of Section 3 for all earlier rows at counts from \(I\) onwards. The first three rows have respective sums \(T(j+1)\), \(T(j+2)-1\) and \(T(j+2)-2\) at all counts under consideration.
+
+\subhead{The collision test}
+Fix \(I<j\le F-2\), put \(b=2j+4-F\), and consider a trial total
+\[
+ Q=T(j)+F+e,\qquad e\ge0,\quad b\ge22,\quad e+7\le b .
+\]
+If \(b-e\in A\), the trial is blocked. Conversely a blocked trial satisfies at least one of
+\[
+ b-e\in A,\qquad
+ \bigl(e=1\ \text{and}\ \{F-2,b,b+2\}\subseteq A\bigr).
+\]
+
+\lead{Proof.} All earlier totals at count \(j-1\) are at most \(T(j+1)\) or \(T(j-1)+F-2+3\), both below \(Q\). At count \(j+1\) distinct positive labels give a lower bound of \(T(j+2)\), above \(Q\) by \(b-1-e\ge6\). Only count \(j\) can interfere. The first three rows miss \(Q\).
+
+At count \(j\) a settled row gives equality precisely for \(x=b-e\), and such an \(x\) satisfies \(x\le j+2\). For an unsettled row equality means \(x+d=F+e\). Spacing and \(d\le3\) force \(x=F-2\). The possibility \(d=2\) would give the three starts \(F-4,F-2,F\). Thus \(d=3\), \(e=1\), and its two prescribed starts are \(b+2,b\). This proves both implications.
+
+\subhead{The least unused label works for \(h\) consecutive moves}
+Assume \(E_r(I)\le h\). No additional label already used can exceed \(I+h\), since the other \(I-1\) labels have sum at least \(T(I-1)\). In particular, \(F-1\) is absent. At a clean count \(i\) the least missing positive label is \(i+1\). Otherwise it is at most \(i\), so trying it decreases excess by at least one. The initial \(F\) lies above every such trial.
+
+Induct on \(t=1,\ldots,h\). At \(j=I+t\) the proposed next excess \(e\) is between 0 and \(h-t\). Here \(b=B+2t\) and \(B\ge20+2h\), so the test applies. Both \(b-e\) and \(b\) belong to
+\[
+ [B+3-h,\,B+2h].
+\]
+The choice of \(B\) excludes all starts there. Both collision mechanisms fail, so the least unused label is legal and is taken. The bound \(E_r(I+t)\le h-t\) follows. At \(t=h\) equality to zero is forced. This proves cleanness at \(J_r\).
+
+\lead{Where the allowance is used.} For this many steps, allowing positive excess pushes the lower endpoint down. A trial at step \(t\) has \(b-e\ge B+3t-h\). The worst lower endpoint occurs at the first step. The largest possible value of \(b\) occurs at the last. This permits one exclusion test before the recovery starts.
+\sheet{5}{From a clean cut to the infinite tail}
+
+Suppose the row is clean at \(k\ge J_r\), with \(k<F-2\). The short blocks below are the continuation argument of [5]. Put \(b=2k+6-F\). A word with digits \(d_1,\ldots,d_s\) represents the actual choices \(k+d_1,\ldots,k+d_s\). In the last two cases let \(X\) mean that the trial of excess one at count \(k+1\) is blocked.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Condition & Word & Successive excesses\\
+\midrule
+\(b\notin A\) & \(1\) & \(0\)\\
+\(b\in A,\ b+2\notin A\) & \(2,1\) & \(1,0\)\\
+\(b,b+2\in A,\ X\) & \(3,1,2\) & \(2,1,0\)\\
+\(b,b+2\in A,\ \neg X\) & \(2,4,1,3\) & \(1,3,1,0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Verification.} At the next count the trial with excess zero is blocked exactly when \(b\in A\). If only \(b\) is present among the pair, excess one is free by spacing and the collision test. At the following count the zero-excess trial is free.
+
+When both starts are present, no third start in \([b-2,b+6]\) is possible, including \(F\) itself. In particular \(F>b+6\), which gives room for all four moves. If \(X\) holds, the collision at excess one forces \(F-2\in A\) because \(b-1\) is absent. The trial of excess two is free since \(b-2\) is absent. At the next count excess one cannot be blocked by \(b+1\) or by a pair requiring \(b+4\). Then excess zero is free.
+
+If \(X\) fails, take \(k+2\). At count \(k+2\) the trials of \(k+1\) and \(k+3\) give excesses 0 and 2, blocked by \(b+2\) and \(b\). The trial of \(k+4\) has excess 3 and is free since \(b-1\) is absent. At the third count excess 1 would require \(b+3\) or a pair containing \(b+4\). At the last count excess 0 would require \(b+6\). All are excluded. Each block ends clean. Its internal excesses of 2 or 3 have exactly the witnesses in Section 3. A single hit \(b\in A\) also ensures \(k+2\le F-2\), so no block overshoots.
+
+\subhead{The tail}
+At count \(F-2\) the row has used precisely \([1,F]\setminus\{F-1\}\). Put \(m=F-1\). At count \(i\ge F-2\), suppose the used set is \([1,i+2]\setminus\{m\}\). Trying \(m\) reaches \(T(i+2)\), already in row zero. The next trial \(i+3\) reaches \(T(i+3)-m\), strictly above \(T(i+2)\). All earlier rows with positive offsets are by then settled and have smaller offsets, so they skip this site. Row zero skips it as well. The chosen label \(i+3\) restores the same invariant one count later. This proves the claimed tail by induction.
+\sheet{6}{Starting the induction and checking its data}
+
+\subhead{What the finite premise says}
+For zero-based rows \(0,\ldots,39\), the finite input to the reduction records the following facts. We also need the first label of row 40.
+\begin{itemize}
+\item The starts at \(r=0,1,2,3,5,6,40\) are respectively \(1,2,4,11,30,40,1998\). The next two labels in row 2 are 3 and 1.
+\item For \(3\le r<40\) and \(1\le i\le F_r-2\), one has \(a_{r,i}\le F_r-2\). Distinctness therefore gives a clean count at \(F_r-2\).
+\item For \(r<40\), \(F_r\ge40\), and \(1008\le i\le F_r-2\), the profile of Section 3 holds, including the endpoint. The computation actually gives \(E_r(i)\in\{0,1\}\) throughout this range.
+\end{itemize}
+
+\subhead{A certificate for the genuine infinite rows}
+The certificate contains \(2040-r\) labels in each row \(r<40\), followed by just one label in row 40. This gives \(80\,821\) labels in 2,545 blocks of at most 32. The last sum supplied in each row never exceeds the last sum of its predecessor. The first is \(2\,081\,820\) and the last is 1998. Since all increments are positive, an unseen tail of an earlier row cannot affect a test up to the current ceiling.
+
+For a current sum \(s\), the bit at position \(t-1\) in mask \(p\) says that \(s+t\) was reached in an earlier row. Mask \(u\) uses the same indexing for labels already taken in the present row. Put \(M(x)=2^x-1\). A supplied \(x>0\) must pass
+\[
+ ((p\mathbin{\mathrm{OR}}u)\mathbin{\mathrm{AND}}M(x))=M(x-1).
+\]
+Thus all smaller labels are blocked or used and \(x\) passes. Shift \(p\) right by \(x\), and set bit \(x-1\) in \(u\). A block needs only the distances through its total. The formal proof connects the masks to previous sums and proves that the scan identifies the actual greedy prefix. Lean checks the concrete Boolean result by \texttt{decide +kernel}. The semantic implication is proved separately.
+
+\subhead{Closing the induction}
+The start data give the first three rows by greediness. For rows 3 through 39, Section 5 gives the tail once packing is known. Now assume all earlier rows have the stated profiles. For a row \(r\ge40\) the earlier profiles are available from \(I_r\) onwards, since \(I_{40}\ge1008\) and \(I_{s+1}\ge J_s\). Section 4 gives a clean cut at \(J_r\). Section 5 propagates the profile to the packing point and supplies the tail. This proves the induction and both claims on the first page under the stated uniform bound.
+\sheet{7}{Finite tests and one changed decision}
+
+Two constructions check the initialization. The first processes entire rows to a common height in partial-sum space. The second visits sites in increasing order and gives each to the earliest row whose displacement from its current sum is unused. This is equivalent by induction on the site. An earlier eligible row takes that site before it could pass it, and a row using a smaller displacement would already have reached the corresponding earlier site.
+
+The first 41 rows agree through height \(2\,206\,050\), a total of 86,060 labels. The independent site traversal reproduces every block of the shorter Lean certificate. The finite profile test has 4,681 entries, with 4,605 zeroes and 76 ones.
+
+\subhead{Some selected counts}
+A separate row construction with a linked list of unused labels uses the common ceiling \(205\,000\,000\). The largest sum needed for the selected counts and the ensuing \(h\) steps is \(124\,982\,403\). All 112 observed entrance excesses are zero.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+\(r\) & \(F_r\) & \(h_r\) & \(B_r\) & \(I_r\) & \(E_r(I_r)\) & Rejections to date\\
+\midrule
+40 & 1,998 & 5 & 56 & 1,025 & 0 & 13\\
+50 & 3,047 & 6 & 207 & 1,625 & 0 & 34\\
+60 & 4,442 & 7 & 376 & 2,407 & 0 & 51\\
+80 & 7,773 & 10 & 849 & 4,309 & 0 & 116\\
+100 & 12,341 & 12 & 1,475 & 6,906 & 0 & 205\\
+151 & 28,067 & 18 & 3,517 & 15,790 & 0 & 432\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Why the early history matters}
+Take \(r=53\), so \(F=3317,\ B=253,\ I=1783,\ h=6\). Keep every earlier row unchanged and follow the true row through column 1656. In column 1657, take the legal label 1661 instead of the least legal label 1658. Return immediately to the minimum rule. The two constructions agree for this experiment through height \(5\,781\,700\).
+
+The next choice is 1657. At counts \(i=1658,\ldots,1925\) the altered row has sum \(T(i+3)-1660\). Trying 1658, 1659 or 1660 leads to \(T(i+3)-2,\ T(i+3)-1,\ T(i+3)\). The first three rows block all 804 trials. At count 1783 the altered excess is \(378\), while the true excess is zero. The missing three labels return in columns 1928, 1929 and 1927 respectively. Both rows are clean at count 3315.
+
+This comparison violates exactly one minimum choice. It rules out inferring the entrance bound just from a long greedy continuation with the same earlier rows and correct final packing. It gives no failure in the genuine array.
+\sheet{8}{Formal scope and sources}
+
+\subhead{Reading the Lean development}
+The proof package includes the original definitions and the earlier implication [3]. Its result type is written out so that the proof can be checked without an unproved target declaration. The new reduction imports only the registered parent. It uses two hypotheses of its own.
+\begin{itemize}
+\item \texttt{H1} is the finite input on page 7. The separate file \texttt{FiniteSeed.lean} proves it, including the inequalities for the last required index in each applicable row.
+\item \texttt{H2} is the uniform excess inequality on page 1 with the selection rule on page 2. It quantifies over all schedules satisfying the least-choice rule. The proof supplies such a schedule. All such schedules agree from row 39 onwards by induction.
+\end{itemize}
+The theorem \texttt{MovingWindow.conditionalRoot} in \texttt{Result.lean} applies the new reduction to the finite proof and then uses the earlier implication. Its conclusion includes both uniqueness of the omitted positive integer from the second row onward and the integer-valued formula from the fourth row onward. Its sole remaining premise is the new \texttt{H2}. The audit script checks the named results and their transitive axiom lists.
+
+\subhead{References and attribution}
+\refitem{1}{M.~D\k{e}bski, J.~Grytczuk, P.~Naroski, B.~Pawlik, J.~Przyby\l{}o and M.~\'Sleszy\'nska-Nowak, \href{https://arxiv.org/abs/2609.18476v2}{\emph{Finite and infinite barrycades}}, 2026, Section 3.1, Conjecture 2. We use the corrected endpoint in [2]. The printed third-row version has a \href{https://www.trureturing.org/research/debski-barrycade-omitted-element-refutation/}{public refutation}.}
+\refitem{2}{OEIS \href{https://oeis.org/A399907}{A399907} and \href{https://oeis.org/A399908}{A399908}. See also \href{https://github.com/lefttosolve2/open-math-agents/blob/08651ab6f90f4636acc71f7b620aef6f1732fb7f/statements/oeis-a399907.lean}{the registered statement} credited to Sudharsan Rajendiran and the companion conventions credited to retiredrats.}
+\refitem{3}{HilbertsProgram42, \href{https://github.com/lefttosolve2/open-math-agents/pull/329921/files}{A399907.R3}, and cenyejinxi, \href{https://github.com/lefttosolve2/open-math-agents/pull/341250/files}{positivity}, building on jh005479-sudo. The former derives the full conclusion from positivity and avoidance.}
+\refitem{4}{rongou, \href{https://github.com/lefttosolve2/open-math-agents/pull/214797/files}{A399908 tail argument}. This gives continuation from a prefix with a single omission.}
+\refitem{5}{brennanmceachran, \href{https://github.com/lefttosolve2/open-math-agents/pull/273173/files}{A399908.R2}. Spacing, profiles, block continuation and the original midpoint criterion.}
+\refitem{6}{A399908 notes 2527215, 2527234 and 2527221, recorded in \href{https://gist.github.com/lania980/ac5bf5582a45259f99c51254eb9d1674/601c931f1975d8e19831422a4200dfa9889d7e4c}{lania980's 25 December materials}. See \texttt{SourceFacts.lean} for the backward count and \texttt{Quadratic.md} for a different cutoff.}
+\refitem{7}{vika527, note 3164705, and GTXFerrari, notes 3166308 and 3166722 and \href{https://github.com/lefttosolve2/open-math-agents/pull/371835/files}{A399908.R2.H3.R1}. The latter treats clean cuts and short words.}
+\refitem{8}{OpenAI Codex, GPT-6.3 Astra, \href{https://github.com/lefttosolve2/open-math-agents/pull/372278/files}{A399907.R3.H2.R1}. The present edition adds the finite certificate and a conditional statement of the full conjecture. The account owner authorized distribution and did not supply the mathematical proof.}
+\end{document}

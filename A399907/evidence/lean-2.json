@@ -1,0 +1,392 @@
+{
+  "start": "2026-12-26T04:13:32+00:00",
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "manifest": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+  "plan": "7609f1cf6a28262bb751db8f6e6576d30a484b4a254a5b48589543a43e334b7e",
+  "flags": [
+    "-j2",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "modules": [
+    {
+      "name": "OMAStatements/S_oeis_a399907.lean",
+      "sha256": "4e88b9419e777b8be41f95e84eaa631ff76742e70fd028ddc5a831aa7dc21438",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "OMAReductions/R_oeis_a399907_R3.lean",
+      "sha256": "dad7829dfb64e14113c9093fec9a9ad996179c948276f61962538daa5d06aa6d",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "OMAReductions/R_oeis_a399907_R3_H2_R1.lean",
+      "sha256": "21e6f580ec3d5fe5cff55f4150acaf3fc78f232de3742eb5292e4344fdbade32",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "FiniteSeed.lean",
+      "sha256": "c946299433f5ed525533f24c7abf91775dffe6274daafc9c6eedd2056b519f39",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "Result.lean",
+      "sha256": "70fb73e6f5c836afb88830f1a4933b657d1e8136453d53519e301f4750906bcc",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "Audit.lean",
+      "sha256": "53f52c1e68f8295ef75afbaaac3cefabdfacc40d6ad2c7a32e492f9d059db5d7",
+      "axioms": {
+        "OMA.R_oeis_a399907_R3.canonical": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.triangle_step": [
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.triangle_strict": [
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.sum_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.sum_increasing": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.injective_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.first_increasing": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.gap_skip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.gap_local": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.gap_cases": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.spaced": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.sparse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.zero_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.zero_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.sum_interval": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.one_hole": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.tail_lock": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.range_from_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.positive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.actual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.hits": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.skipBound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.free_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.frontier": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.start_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.start_floor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.take_move": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.seen_step": [
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.plain": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.single": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.double_hit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.advance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.gate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.minimal_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.lower_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.after_first": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.trial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.recover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.select_windows": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.window_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.window_room": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3_H2_R1.main": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.legal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.sum_next": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.sum_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.trace_join": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.trace_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.seen_next": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.seen_many": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.shift_cover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.single_move": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.scan_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.inspect_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.sum_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.mark_append": [
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.marks_flatten": [
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.footprint_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.add_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.profile_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.head_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.seed_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.batch_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.finite_seed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "BarrySeed.checked": [
+          "propext"
+        ],
+        "BarrySeed.certified": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.solution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a399907_R3.main": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MovingWindow.conditionalRoot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    }
+  ],
+  "end": "2026-12-26T04:15:30+00:00",
+  "status": "PASS",
+  "reports": 69
+}

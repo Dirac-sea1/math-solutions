@@ -1,0 +1,5 @@
+rows 112 actual earlier-row vacancy tests 8960 maximum queried sum 124982403
+allowed endpoint sets 46545 nonzero 46433 at limit 12673
+excluded by their initial sums 2679 largest tested excess 18
+by excess [(0, 112), (1, 112), (2, 224), (3, 327), (4, 540), (5, 763), (6, 1100), (7, 1395), (8, 1870), (9, 2280), (10, 2772), (11, 3472), (12, 4081), (13, 4646), (14, 5130), (15, 5104), (16, 5082), (17, 4455), (18, 3080)]
+PASS in the checked windows only. No universal entrance inferred.
