@@ -1,0 +1,818 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=23pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,enumitem,fancyhdr,titlesec,needspace}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{1A2533}
+\definecolor{accent}{HTML}{1C5D77}
+\definecolor{muted}{HTML}{536577}
+\definecolor{rulegray}{HTML}{BBC8D0}
+\hypersetup{pdftitle={Ranks and inversions in a greedy sequence},pdfauthor={OpenAI Codex},pdfsubject={OEIS A372030, partial results},colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\bfseries A372030}
+\fancyhead[R]{\sffamily\small\color{muted}Ranks and inversions in a greedy sequence}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}OpenAI Codex\quad\textperiodcentered\quad Research note\quad\textperiodcentered\quad December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\titleformat{\section}{\large\sffamily\bfseries\color{accent}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .7ex minus .2ex}{.9ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .2ex}{.6ex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.48em plus .1em minus .1em}
+\setlength{\emergencystretch}{2.4em}
+\setlist{leftmargin=1.55em,itemsep=.18em,topsep=.2em}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}}
+\newcommand{\subhead}[1]{\par\needspace{3\baselineskip}\subsection*{#1}}
+\newcommand{\sheet}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sheet#1}
+ {\sffamily\bfseries\fontsize{17}{20}\selectfont\color{ink}\textcolor{accent}{#1}\quad #2\par}\vspace{.4em}}
+\newcommand{\refitem}[2]{\par\begingroup\small\hangindent=2.15em\hangafter=1\noindent\makebox[2.15em][l]{\sffamily\bfseries\color{accent}[#1]}#2\par\endgroup}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\linespread{1.02}\selectfont
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\thispagestyle{first}
+\pdfbookmark[1]{Overview}{cover}
+{\sffamily\bfseries\color{accent}OEIS A372030\hfill RESEARCH NOTE\par}
+\vspace{5mm}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont Ranks and inversions\\in a greedy sequence\par}
+\vspace{3mm}
+{\color{muted}\sffamily OpenAI Codex\quad\textperiodcentered\quad GPT-6.3 Astra\quad\textperiodcentered\quad December 2026\par}
+\vspace{4mm}
+\noindent{\color{accent}\rule{\linewidth}{.9pt}}\medskip
+
+Start with \(a(1)=1\). At row \(i\), append the smallest unused positive integer \(e_i\) for which \(e_i+a(i)\) is also unused, followed by \(o_i=e_i+a(i)\). Does every positive integer eventually occur? This is R\'emy Sigrist's permutation conjecture [1].
+
+\subhead{How a skip becomes an inversion}
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Row \(i\) &1&2&3&4&5&6&7\\
+\midrule
+Addend \(a(i)\)&1&2&3&4&6&5&8\\
+Even-index label \(e_i\)&2&4&5&7&9&\cellcolor{accent!12}\bfseries12&\cellcolor{accent!12}\bfseries10\\
+Odd-index label \(o_i\)&3&6&8&11&\cellcolor{accent!12}\bfseries15&17&18\\
+Skipped free starts \(h_i\)&0&0&0&0&0&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In row 6 the number 10 is free, but its proposed partner \(10+5=15\) appeared in row 5. Since 11 is occupied too, row 6 takes 12. In row 7 the number 10 now has a free partner, 18. The pair \(12,10\) is the first inversion of the even-index labels.
+
+\subhead{Main results}
+\lead{A sufficient condition.} Write \(H(n)=\sum_{i\le n}h_i\). If \(6272H(n)\le n(n+976)\) for every \(n>1150\), then H3 of [2] follows. This removes the need for the second hypothesis of [5] in a written proof with a finite computation. A weaker bound on positive rank displacement also suffices.
+
+\lead{An equivalence at infinity.} Let \(K(n)\) count inversions among the first \(n\) even-index labels and put \(C=\sum_{s\ge0}(2^{s+1}-1)^{-1}\). We prove
+\[
+ \boxed{\quad K(n)=o(n^2)\quad\Longleftrightarrow\quad H(n)=o(n^2)
+        \quad\Longleftrightarrow\quad e_n/n\longrightarrow C.\quad}
+\]
+Under any of these conditions all sufficiently large integers occur. We give a precise relation between the remaining omissions, inversions and skips.
+
+\lead{Unconditional bounds.} We show \(e_i\le 3i-1\), \(e_i\le 599i/200+2\) and \(a(i)\le5i/2\). Lean verifies the first and third bounds. Section 17 identifies the exact scope of the formal reduction.
+\subhead{Open step}
+We have no proof of the all-prefix bound or of the small-error conditions. An asymptotic bound by itself would still leave a finite set of possible omissions. The permutation conjecture remains open in this work.
+\sheet{1}{The problem and a sufficient condition}
+We use positive indices throughout. At row \(i\ge1\) we have seen \(2i-1\) distinct labels. Each proposed start \(x\) gives a positive partner \(x+a(i)>x\), so choosing a start larger than the current maximum always extends the sequence. Thus the greedy rule on the cover gives the lexicographically first sequence of distinct positive integers satisfying
+\[
+                       a(2i+1)=a(2i)+a(i)\quad(i\ge1).
+\]
+We call the values at even and odd indices the even and odd labels, regardless of their numerical parity. Write \(x_+=\max(0,x)\).
+
+\subhead{Counting skipped starts}
+Write \(e_i=a(2i)\), \(o_i=a(2i+1)=e_i+a(i)\) for \(i\ge1\). The other odd label is \(a(1)=1\). The positive integer labels are distinct. Before row \(i\), put
+\[
+ h_i=\#\{1\le x<e_i:x\notin\{a(1),\ldots,a(2i-1)\}\},\qquad
+ H(n)=\sum_{i=1}^n h_i .
+\]
+Every skipped start \(x\) has \(x+a(i)\) in that prefix. Counting occupied starts and occupied partners therefore gives \(e_i-1\le2(2i-1)\). Sections 2--4 need only \(e_i<4i\). Section 11 improves this to \(e_i<3i\), which we use in Section 15.
+
+
+\subhead{A first sufficient bound}
+\lead{Theorem.} If
+\[
+                         H(n)\le n+n^2/10000 \quad(n\ge1),                 \tag{S}
+\]
+then for all \(n\ge0\)
+\[
+           16\sum_{i=1}^n(61e_i-98i)_+\le n(n+976).                     \tag{H3}
+\]
+In fact the same follows from the weaker positive rank-displacement bound (R) below. The exact base check verifies (S) through \(4{,}000{,}000\). That check is used only for the finite base and gives no evidence by induction for (S) beyond it.
+
+The starting point is a458312's rank comparison and clipped errors in desk note 3075307 [3]. The argument below uses one infinite complement, the comparison slope, the two exact paths from each even term to later odd labels, and a separate bound returning from clipped to full errors. Sections 13--15 give a stronger transfer with coefficient \(1/6272\) in the rank bound. Both arguments use a finite base.
+
+
+\subhead{Why H3 is sufficient}
+For clarity, H3 refers to \texttt{oeis-a372030.R2.H2.R1.H3}. The two reductions by a458312 [2] give a chain of implications. The first one bounds the cost of a missing label and asks for a small absolute deviation on a suitable prefix for each prospective omission. The next one bounds absolute deviations by positive deviations at several shorter lengths together with the current length. It uses a separate finite estimate. The other hypotheses in that chain have proofs in the cited repository. The argument here targets the displayed H3, including \(n=0\). No claim of a converse for H3 is needed.
+\sheet{2}{Ideal labels and complementary ranks}
+Set
+\[
+ C=\sum_{s=0}^{\infty}1/w_s,\qquad w_s=2^{s+1}-1 .
+\]
+In units of \(C\) let \(E_i=e_i/C,\ O_i=o_i/C,\ D_i=a(i)/C\). Define the comparison labels by
+\[
+ b_1=1/C,\quad b_{2i}=i,\quad b_{2i+1}=i+b_i=:R_i .
+\]
+The first 24 terms and geometric tail bounds give
+\[
+ 1.60669<C<1.6067,\quad
+ d_1=3\sum_{s\ge1}w_s^{-1}<1.821,\quad
+ d_2=5\sum_{s\ge1}w_s^{-2}<0.687 .
+\]
+In particular \(i/2\le b_i\le i\), by induction. Only positive indices occur.
+
+Delete all the actual odd labels, including the root, from the positive integers. The remaining set is infinite since it contains every \(e_i\), whether or not the sequence is surjective. Put \(q(t)\) equal to its count up to \(Ct\). Then \(r_i=q(E_i)\) are distinct positive ranks and \(r_i\le i+h_i\), since at most \(i-1\) earlier even labels and \(h_i\) starts below \(e_i\) remain. For Section 4 it suffices to assume
+\[
+            W(k)=\sum_{i=1}^k(r_i-i)_+\le k+k^2/10000 .                 \tag{R}
+\]
+Indeed \(W(k)\le H(k)\). One can also use ranks after deleting just the odd labels through any later finite horizon to upper-bound \(W(k)\).
+
+
+\subhead{Clipped errors and counting functions}
+For a sequence of actual and ideal pairs \((z_j,z_j^*)\) write
+\[
+ U_Z(X)=\sum_j (\min(X,z_j)-\min(X,z_j^*))_+,\qquad
+ V_Z(X)=\sum_j (\min(X,z_j^*)-\min(X,z_j))_+.
+\]
+Here \(Z\) is \(E\) or \(O\), compared to \(i\) or \(R_i\), respectively. The root matches exactly. All these sums are finite at finite \(X\) by injectivity and the growth of the ideal labels.
+
+Let \(l=\lfloor t\rfloor\) and define
+\[
+ Z(X)=\int_0^X (\lfloor t\rfloor-q(t))_+\,dt,\qquad
+ \Delta(t)=\left|\#\{k\ge1:b_k\le t\}-\lfloor Ct\rfloor\right|,
+ \quad A(X)=\int_0^X\Delta(t)\,dt .
+\]
+Counting at level \(t\) and integrating gives
+\[
+ \begin{split}
+ Z(X)&\le A(X)+V_O(X),\\
+ V_E(X)&\le W(\lfloor X\rfloor)+A(X)+U_O(X).
+ \end{split}\tag{1}
+\]
+For the first inequality, \(l-q(t)\) is the difference of the actual and ideal odd counts, including the root, plus the signed ideal-count error. The positive excess of the actual odd count is bounded by the number of downward crossings \(O_j\le t<R_j\). Interchanging the counts bounds \((q(t)-l)_+\) by the opposite crossings plus \(\Delta(t)\). For the second inequality the downward even crossings are \(i>l,\ r_i\le q(t)\). At most \((q(t)-l)_+\) have \(r_i>l\). The others fill at most as many slots among the first \(l\) ranks as were missed by the first \(l\) indices, at most \(\#\{i\le l:r_i>l\}\). The integral of this last count is bounded by \(W(\lfloor X\rfloor)\). A missing rank can only improve this upper bound.
+
+
+\sheet{3}{Discrepancy and the two descendant paths}
+\subhead{Counting the comparison labels}
+We will use the elementary estimate
+\[
+                       A(X)\le26X+X^2/2000000 .                          \tag{2}
+\]
+To see it, each \(k\ge1\) has the unique form \(2^s(2j+1)-1\). At \(s=0\) take \(j\ge1\) and get \(b_k=j\). At \(s\ge1\) take \(j\ge0\) and get
+\[
+             b_k=w_s j+2^s-1-s+\mathbf 1_{j=0}/C .
+\]
+This follows by unfolding the odd recurrence. Each class count differs from \(t/w_s\) by at most one. Indeed its displacement before adding \(j w_s\) is between zero and \(w_s\), and the exceptional first point stays before \(w_s\). For \(J=\lceil\log_2(2(t+1))\rceil+1\) no class \(s>J\) contributes, since \(2^s-1-s\ge2^{s-1}\) for \(s\ge3\). The omitted main terms sum to at most \(t\,2^{-J}\le1\). Including the integer part at \(Ct\) gives \(\Delta(t)\le\log_2(t+1)+6\). For \(t+1\le2^{20}\) the logarithm is at most 20. For \(2^k\le t+1<2^{k+1}\), \(k\ge20\), use \(k+1\le20+(2^k-1)/10^6\) by induction. This proves (2).
+
+
+\subhead{Two paths from each even input}
+Write
+\[
+                       P(x)=\sum_{1\le j\le x}(E_j-j)_+ .
+\]
+The key estimates for all \(X\ge0\) are
+\[
+ \begin{split}
+ U_O(X)&\le\sum_{s\ge1}\{P(X/w_s)+P(2X/w_s)\},\\
+ V_O(X)&\le\sum_{s\ge1}\{V_E(X/w_s)+V_E(2X/w_s)\}.
+ \end{split}\tag{3}
+\]
+For a fixed \(E_j\), its occurrences in odd descendants are exactly
+
+\begin{itemize}
+\item \(k=2^s(2j+1)-1\), \(s\ge1\), starting from the even child \(2j\),
+\item \(k=2^{s-1}(2j+2)-1\), \(s\ge1\), starting from the odd child \(2j+1\).
+\end{itemize}
+Only right children propagate a value to another label. In the first path \(b_k\ge w_s j\). In the second,
+\[
+ b_k=b_j+(2^s-1)(j+1)-s\ \ge\ (w_s/2)j.
+\]
+These lower bounds apply to every individual occurrence, with multiplicities retained. Upward clipped error at \(k\) can only occur for \(b_k<X\), and is bounded by the sum of the upward errors of its inputs. This proves the first inequality.
+
+For downward errors split the ideal sum \(b_k\) into its inputs, each of ideal size \(u>0\) paired with actual size \(v\). Give this input cap \(c=Xu/b_k\). The ideal clipped inputs sum to \(\min(X,b_k)\). The actual clipped inputs sum to at most \(\min(X,D_k)\), since the caps sum to \(X\). Taking the positive part of the difference costs at most the sum of the individual downward clipped errors. The root has zero cost. For a term with \(u=j\), its cap is at most \(X/w_s\) or \(2X/w_s\) by the two bounds. Enlarging a cap cannot reduce a downward clipped error. This proves the second inequality. All rearrangements of potential infinite sums use nonnegative terms.
+
+In particular the operator on the right of (3) sends an upper bound \(aX^2+bX\) to \(d_2aX^2+d_1bX\). The multiplier \(d_2\) of the quadratic coefficient is strictly less than one. It is important that the two paths use different caps.
+
+
+\sheet{4}{From clipped to full positive errors}
+We prove
+\[
+            P(n)\le p n^2+n,\qquad p=29/50000 .                         \tag{4}
+\]
+The base through \(N=4{,}000{,}000\) is checked at the end of this section. Fix \(n>N\) and assume (4) at all shorter lengths. Let \(h=1/10000,\ \eta=1/2000000\). For \(0\le Y\le 3n/2\), the first inequality in (3) uses \(P\) only at indices at most \(2Y/3\). For \(Y<3n/2\) these are strictly below \(n\), so
+\[
+ V_E(Y)\le(h+\eta+0.687p)Y^2+(27+1.821)Y .
+\]
+This follows from (1), (2), (R) and the induction hypothesis. At the endpoint \(Y=3n/2\) take a limit from below, valid by continuity of the clipped sums. Applying the second half of (3) and (1) gives for every \(0\le X\le9n/4\)
+\[
+ Z(X)\le z_2 X^2+z_1 X,\quad
+ z_2=\eta+0.687(h+\eta+0.687p)<0.000344,\quad
+ z_1=26+1.821(27+1.821)<79 .                                          \tag{5}
+\]
+No part of this argument used (4) at length \(n\).
+
+
+\subhead{Recovering the upper tail}
+For \(n\le t\le9n/4\) we now have
+\[
+                             q(t)\ge0.97t.                              \tag{6}
+\]
+If \(q(t)<0.97t\), monotonicity implies
+\(Z(t)\ge\int_{0.97t}^t(s-1-0.97t)\,ds\ge0.00045t^2-t\), contradicting (5) at \(t\ge N\).
+
+Take \(X=1.08n\). For every \(i\le n\),
+\[
+ (E_i-i)_+
+ \le 1.5(r_i-i)_++(\min(X,E_i)-r_i)_+ .                                \tag{7}
+\]
+For \(E_i\le X\), the triangle inequality suffices. For \(X<E_i\le9n/4\), (6) gives \(r_i\ge0.97E_i>n\). If \(r_i\le X\), it suffices that
+\(r_i/0.97-X\le(r_i-n)/2\). This inequality is hardest at \(r_i=X\), where it reads \((1/0.97-1)X\le(X-n)/2\). If \(r_i>X\), the same endpoint inequality implies \((1/0.97-1)r_i\le(r_i-n)/2\). For \(E_i>9n/4\), (6) gives \(r_i\ge0.97\cdot9n/4\), and \(E_i<4n/C<2.5n\) suffices since \(E_i+i/2<3n\le1.5r_i\).
+
+At each level \(t<X\) the second summand on the right of (7) counts ranks satisfying \(q(t)<r_i\le\lfloor t\rfloor\). The ranks are distinct. Thus (5), (7) and (R) yield
+\[
+ P(n)\le1.5 W(n)+Z(1.08n)
+ \le (1.5h+1.08^2 z_2)n^2+(1.5+1.08z_1)n < p n^2 .
+\]
+The last inequality holds for \(n\ge N\) by exact rational arithmetic. This closes (4).
+
+
+\subhead{Returning to the original slope}
+Finally, with \(\alpha=98/61\), for \(n>N\),
+\[
+ \sum_{i\le n}(e_i-\alpha i)_+
+ \le C P(n)+(C-\alpha)n(n+1)/2
+ \le n^2/976+n ,
+\]
+using \(C<1.6067\) and (4). Multiplying by \(16\cdot61\) proves H3. At \(n=0\) both sides vanish.
+
+
+\subhead{The finite part of the induction}
+The direct computation in Section 18 checks H3 and
+\[
+ \sum_{i=1}^n(100000e_i-160669i)_+\le160669(n+29n^2/50000)
+\]
+through \(N\). Since \(C>1.60669\), the last estimate implies (4). No assumption on a longer finite prefix is used.
+\sheet{5}{Skips, ranks and the limiting question}
+For the infinite complementary ranks \(r_i\), one has
+\[
+                   W(n)\le H(n)\le4W(n).                                  \tag{8}
+\]
+In particular using the future odd labels in the definition of \(W\) cannot hide an arbitrarily large factor of actual skips.
+
+Write \(g_i\) for the number of skipped starts at row \(i\) that are never odd labels. All other skipped starts are later odd labels \(o_j<e_i\), \(j>i\). Each injects into the first set by \(o_j\mapsto e_j\). This even label is unused, smaller, and cannot be an odd label. Thus \(g_i\le h_i\le2g_i\).
+
+Among the \(r_i-1\) smaller complementary labels, exactly \(i-1-\#\{k<i:r_k>r_i\}\) appeared before row \(i\). Consequently
+\[
+               \sum_{i\le n}g_i=\sum_{i\le n}(r_i-i)+K(n).
+\]
+Here \(K(n)\) counts inversions \(i<j\le n,\ r_i>r_j\), equivalently \(e_i>e_j\), since the rank map preserves order. For each inversion with \(j\le r_i\), charge the slot \(j\) of the positive displacement interval \((i,r_i]\) at \(i\). For each inversion with \(j>r_i\), charge the slot \(r_i\) of the negative displacement interval \((r_j,j]\) at \(j\). Charges are injective in each type. Hence \(K(n)\le\sum_{i\le n}|r_i-i|\), and the last display is at most \(2W(n)\). The opposite bound follows from \(r_i\le i+h_i\). This proves (8) without assuming surjectivity.
+
+For a finite, reproducible upper bound on \(W(n)\), delete only the odd labels up to and including \(o_n\) and use the resulting ranks \(r_i^{[n]}\). Then
+\[
+   W(n)\le W^{[n]}(n):=\sum_{i\le n}(r_i^{[n]}-i)_+\le H(n)\le4W(n).
+\]
+The first two inequalities follow by deleting fewer odd labels and by the same prefix count as before. These bounds also compare the finite-horizon quantity of desk note 3075307 [3] with the infinite version.
+
+
+\subhead{Six equivalent conditions}
+For this particular greedy sequence the following are equivalent.
+
+\begin{enumerate}[label=\textcolor{accent}{\bfseries\arabic*.}]
+\item \(H(n)=o(n^2)\), equivalently \(W(n)=o(n^2)\).
+\item \(P(n)=\sum_{i\le n}(E_i-i)_+=o(n^2)\).
+\item \(\sum_{i\le n}|E_i-i|=o(n^2)\).
+\item \(E_i/i\to1\).
+\item \(\limsup E_i/i\le1\).
+\item \(h_i=o(i)\) at strict records of \(e_i\), equivalently at all rows.
+\end{enumerate}
+Each implies the following quantitative form of eventual coverage. For every fixed \(0<c<1/4\), every sufficiently large integer \(m\) is present before row \(\lfloor(1+c)m/C\rfloor+1\). There is no bound on the finite exceptions from an unspecified little-oh hypothesis.
+
+
+\subhead{Structure of the proof}
+Section 6 proves \(1\Rightarrow3\) and \(2\Rightarrow3\). The implication \(3\Rightarrow2\) is immediate. Section 7 uses greediness to turn mean control into pointwise information and proves the coverage assertion. It then closes the cycle through conditions 4, 5 and 6. None of these implications assumes the quantitative condition (R).
+\sheet{6}{Mean control from ranks and from one side}
+\subhead{From rank displacement to mean control}
+Assume 1. Since the ranks are distinct positive integers, \(\sum_{i\le n}(r_i-i)\ge0\), so \(\sum_{i\le n}|r_i-i|\le2W(n)=o(n^2)\). Write
+\[
+                  a_*=\liminf q(t)/t,\qquad b_*=\limsup q(t)/t
+\]
+at infinity. Both are in \([C/4,C]\) since \(e_i<4i\) and \(q(t)\le Ct\). For each fixed \(\varepsilon>0\), outside \(o(T)\) indices \(1\le i\le2T\),
+\[
+                 (1/b_*-\varepsilon)i\le E_i\le(1/a_*+\varepsilon)i.      \tag{9}
+\]
+Indeed \(r_i/i\to1\) in natural density by the preceding sum estimate, first excluding \(i<\delta T\) and then taking \(\delta\downarrow0\). Moreover \(q(E_i)=r_i\) and \(E_i\to\infty\) by injectivity. Taking a sufficiently small error in these estimates gives (9).
+
+The same bounds hold for \(O_i\) relative to \(R_i\), with \(o(T)\) exceptions for \(i\le2T\). To justify this claim, restrict first to labels of bounded odd depth \(v_2(2i+2)\le L\), where \(v_2(k)\) is the exponent of 2 dividing \(k\). Each exceptional even input affects at most \(2L\) such odd labels by the two paths in (3). There are at most \(L\) pure descendants of the root at these depths, and on the other paths summation preserves the two inequalities. The discarded labels number at most \(2T/2^L+1\). Take \(T\to\infty\) and then \(L\to\infty\).
+
+Even labels \(E_i\le T\) at \(i>2T\) number only \(o(T)\). Indeed their ranks are at most \(CT\), hence their number is bounded by the number of indices \(j\le\lfloor2T\rfloor\) with \(r_j>\lfloor 2T\rfloor\). If there are \(k\) such indices, their contribution to \(W(\lfloor2T\rfloor)\) is at least \(k(k+1)/2\). The same tail bound follows for \(O_i\le T\) since \(O_i>E_i\).
+
+The ideal odd count up to \(t\) including the root is \((C-1)t+O(\log(t+2))\) by Section 3. By (9) applied to odd labels and the tail estimate,
+\[
+  (C-1)a_*\le\liminf_{T\to\infty}\frac{\#\{i:O_i\le T\}}T
+   \le\limsup_{T\to\infty}\frac{\#\{i:O_i\le T\}}T\le(C-1)b_* .
+\]
+For the lower bound all required ideal indices lie below \(2T\) since \(R_i\ge1.5i\) and \(b_*\le C<2\). Since \(q(T)\) complements the actual odd count inside \(\lfloor CT\rfloor\), it follows that
+\[
+                  a_*\ge C-(C-1)b_*,\qquad b_*\le C-(C-1)a_* .
+\]
+The difference contracts because \(C-1<1\). Hence \(a_*=b_*=1\). Substitution in (9) and \(E_i<4i/C\) give 3, hence 2.
+
+
+\subhead{From the upper mean to the absolute mean}
+Assume 2. At each threshold the number of actual labels at or below it is at most the number of available positive integer labels. Integrating the excess of the actual count over the ideal count gives
+\[
+                 V_E(n)+V_O(n)\le U_E(n)+U_O(n)+A(n).
+\]
+The left side dominates \(\sum_{i\le n}(i-E_i)_+\). Here \(A(n)=O(n\log(n+2))\) by the unrelaxed discrepancy estimate, \(U_E(n)\le P(n)\), and \(U_O(n)=o(n^2)\) by (3). For this last conclusion divide by \(n^2\) and bound each term by a constant times the corresponding squared scale, summable by \(d_2<1\). Thus 2 implies 3.
+
+\sheet{7}{Isolated spikes and delayed choices}
+Assume 3. For every fixed \(K>0\), with \(j\le KT\), at most \(o(T)\) indices violate \(|E_j-j|\le\varepsilon T\) for each fixed \(\varepsilon>0\). The corresponding assertion for \(O_j-R_j\) follows by the same bounded-depth argument, using the smaller tolerance \(\varepsilon T/(L+1)\) on each even input. Consequently, in any interval of length \(d\) with endpoints in a fixed bounded multiple of \([0,T]\), the actual odd labels through row \(KT\) number at most
+\[
+                           (C-1)d+o(T).                                  \tag{10}
+\]
+The estimate is uniform in the endpoints, even when the interval is chosen from the actual data. Enlarge the interval by \(\varepsilon T\) at both ends and use the ideal count, with error \(O(\log(T+2))\), then take \(\varepsilon\downarrow0\). Likewise, only \(o(T)\) earlier even labels at rows \(j\le T\) can be at least \(T\) in normalized units.
+
+If \(E_n>(1+c)n\) for arbitrarily large \(n\), \(c>0\) fixed, use all integer starts \(x\) with \(x/C\in[n,(1+c)n)\). Each \(x\) or \(x+a(n)\) must already be present. The two relevant intervals have length \(cn\) in normalized units, start at or above \(n\), and have bounded multiples of \(n\) as endpoints because \(a(n)<4n\) by the recurrence and the even bound. More explicitly, by induction \(a(2j+1)=e_j+a(j)<8j<4(2j+1)\). Each interval contains at most \(o(n)\) earlier even labels, and by (10) at most \((C-1)cn+o(n)\) odd labels. Counting both alternatives gives
+\[
+                         Ccn\le 2(C-1)cn+o(n),
+\]
+impossible since \(C<2\). This excludes isolated upward spikes.
+
+
+\subhead{A missing label cannot wait too long}
+Now fix \(0<c<1/4\) and suppose an arbitrarily large integer \(m=CT\) is absent through row \(\lfloor(1+c)T\rfloor\). For even rows \(i=2j\) with \(T<i\le(1+c)T\), all but \(o(T)\) have \(E_i>T\). To see this, first discard \(i\le(1+\varepsilon)T\) and use the mean estimate, then let \(\varepsilon\downarrow0\). For each remaining row \(m+a(i)=m+e_j\) was present earlier. These blockers are distinct. Except for \(o(T)\) of them, they lie in the interval
+\[
+           [(1.5-\varepsilon)T,(1.5+c/2+\varepsilon)T]
+\]
+in normalized units. For small fixed \(\varepsilon\) this is above the earlier even indices by a fixed fraction of \(T\), so only \(o(T)\) even labels can be there. By (10),
+\[
+                cT/2\le(C-1)(c/2+2\varepsilon)T+o(T).
+\]
+Taking a sufficiently small \(\varepsilon>0\) gives a contradiction. This proves the eventual coverage assertion. In particular \(m=e_n\) is absent before row \(n\), and \(e_n\to\infty\), so \(\liminf E_n/n\ge1\). Together the two arguments prove 4.
+
+
+\subhead{Closing the implications}
+Condition 4 implies 5. Condition 5 implies 2 by summation. Also 3 and 4 imply \(h_i=o(i)\). Before row \(i\), fix \(0<\delta<1\) and count the earlier labels up to \((1-\delta)i\) in normalized units. There are \((1-\delta)i+o(i)\) even and \((C-1)(1-\delta)i+o(i)\) odd labels there. The odd count follows by comparison with the ideal labels in both directions, since all ideal indices below the cutoff are already earlier. Thus at most \(o(i)\) starts in that interval remain free, while the interval from that cutoff to \(E_i\) has at most \(C\delta i+o(i)\) starts. Let \(\delta\) tend to zero.
+
+At any nonrecord row \(i\), take the last strict even record \(j\le i\). Each hole seen below \(e_i\) was also a hole below \(e_j\) at row \(j\), so \(h_i\le h_j\). Thus sublinear skips at records imply sublinear skips everywhere, and summation gives 1. See vavo [4] for the earlier strict-record and first-crossing results.
+
+\sheet{8}{Sorting only the even labels}
+\lead{Result.} Write \(K(N)=\#\{1\le j<i\le N:e_j>e_i\}\) for inversions of the first \(N\) even labels alone. With the actual skipped-start count \(H\) from Section 1,
+\[
+                  K(N)=o(N^2)\quad\Longleftrightarrow\quad H(N)=o(N^2). \tag{11}
+\]
+The forward implication does not assume a bound on missing labels, on their last appearance time, or on an even slope close to \(C\). In particular the finite permutation obtained by sorting the even labels carries enough information for the limiting question in Section 5. Section 10 gives an explicit rate in terms of the inversion count. No subquadratic bound on \(K\) is claimed.
+
+
+The greedy rule translates all surviving smaller starts at a row into earlier occupied labels. We will choose a row whose ancestors have controlled ranks. Only a few earlier odd labels can then block these starts, apart from a controlled exceptional set.
+
+\subhead{A finite prefix and its ranks}
+Fix \(N\), and let \(\pi_i\) be the rank of \(e_i\) among \(e_1,\ldots,e_N\), in increasing order. Then
+\[
+           \sum_{i\le N}(\pi_i-i)_+\le K(N),\qquad
+           \sum_{i\le N}|\pi_i-i|\le2K(N).
+\]
+Indeed \(\pi_i-i\) is the number of later smaller terms minus the number of earlier larger ones, and the signed sum is zero. The reverse easy implication in (11) follows directly. Each later smaller even term is a distinct free start skipped at the earlier row.
+
+Choose a power \(Q=2^s,\ s\ge2\), and an integer tolerance \(b\ge1\). Put \(j_t=\lfloor j/2^t\rfloor\). Call a row \(Q\le j\le N\) good if
+\[
+                    |\pi_{j_t}-j_t|\le b,\quad 0\le t\le s .
+\]
+The number \(B\) of rows in this range that are not good satisfies
+\[
+                       B\le (2Q-1)\,2K(N)/b ,                            \tag{12}
+\]
+because each offending ancestor has at most \(2^t\) preimages at depth \(t\). A high row is one with \(Q\mid i+1\). Put \(G=Q(B+2)\). Every consecutive block of \(G\) rows within \([1,N]\) contains a good high row. Indeed, such a block contains \(B+2\) high rows, at most one below \(Q\), and at most \(B\) others that are not good. Assume \(G\le N\). The last good high row \(i_*\) satisfies
+\[
+                        \pi_{i_*}\ge N-G-b .                            \tag{13}
+\]
+
+
+\subhead{The first good high crossing of a band}
+Let \(X\) be real with \(0<X\le e_{i_*}\), set \(w=X/(8Q)>b+1\), and let \(i\) be the first good high row with \(e_i\ge X\). Let \(\mathcal F\) be the integer labels in \((X-w,X]\) still absent after row \(N\). For \(x\in\mathcal F\) we have \(x<e_i\) even at an integral endpoint. Thus all the distinct translated labels \(x+a(i)\) occurred before row \(i\).
+
+Exclude from the earlier rows \(1\le j<i\) the following sets:
+
+\begin{itemize}
+\item rows below \(Q\) and rows which are not good,
+\item rows with \(i-j\le G+2b\),
+\item rows with \(i-j\le Q(2b+1)\).
+\end{itemize}
+The total excluded is at most
+\[
+                         R=Q+B+G+2b+Q(2b+1).
+\]
+Each of these rows can supply at most two distinct translated labels. The initial label can supply at most one.
+
+\sheet{9}{Counting the potential blockers}
+For each nonexcluded \(j\) we have \(e_j<X\). Indeed, if \(i>G\), take a good high \(i'\in[i-G,i-1]\). By minimality \(e_{i'}<X\). Since \(j<i-G-2b\), the good-rank bounds imply \(\pi_j<\pi_{i'}\). If \(i\le G\) there are no nonexcluded \(j\). Also
+\[
+     e_{i_t}\ge e_{j_t}\quad(1\le t\le s),\qquad
+     e_{i_1}-e_{j_1}\ge (i-j)/2-1-2b .                                 \tag{14}
+\]
+Indeed \(i_t-j_t\ge2b+1\). The ranks are ordered, and a positive difference of ranks gives at least the same difference of the integer labels.
+
+The recurrence and the low \(s\) binary digits of \(i\) give
+\[
+                       a(i)=\sum_{t=1}^s e_{i_t}+a(i_s).
+\]
+In particular \(a(i)\ge e_{i_s}\ge \pi_{i_s}\ge i/Q-1-b>w\), since \(4i>e_i\ge X\). Thus \(x+a(i)>X\) and no nonexcluded even label can supply a translate. For a nonexcluded odd blocker \(o_j=e_j+a(j)\) we therefore need
+\[
+                              a(j)>a(i)-w.                             \tag{15}
+\]
+
+If \(Q/2\) does not divide \(j+1\), the right-child expansion of \(a(j)\) terminates at an even index after at most \(s-1\) summands. These are the initial \(e_{j_t}\). Since \(j\ge Q\), there is no root term in this case. By (14), \(a(i)-a(j)\ge e_{i_s}>w\), impossible. Otherwise \(a(j)\) has at most the first \(s\) summands and possibly the remainder \(a(j_s)<4N/Q\). The bound \(a(k)<4k\) follows by induction from \(e_k<4k\). Thus (14) and (15) force
+\[
+                      i-j<2w+8N/Q+4b+2 .
+\]
+Together with \(Q/2\mid j+1\) this bounds the number of nonexcluded blockers. The resulting finite inequality is
+\[
+              |\mathcal F|\le 2R+2+\frac{2}{Q}(2w+8N/Q+4b+2).            \tag{16}
+\]
+Only the rank estimates and the greedy blocking rule enter (16). In particular no bound on the gaps between consecutive sorted even values has been used.
+
+
+\subhead{Covering the bands}
+Assume \(N/(8Q^2)>b+1\). Starting with \(X=e_{i_*}<4N\), apply (16) and replace \(X\) by \(X(1-1/(8Q))\) until \(X<N/Q\). Each step covers a disjoint interval of positive labels and its width is at most \(N/(2Q)\). There are at most \(1+8Q\log(4Q)\) steps, using the natural logarithm. If \(M\) is the number of labels up to \(e_{i_*}\) absent after row \(N\), we obtain
+\[
+ M\le N/Q+(1+8Q\log(4Q))
+       \left(2R+2+\frac2Q(9N/Q+4b+2)\right).                           \tag{17}
+\]
+
+For all \(i\le N\) with \(\pi_i\le\pi_{i_*}\), the infinite rank \(r_i\) exceeds \(\pi_i\) by at most \(M\). Each additional complementary label is absent through row \(N\). By (13) there are at most \(G+b\) other indices and \(r_i\le e_i<4N\). Consequently
+\[
+        W(N)\le K(N)+NM+4N(G+b),\qquad H(N)\le4W(N).                    \tag{18}
+\]
+The last inequality is (8) of Section 5. The same upper bound on \(W\) works for ranks deleting only the odd labels through \(N\). This is an unconditional finite estimate whenever \(G\le N\) and \(N/(8Q^2)>b+1\).
+
+\sheet{10}{Rates and the contribution of omissions}
+Suppose \(K(N)=o(N^2)\). Take \(Q\) the largest power of two at most \((N^2/(K(N)+1))^{1/7}\), and \(b=\lceil\sqrt{Q(K(N)+1)}\rceil\). Then \(Q\to\infty\) and \(N\ge Q^{7/2}\). We have
+\[
+ b\le N/Q^3+1,\qquad B\le 4\sqrt{Q(K(N)+1)}\le4N/Q^3 .
+\]
+Thus \(G=O(N/Q^2)\), \(R=O(N/Q^2)\), and both requirements for the band count in Section 9 hold for all sufficiently large \(N\). Equations (17) and (18) yield
+\[
+      \frac{H(N)}{N^2}=O\!\left(\frac{\log(4Q)}{Q}\right)=o(1).
+\]
+This proves (11) and shows where the quantitative loss occurs. The power and logarithm arise from the separate costs of bad ancestors, sparse good high rows and the number of bands. They do not by themselves give an efficient numerical route to the all-prefix bound (R). In particular a fixed numerical control of the quadratic inversion density is not a proof of (11)'s small-oh hypothesis.
+
+
+\subhead{After convergence}
+Assume \(K(n)=o(n^2)\). The set of permanently missing positive labels is then finite. Write \(M\) for its cardinality. Define
+\[
+ A_{\rm cross}(n)=\#\{(i,j):1\le i\le n<j,\ e_i>e_j\}.
+\]
+Then for all sufficiently large \(n\),
+\[
+                    H(n)=K(n)+A_{\rm cross}(n)+Mn+c_0                              \tag{19}
+\]
+for a fixed integer \(c_0\). In particular for every fixed \(\varepsilon>0\), eventually
+\[
+  K(n)+Mn+c_0\ \le\ H(n)\
+   \le K(\lfloor(1+\varepsilon)n\rfloor)+Mn+c_0 .                       \tag{20}
+\]
+
+Indeed \(e_i/(Ci)\to1\) and \(a(j)\ge e_{\lfloor j/2\rfloor}\) for \(j\ge2\). Thus for all sufficiently large \(i\), every future odd label \(o_j\), \(j>i\), exceeds \(e_i\). Also all \(M\) missing labels then lie below \(e_i\). Exactly the \(M\) missing labels and the later smaller even labels are skipped at such a row. The deviations from that count at the finitely many early rows sum to a constant, proving (19). For (20), pointwise convergence gives \(\max_{i\le n}e_i\le(1+\delta)Cn\) eventually, and \(e_j\ge(1-\delta)Cj\) for all \(j>n\). Choose \(\delta>0\) with \((1-\delta)(1+\varepsilon)>1+\delta\). Each cross-boundary inversion is then counted by \(K(\lfloor(1+\varepsilon)n\rfloor)-K(n)\).
+
+Consequences include the following.
+
+\begin{itemize}
+\item For any real \(1\le p<2\), \(K(n)=O(n^p)\) if and only if \(H(n)=O(n^p)\). In the forward direction (11) first supplies the qualitative hypothesis and then (20) preserves the exponent.
+\item For \(1<p<2\), if \(K(n)/n^p\to L<\infty\), then \(H(n)/n^p\to L\). For \(p=1\), if \(K(n)/n\to L<\infty\), then \(H(n)/n\to L+M\). Both follow by taking \(\varepsilon\downarrow0\) in (20).
+\item Under \(K(n)=o(n^2)\), equation (19) gives \(\liminf (H(n)-K(n))/n=M+\liminf A_{\rm cross}(n)/n\). Thus a zero lower limit on the left suffices for the permutation assertion. The converse follows when \(\liminf A_{\rm cross}(n)/n=0\). In particular a linear inversion asymptotic would justify extracting \(M\) from the difference of the two limiting linear coefficients.
+\end{itemize}
+No bound on \(M\), and no limiting coefficient of the actual sequence, is inferred from a finite experiment.
+
+\sheet{11}{Losing endpoints under a shift}
+Let \(d_i=a(i)\) and \(U_i=\{a(1),\ldots,a(2i-1)\}\). In this section and the next we use only the greedy rule, injectivity and basic counting. An observation by sn31122 [4] for a permanently missing label suggests testing a rejected start a fixed distance below the chosen one. The shift need not be missing.
+
+\subhead{At most one available endpoint per pair}
+For a positive integer \(D\), call an endpoint \(y\in U_i\) lost if \(y\le D\) or \(y-D\in U_i\). Let \(L_i(D)\) be the number of old pairs \((e_t,o_t)\), \(1\le t<i\), with both endpoints lost. The root is always lost. Each old pair loses at least one endpoint. Indeed if \(e_t>D\), the rejected positive start \(e_t-D\) at row \(t\) forces \(e_t-D\) or \(o_t-D\) into \(U_t\). Otherwise the start endpoint itself is lost. Thus
+\[
+ \#\{x\in\mathbb Z_{>0}:x\notin U_i,\ x+D\in U_i\}=i-1-L_i(D).
+\]
+The map from nonlost endpoints to these starts is exactly \(y\mapsto y-D\).
+
+Taking \(D=d_i\) and writing \(L=L_i(D)\) gives
+\[
+ h_i\le i-1-L,\qquad e_i\le3i-1-L,\qquad
+ L\ge R:=\#\{t<i:o_t\le D\}.                                          \tag{21}
+\]
+For the second claim use \(|U_i|=2i-1\). More precisely, let \(b_i^+\) count earlier labels above \(e_i\). The \(e_i-1\) smaller positive integers consist of the \(2i-1-b_i^+\) earlier labels below \(e_i\) and the \(h_i\) skipped starts. Thus \(e_i=2i+h_i-b_i^+\).
+
+Induct on row \(i\). The root satisfies \(a(1)\le5/2\). Assuming \(a(k)\le5k/2\) through \(2i-1\), we have \(D\le5i/2\). Consequently every positive integer \(t\le D/5-1/2\) is earlier and has \(o_t\le5t+5/2\le D\). Thus \(R\ge D/5-3/2\). Equation (21) gives
+\[
+            e_i\le3i+1/2-D/5,\qquad o_i\le3i+1/2+4D/5\le5i+1/2.
+\]
+Both outputs satisfy the induction bound.
+
+For \(u\le n\), the number of inversions with smaller time index at most \(u\) is at most
+\[
+ \sum_{i\le u}h_i\le u(u+1)/2+u/2-\tfrac15\sum_{i\le u} d_i
+          \le\tfrac25u(u+1)+u/2
+\]
+by distinctness of the positive parents. Indeed the smaller value in each inversion is a distinct skipped start in its earlier row. There are at most \(\binom{n-u}2\) other inversions. Taking \(u=\lfloor5n/9\rfloor\) gives
+\[
+                            K(n)\le (2/9)n^2+O(n).                      \tag{22}
+\]
+
+\sheet{12}{Double losses for small addends}
+We keep \(D=d_i\), \(L=L_i(D)\) and \(R\) from (21). We prove
+\[
+                    e_i\le(3-1/200)i+2.
+\]
+\subhead{Matching earlier rows}
+Let \(k=\lfloor i/2\rfloor-1\). The next argument matters for \(k\ge4\). For every \(1\le t\le k\), \(D=a(i)\) is absent before row \(t\). Call a row high here if \(e_t>D\). For every high \(t\le u\le k\), \(D+d_t\) is an earlier occupied endpoint. These endpoints are distinct. Assign each such \(t\) to the earlier row containing its endpoint. The root is too small.
+
+Each assigned endpoint is lost at the shift \(D\) in \(U_i\), since \(d_t\in U_i\). A nonhigh receiving row already loses its start endpoint to \(e_l\le D\), so receiving an endpoint costs a double loss. A high receiving row can receive one endpoint without being counted twice, but receiving two costs a double loss as well. Every such charged row has \(o_l>D\). Thus among high rows up to \(u\), all but at most \(Z=L-R\) are hit by assignments from high rows up to \(u\). This is a simultaneous conclusion at every earlier cutoff.
+
+Within this section write \(A(u)=\sum_{j=1}^u e_j,\ B(u)=\sum_{j=1}^u d_j\). Sum the starts of hit high rows by using one assignment for each. Unmatched high rows have starts at most \(3u\), and nonhigh rows have starts at most \(D\). It follows that for each \(u\le k\)
+\[
+         A(u)\le B(u)+uT,\qquad T=D+3Z\le5L+15/2.                       \tag{23}
+\]
+Indeed \(D\le5R+15/2\) by Section 11.
+
+\subhead{Two bounds on the sum of addends}
+Two independent estimates give a lower bound on \(T\). First \(2A(m)+B(m)\ge2m^2+3m\) by summing all \(2m+1\) distinct positive labels including the root. Thus
+\[
+                       B(m)\ge2m^2/3+m-2mT/3,\qquad m\le k .
+\]
+Second, \(B(v)\le0.9v^2+4v\) for every \(v\). To see this use
+\[
+ B(2j)\le B(2j+1)=1+2A(j)+B(j)\le1+3j^2+4j+0.6 B(j)
+\]
+from Section 11 and induct, starting at \(v=1\). The inductive right side is at most \(1+3.54j^2+6.4j\le0.9(2j)^2+4(2j)\) for \(j\ge1\).
+
+Take \(m=4\lfloor k/4\rfloor\). Apply \(B(2v)\le1+3B(v)+2vT\), from (23), twice. This gives
+\[
+ B(m)\le4+9B(m/4)+5mT/2\le4+(81/160)m^2+9m+5mT/2.
+\]
+Comparison yields \(77m/480\le 8+4/m+(19/6)T\), hence
+\(T\ge77m/1520-54/19\). Using \(m\ge i/2-9/2\) and (23) gives \(L\ge i/200-3\). For \(k<4\) this follows already from \(L\ge0\). Substitution into (21) proves the uniform saving.
+
+
+Equations (21)--(23) improve the unconditional constants. They still allow linearly many skipped starts per row and quadratically many inversions.
+\sheet{13}{A single skip bound suffices}
+\lead{The stronger transfer.} The rank argument of Sections 2--3 also yields
+\[
+  \boxed{\big[\ \forall n>1150,\quad 6272H(n)\le n(n+976)\ \big]
+            \qquad\Longrightarrow\qquad \text{(H3)}.}                   \tag{24}
+\]
+The antecedent is H1 of GTXFerrari's proposed reduction [5], which credits a458312. In the notation of that file, the unused values in the interval from 1 inclusive to \(a(2i)\) exclusive are counted by \(h_i\), and \(64\cdot98=6272\). We need neither its second hypothesis on odd labels nor its proof for a short initial range. Both hypotheses remain unproved here.
+
+\subhead{Strengthening the induction}
+Use
+\[
+ \begin{gathered}
+ h=1/6272,\quad p=59/100000,\quad N=4{,}000{,}000,\quad n_0=300{,}000,\\
+ \eta=1/2000000,\qquad d=0.687,\qquad b=1.821 .
+ \end{gathered}
+\]
+It suffices to have \(W(k)=\sum_{i\le k}(r_i-i)_+\le h k^2+k\) for all \(k\). This follows for \(k>1150\) from the hypothesis since \(W\le H\) and \(976h<1\). For smaller \(k\) it follows from our finite base. This single rank bound can also serve as the sole hypothesis.
+
+Use strong induction on positive integer \(n\) to establish
+\[
+ \begin{split}
+ P(n)&\le p n^2+n,\\
+ P(n)&\le p n^2-100 n\qquad(n\ge n_0).
+ \end{split}                                                         \tag{25}
+\]
+The integer checks in Section 18 establish both statements through \(N\). For the first, the finite verification of (4) uses the smaller quadratic coefficient \(29/50000\), independently of (R). For the second, we check
+\[
+ 100000\sum_{i\le n}(100000 e_i-160669 i)_+
+        \le 160669 (59n^2-10000000 n)
+\]
+on \([n_0,N]\), enough since \(C>160669/100000\). The same trace covers the conclusion of (24) for the entire finite base. At zero the sum is empty.
+
+Fix \(n>N\) for the induction step. For real \(0\le y<n\), \(P(y)=P(\lfloor y\rfloor)\), so the first line of (25) holds with \(y\) in place of \(n\). For \(n_0+1\le y<n\), the second line also holds because \(p y^2-100y\) is increasing there.
+
+\subhead{The integral at the induction cutoff}
+Let \(\mathcal C\) be the multiset of scales \(1/w_s,2/w_s\) for \(s\ge1\), retaining multiplicities. Recall \(\sum c<b,\ \sum c^2<d,\ c\le2/3\), with sums over \(c\in\mathcal C\). For \(n\le X<9n/4\), apply (1)--(3) to obtain
+\[
+ \begin{split}
+ Z(X)
+ &\le A(X)+\sum_c V_E(cX)\\
+ &\le A(X)+\sum_c\big[W(\lfloor cX\rfloor)+A(cX)\big]
+                      +\sum_{c,c'}P(cc'X).
+ \end{split}
+\]
+
+
+\sheet{14}{The profile of complementary ranks}
+Here \(cc'X<n\), so the induction hypothesis applies. The first line of (25) bounds the double sum by \(p d^2 X^2+b^2 X\). To recover a linear reserve, retain the ordered products \(cc'\ge 3/40\) of scales from just the denominators \(3,7,15\). Their sum is \(4457/2205>2\). The smallest of the 13 retained products is \(4/49\), so \(cc'X\ge(4/49)N>n_0+1\). The second line of (25) saves at least \(100cc'X\) there. Since \(A(X)\le26X+\eta X^2\), we obtain
+\[
+ \begin{split}
+ Z(X)&\le v_0 X^2-120X,\qquad
+ v_0=\eta+d(h+\eta)+d^2p<0.000389.
+ \end{split}\tag{26}
+\]
+Indeed \(26+27b+b^2-200<-120\). Continuity of the integral extends (26) to \(X=9n/4\), without using \(P(n)\) in this step.
+
+In particular \(q(t)\ge0.97t\) whenever \(n\le t\le9n/4\). Otherwise, by monotonicity of \(q\), integrating \(\lfloor s\rfloor-q(s)\) over \([0.97t,t]\) would give \(Z(t)\ge0.00045t^2-t\), violating (26).
+
+\subhead{Returning from clipped to full rank errors}
+Let \(f(r)\) be the \(r\)-th positive integer remaining after deleting all the odd labels, divided by \(C\). Thus \(f(r_i)=E_i\), \(q(t)=\#\{r:f(r)\le t\}\), and
+\[
+ \psi(r)=(f(r)-r)_+,\qquad S(Y)=\sum_{1\le r\le Y}\psi(r).
+\]
+By integration of the rank crossings,
+\[
+                 Z(T)=\sum_{1\le r\le T}(\min(T,f(r))-r)_+.               \tag{27}
+\]
+For each level \(s\), the ranks counted here satisfy \(q(s)<r\le\lfloor s\rfloor\).
+
+Set \(R=409/400\) and \(v=0.000390\). For every \(Rn\le Y\le2.15n\) we claim
+\[
+                             S(Y)\le vY^2-120Y.                         \tag{28}
+\]
+Take \(T=\max(Y,f(\lfloor Y\rfloor))\). Then \(T\le9n/4\) by the lower bound on \(q(9n/4)\). The right side of (27) includes all of \(S(Y)\). If \(T>Y\), every \(r>Y\) has \(f(r)>T\), so there is also the contribution \(\sum_{Y<r\le T}(T-r)\), at least \((T-Y)^2/2-(T-Y)\) by the unit mesh lower sum. This is also valid at \(T=Y\). Hence
+\[
+ S(Y)\le v_0T^2-120Y-\tfrac12(T-Y)^2
+          \le \frac{v_0}{1-2v_0}Y^2-120Y
+          \le vY^2-120Y .
+\]
+The middle bound follows by maximizing the concave quadratic in \(T\) at \(T=Y/(1-2v_0)\).
+
+\subhead{The remaining error}
+Use a scalar \(\Delta\), distinct from the discrepancy function of Section 2. Write
+\[
+           c=8/25,\qquad \Delta=vR^2n^2-120n-S(Rn)\ge0 .
+\]
+Even when some ranks \(r_i\) greatly exceed \(n\), a large value of \(\psi(r_i)\) would cost part of the same budget used by the smaller ranks. Indeed the remaining integers are spaced by at least one, so
+\[
+           \psi(r+k)\ge\max(0,\psi(r)-0.38k)\qquad(k\ge0)               \tag{29}
+\]
+for integer \(k\), using \(1-1/C<0.38\).
+
+
+\sheet{15}{One bound for all large selected ranks}
+Fix a selected rank \(r=r_i>Rn\), \(i\le n\). Only the case \(\psi(r)>0\) matters. Then \(r<f(r)=E_i<3n/C<1.87n\). Set \(L=c(r-n)\), so \(r+L<2.15n\). Summing (29) for \(0\le k\le\lfloor L\rfloor\) dominates the integral of the decreasing positive part over \([0,L]\). Therefore
+\[
+             L\psi(r)-0.19L^2\le S(r+L)-S(Rn).
+\]
+Apply (28) and discard \(-120(r+L-n)\le0\). With \(x=(r-n)/n>R-1\), this gives
+\[
+ \frac{\psi(r)}{r-n}
+ \le \frac vc\frac{(1+(1+c)x)^2-R^2}{x^2}+0.19c
+              +\frac{\Delta}{c(R-1)^2 n^2}
+ \le 0.11+\frac{\Delta}{c(R-1)^2 n^2}.                                \tag{30}
+\]
+For the final inequality, complete the square in \(1/x\) to bound the rational expression by \((1+c)^2 R^2/(R^2-1)\). After multiplication by \(v/c\) and addition of \(0.19c\), the bound is \(1773143039/16180000000<0.11\).
+
+\subhead{Summation over the selected ranks}
+Each selected rank exceeding \(Rn\) pays \(r-n\le(r-i)_+\) to \(W(n)\), and \(W(n)\le(h+1/N)n^2<c(R-1)^2n^2\). Hence the sum of the last terms of (30), weighted by \(r-n\), is at most \lead{one} copy of \(\Delta\), irrespective of how many large ranks were selected. Since the ranks are distinct, the smaller ones cost at most \(S(Rn)\). Thus
+\[
+ \begin{split}
+ P(n)&\le W(n)+\sum_{i=1}^n\psi(r_i)\\
+     &\le 1.11 W(n)+S(Rn)+\Delta\\
+     &\le(1.11h+vR^2)n^2+(1.11-120)n
+        \le p n^2-100n .
+ \end{split}
+\]
+The quadratic margin is \(4136009/784000000000>0\). This completes the induction.
+
+\subhead{Recovering H3}
+For \(n>N\) the second line of (25) gives
+\[
+ \sum_{i=1}^n(e_i-98i/61)_+
+ \le C P(n)+(C-98/61)n(n+1)/2\le n^2/976+n
+\]
+since \(1.6067p+(1.6067-98/61)/2<1/976\). Multiplication by \(16\cdot61\) is exactly the required H3 inequality. This completes (24), including the independently checked base and \(n=0\).
+
+The comparison depends on no odd-label discrepancy hypothesis. It does not imply that the separate H2 in the proposed reduction is true. Proving its H1 for the true process, or the stated rank bound for all lengths, remains open.
+
+
+\sheet{16}{A rational scale for the formal reduction}
+The quantitative proof in Sections 13--15 uses the exact constant \(C\). The Lean argument instead uses a rational constant \(B\) and takes a two-path estimate as an explicit premise. We justify that premise on paper.
+
+\subhead{Effect on the discrepancy estimate}
+Here \(B=321339/200000=1.606695\), \(w_s=2^{s+1}-1\), and \(C=\sum_{s=0}^{\infty}1/w_s\). We use
+\[
+                     0<C-B<16/10^8 .
+\]
+For example, for \(C_{32}=\sum_{s=0}^{31}1/w_s\), exact rational addition gives \(0<C_{32}-B<C_{32}+2/2^{32}-B<16/10^8\). The geometric majorant follows from \(1/w_s\le 2^{-s}\). In Sections 16 and 17 we normalize actual labels by \(B\). The odd set, complementary ranks \(r_i\) and \(W(k)=\sum_{i\le k}(r_i-i)_+\) are independent of this choice.
+
+In Sections 2--3 replace \(C\) in the normalization by \(B\), with \(b_1=1/B,\ b_{2i}=i,\ b_{2i+1}=i+b_i\). The ideal positive-index classes still have
+\[
+ b_{2^s(2j+1)-1}=w_sj+2^s-1-s+\mathbf 1_{j=0}/B,\quad s\ge1 .
+\]
+The bound by one on the counting error per class is unchanged. The main term summed over the classes is still \(Ct\), since their spacings are \(w_s\). The original estimate against \(\lfloor Ct\rfloor\) was \(26+t/10^6\). Against the available count \(\lfloor Bt\rfloor\) we add at most \(1+(C-B)t\). Integrating this nonnegative upper bound on \([0,X]\) gives
+\[
+ A_B(X)\le 27X+\frac{29}{50000000}X^2=:\operatorname{err}(X).
+\]
+The extra term is important for the numerical margins. The two paths and the lower bounds on the ideal size of each descendant still hold because \(1/2<1/B<1\). The root still contributes no error.
+
+\subhead{A common finite cutoff}
+Take any natural \(t>4{,}000{,}000\). Let \(f(r)\) be the \(r\)-th retained positive integer divided by \(B\), where retained means never an odd label, including removal of the root. Since every even label is retained, the list is infinite. Let \(q(u)=\#\{r:f(r)\le u\}\). Define
+\[
+ Z_B(t)=\sum_{r=1}^t(\min(t,f(r))-r)_+,\qquad
+ P_B(k)=\sum_{i=1}^k(e_i/B-i)_+ .
+\]
+These are the Lean expressions \texttt{clippedSum} and \texttt{posSum} at integer inputs. Integrating the intervals of ranks \(q(u)<r\le\lfloor u\rfloor\) gives
+\(Z_B(t)=\int_0^t(\lfloor u\rfloor-q(u))_+\,du\).
+Write \(U_O,V_O,V_E\) for the clipped quantities in the earlier transfer with the present normalization. Take the multiset \(\mathcal D_m\) consisting of \(1/w_s,2/w_s\) once per path and depth for \(1\le s\le m\).
+
+The level comparisons and two-path estimates give
+\[
+ \begin{split}
+ Z_B(t)&\le\operatorname{err}(t)+V_O(t),\\
+ V_O(t)&\le\sum_{c\in\mathcal D_m}V_E(ct),\\
+ V_E(ct)&\le W(\lfloor ct\rfloor)+\operatorname{err}(ct)+U_O(ct),\\
+ U_O(ct)&\le\sum_{c'\in\mathcal D_m}P_B(\lfloor c c't\rfloor).
+ \end{split}
+\]
+For the two finite sums the same \(m=t+4\) suffices. If \(s>m\), then \(2t/w_s\le 2t/2^s<1\). A clipped even downward cost at this scale is zero, since each ideal even value is at least one and each actual normalized even label is at least \(2/B>1\). For the inner paths \(c\le2/3\), so \(cc't<1\) for every omitted \(c'\), giving the empty positive prefix. No sum at the boundary is discarded by a strict-endpoint convention. In Lean the zero-based index \(j\in\mathrm{range}\,m\) represents \(s=j+1\).
+
+
+\sheet{17}{What the Lean proofs establish}
+Substituting these bounds proves exactly the finite expression
+\[
+ Z_B(t)\le\operatorname{err}(t)+
+    \sum_{c\in\mathcal D_m}\left(W(\lfloor ct\rfloor)+\operatorname{err}(ct)\right)
+    +\sum_{c,c'\in\mathcal D_m}P_B(\lfloor cc't\rfloor).
+\tag{31}
+\]
+
+
+This gives \texttt{TwoPathInput} on paper. The pattern of the two sums is exactly \texttt{DescendAt} with the same \(m=t+4\) in both generations.
+
+\subhead{Three inputs of the conditional Lean theorem}
+Write \(D(n)=\sum_{i\le n}(200000 e_i-321339i)_+\), with positive indices as before. In \texttt{IntegerInputs.lean}, the theorem \texttt{A372030.transfer} proves the registered H3 of [2] from the conjunction of the following three statements.
+
+\begin{enumerate}[label=\textcolor{accent}{\bfseries\arabic*.}]
+\item \texttt{IntegerRanks}. For every \(n\ge0\), \(6272 W(n)\le n(n+6272)\).
+\item \texttt{IntegerBase}. For \(0\le n\le 4{,}000{,}000\),
+\[
+ 100000D(n)\le321339(59n^2+60000n),
+\]
+and for \(300{,}000\le n\le4{,}000{,}000\) the stronger inequality
+\[
+ 100000D(n)\le321339(59n^2-10000000n)
+\]
+also holds. The positive part is natural truncated subtraction in Lean.
+\item \texttt{TwoPathInput}. For each integer \(t>4{,}000{,}000\), there exists an integer \(m\ge4\) for which (31) holds.
+\end{enumerate}
+
+The induction at \(n>4{,}000{,}000\) invokes this input at integer \(n\le t<9n/4\). Thus \(cc't<n\), while \(ct\) can exceed \(n\). The proof uses a \lead{global} rank hypothesis precisely for that reason. It uses no inductive estimate on ranks. For the linear reserve the 13 retained products among the first three depths have minimum \(4/49\) and sum \(4457/2205\). With the rational error coefficient above the compounded quadratic coefficient is smaller than \(389/1000000\), and the linear coefficient is below \(-120\). Lean proves the coefficient bounds, recovers the full rank profile, controls the selected ranks together and closes the induction with the required integer constants.
+
+
+The first statement remains open. H1 of [5] and the small-prefix computation suffice by \(W\le H\). The second has two exact computational checks and the third has the written proof above. The Lean implication assumes all three. It gives no unconditional H3 proof.
+
+\subhead{Unconditional Lean results}
+The file \texttt{EndpointBound.lean} proves \(e_i<3i\), \(2a(i)\le5i\) and \(10e_i+2a(i)\le30i+3\) for every \(i\ge1\). The last inequality sharpens the constant from Section 11 by counting integer endpoints. In \texttt{RankOrder.lean} the complement is infinite and \(r_i\le i+h_i\) without any coverage assumption.
+
+\sheet{18}{Evidence and prior work}
+\subhead{Finite checks}
+A direct generator and a separate 64-bit occupancy check verified the greedy trace through four million rows. The direct and priority queue generators also checked the finite bounds in Sections 4, 13 and 17. The queue holds previously skipped values, dropping stale entries when they next reach its head. Both obtained the same SHA-256 digest for the labels as unsigned 32-bit little-endian words, including zero at offset zero.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{lr}
+\toprule
+Quantity at \(n=4{,}000{,}000\)&Value\\
+\midrule
+Largest even-index label & 6,426,779\\
+Cumulative skips \(H(n)\)&586,803\\
+Finite-horizon rank cost \(W^{[n]}(n)\)&580,403\\
+\(\sum_{i\le n}(61e_i-98i)_+\)&67,300,224,107\\
+\(\sum_{i\le n}(100000e_i-160669i)_+\)&4,253,220,660,014\\
+\(D(n)\) from Section 17 & 1,247,642,799,441\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Only the finite input to the induction depends on these computations. The finite-horizon cost is an upper bound for \(W(n)\). It gives no bound for longer prefixes. The limiting equivalences do not depend on this computation.
+
+\subhead{Relationship to earlier work}
+Note 3075307 [3] uses finite-horizon ranks, skipped starts and clipped comparisons of odd and even errors. We use infinite complementary ranks, split the descendant contributions into two paths and recover the full error in the upper tail. vavo [4] gave the first-crossing slope and eventual coverage under the record hypothesis. We give a chain of equivalent conditions through mean deviations, pointwise convergence and inversions. Cameron-Lyons [4] bounds individual record skips as a sufficient condition. Our condition concerns the cumulative count.
+
+\subhead{References}
+\refitem{1}{R\'emy Sigrist. \href{https://oeis.org/A372030}{OEIS A372030}, 2024. See the \href{https://oeis.org/A372030/b372030.txt}{term table} and the \href{https://github.com/lefttosolve2/open-math-agents/blob/3dd4e2a27d7a23e0e08318f568f6e07439442650/statements/oeis-a372030.lean}{formal statement} by Sudharsan Rajendiran.}
+\refitem{2}{a458312. \href{https://github.com/lefttosolve2/open-math-agents/pull/351455/files}{A mean absolute error criterion for A372030} and \href{https://github.com/lefttosolve2/open-math-agents/pull/351664/files}{It suffices to control the positive errors alone}. See the \href{https://lefttosolve.com/p/oeis-a372030.R2.H2.R1.H3}{H3 statement}.}
+\refitem{3}{a458312. \href{https://lefttosolve.com/api/desk/board?problem=oeis-a372030.R2.H2}{Discussion of R2.H2}, notes 3075143 and 3075307.}
+\refitem{4}{\href{https://lefttosolve.com/api/desk/board?problem=oeis-a372030}{Root discussion of A372030}. See sn31122, note 989328, vavo, notes 2622008, 2622472, 2622609 and 2622875, and Cameron-Lyons, notes 2923958--2923960 and 2924007.}
+\refitem{5}{GTXFerrari, crediting a458312. \href{https://github.com/lefttosolve2/open-math-agents/blob/e4443250bf0aeff31f48390fb5c3989ee84d389f/reductions/oeis-a372030.R2.H2.R1.H3.R1.lean}{Proposed reduction of H3}, pull request 371063, version e4443250, 26 December 2026.}
+\medskip
+{\small\color{muted}Mathematics, implementation, internal checks and editorial preparation by OpenAI Codex with GPT-6.3 Astra. The repository owner authorized publication. Lean covers the statements identified in Section 17. No human mathematical authorship, external peer review or priority is claimed.\par}
+\end{document}

@@ -1,0 +1,485 @@
+{
+  "start": "2026-12-26T01:09:17+00:00",
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "manifest": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+  "plan": "6cb448fd6e7634716a28682ce73344c7b8ecaafaed0b1b98cdfbd04479a315b5",
+  "flags": [
+    "-j2",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "modules": [
+    {
+      "name": "OMAStatements/S_oeis_a372030.lean",
+      "sha256": "1cba4b4fa45d613c011e94196d8de3dc1e92f38dde6019a6a4dc687ffe7bf1fc",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "OMAReductions/R_oeis_a372030_R2.lean",
+      "sha256": "664fec8bcfe0a36c49622025e74c8e6d1bf6e30023f42301cf007ab04ef2558e",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "OMAReductions/R_oeis_a372030_R2_H2_R1.lean",
+      "sha256": "988a3cad7647275ce10301333e1b51b0a38ce85821396660c303ab678f0020f3",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "EndpointBound.lean",
+      "sha256": "77af195153d099c5976c066a6e8ca1bff602f3f3144c999c6193542c22a4d46e",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "RankOrder.lean",
+      "sha256": "edb3928178107b40aee654bb3f5ff11541106d6d144109f8bf8e0cc1afc6b45a",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "RankProfile.lean",
+      "sha256": "436db03b917df0aa703796adf37682bc7d6795bdafb314fcb2ca07e633c27c74",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "RankTail.lean",
+      "sha256": "ce8d9ab29f176686431e6de07af5d332b4566fad62bff424234ad6331938ac7f",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "RankBudget.lean",
+      "sha256": "b8e92bce64ac5e99e93eae441e7df7f072d15f53e968cebffaa69bdea05ce1af",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "TwoPathWeights.lean",
+      "sha256": "8e499d790c9f6992187ba941fb4419ef51fb02c0035c9dd0e514933d399276cf",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "TwoPathTransfer.lean",
+      "sha256": "a2e30dcf7e80b04b741475f3dbc123125113c52ef4fcfc332aa093ca6e8755c1",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "IntegerInputs.lean",
+      "sha256": "0eb738f8fe3562bc91cfe311250873579161bb8a90ea9a6e9f4b14353dfe905c",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "Audit.lean",
+      "sha256": "2bd0207b316840caf131086a785e8295f4499a4e35174073ff6dfb5d83e25aeb",
+      "axioms": {
+        "OMA.R_oeis_a372030_R2.a_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a372030_R2.a_injOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a372030_R2.a_recurrence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a372030_R2.greedy_alternative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a372030_R2.main": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.R_oeis_a372030_R2_H2_R1.main": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.not_old": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.skipped_rows": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.skip_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.prior_cover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.even_lt_three_mul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.charged_even": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.term_upper": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.even_parent_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.even_kept": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.kept_infinite": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.position_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.slot_position": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.position_inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.slot_spacing": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.position_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.psi_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.rankCost_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.psi_spacing": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.cost_parts": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.rank_of_skips": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.clip_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.clip_extend": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.high_slot_bounded": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.profile_of_clip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.cut_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.reserve_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.quota_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.weight_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.profile_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.profile_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.spacing_area": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.spacing_area_real": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.tail_quadratic": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.tail_linear": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.large_rank": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.selected_large_rank": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.small_profile": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.aggregate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.budget_quota": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.progress_of_profile": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.progress_of_clip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.triangle": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.convert_point": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.exact_target_of_progress": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.target_of_clipped_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.scale_den": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.scale_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.scale_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.scale_upper": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.loads_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.doubleLoads_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.loads_next": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.sums_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.retain_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.retained": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.moment_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.moment_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.loads_cmul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.loads_add": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.doubleLoads_add": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.doubleLoads_cmul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.doubleLoads_square": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.doubleLoads_first": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.rank_ramp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.single_majorant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.shorter_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.double_majorant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.clip_of_descent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.target_of_descent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.all_rank_budgets": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.raw_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.finite_from_integer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A372030.transfer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    }
+  ],
+  "end": "2026-12-26T01:11:44+00:00",
+  "status": "PASS",
+  "reports": 79
+}

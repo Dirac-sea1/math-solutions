@@ -1,0 +1,161 @@
+{
+  "sequence": "A372030",
+  "edition": "Ranks and inversions, December 2026",
+  "entry": "README.md",
+  "scope": "Written transfer from a rank bound, unconditional linear estimates and inversion criteria. No full permutation proof.",
+  "formal_scope": "Three unconditional endpoint bounds and an implication with three explicit inputs.",
+  "upstream": "69fbf5f7bcbfa3234d072db41f925f2c2b8444b6",
+  "inventory": "This file is excluded from its own file list. Paths are relative to this edition.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 21,
+      "sha256": "a04c1ecee5f831666e805f64d7ab9b1f22cbb8550d7ca83bdad379e5f9a7439c"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 1914,
+      "sha256": "138a1d7917ce7c1a1502fa7df352ca21a28a60e68d0159730684025a5be2bf2e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3378,
+      "sha256": "db038a3ec9230d97a8f80b0ec75054ec1cc3504a14f0a224d3aaadc0b8c0003c"
+    },
+    {
+      "path": "RanksAndInversions.pdf",
+      "bytes": 277653,
+      "sha256": "fa29ea3f9af2ed7825e54971db17a44163c33d09cb2b88abba6c5cbf65b12c21"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 4451,
+      "sha256": "f675a10b15b4dda58d3d086305726c667facec3087a649886a9257a13c74bb5a"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "bytes": 5897,
+      "sha256": "c791bec941ef5779fcab7979e34754a3ec492f9427cb1a4bcb4e7bfabda750d5"
+    },
+    {
+      "path": "evidence/computations.txt",
+      "bytes": 1875,
+      "sha256": "5d23b6ce0b035e6a1c7b656064699bf00080d4442abd8db23c71018fbc77d7a3"
+    },
+    {
+      "path": "evidence/lean-1.json",
+      "bytes": 12129,
+      "sha256": "4f274849f4f224590254a754c7dc79bdefed3aae0432833846b8f21544e36259"
+    },
+    {
+      "path": "evidence/lean-2.json",
+      "bytes": 12129,
+      "sha256": "0b070362081395a2dd7cfea0e198f0d729da03bdae6f843f7217a6a862234713"
+    },
+    {
+      "path": "lean-files.json",
+      "bytes": 4105,
+      "sha256": "6cb448fd6e7634716a28682ce73344c7b8ecaafaed0b1b98cdfbd04479a315b5"
+    },
+    {
+      "path": "paper/RanksAndInversions.tex",
+      "bytes": 56634,
+      "sha256": "452e476c3560c66b4019e3b87867567950de428388aac222576cdeb05d8e6a7d"
+    },
+    {
+      "path": "proof/Audit.lean",
+      "bytes": 3630,
+      "sha256": "2bd0207b316840caf131086a785e8295f4499a4e35174073ff6dfb5d83e25aeb"
+    },
+    {
+      "path": "proof/EndpointBound.lean",
+      "bytes": 4579,
+      "sha256": "77af195153d099c5976c066a6e8ca1bff602f3f3144c999c6193542c22a4d46e"
+    },
+    {
+      "path": "proof/IntegerInputs.lean",
+      "bytes": 2599,
+      "sha256": "0eb738f8fe3562bc91cfe311250873579161bb8a90ea9a6e9f4b14353dfe905c"
+    },
+    {
+      "path": "proof/OMAReductions/R_oeis_a372030_R2.lean",
+      "bytes": 13695,
+      "sha256": "664fec8bcfe0a36c49622025e74c8e6d1bf6e30023f42301cf007ab04ef2558e"
+    },
+    {
+      "path": "proof/OMAReductions/R_oeis_a372030_R2_H2_R1.lean",
+      "bytes": 3506,
+      "sha256": "988a3cad7647275ce10301333e1b51b0a38ce85821396660c303ab678f0020f3"
+    },
+    {
+      "path": "proof/OMAStatements/S_oeis_a372030.lean",
+      "bytes": 2045,
+      "sha256": "1cba4b4fa45d613c011e94196d8de3dc1e92f38dde6019a6a4dc687ffe7bf1fc"
+    },
+    {
+      "path": "proof/RankBudget.lean",
+      "bytes": 4888,
+      "sha256": "b8e92bce64ac5e99e93eae441e7df7f072d15f53e968cebffaa69bdea05ce1af"
+    },
+    {
+      "path": "proof/RankOrder.lean",
+      "bytes": 5033,
+      "sha256": "edb3928178107b40aee654bb3f5ff11541106d6d144109f8bf8e0cc1afc6b45a"
+    },
+    {
+      "path": "proof/RankProfile.lean",
+      "bytes": 4937,
+      "sha256": "436db03b917df0aa703796adf37682bc7d6795bdafb314fcb2ca07e633c27c74"
+    },
+    {
+      "path": "proof/RankTail.lean",
+      "bytes": 5930,
+      "sha256": "ce8d9ab29f176686431e6de07af5d332b4566fad62bff424234ad6331938ac7f"
+    },
+    {
+      "path": "proof/TwoPathTransfer.lean",
+      "bytes": 5415,
+      "sha256": "a2e30dcf7e80b04b741475f3dbc123125113c52ef4fcfc332aa093ca6e8755c1"
+    },
+    {
+      "path": "proof/TwoPathWeights.lean",
+      "bytes": 5174,
+      "sha256": "8e499d790c9f6992187ba941fb4419ef51fb02c0035c9dd0e514933d399276cf"
+    },
+    {
+      "path": "verification/check_queue.py",
+      "bytes": 4344,
+      "sha256": "3ac13651564f583eb9abe72f33f9cee3338ac77bfa90373f7d6151f2276f4b01"
+    },
+    {
+      "path": "verification/check_shift.py",
+      "bytes": 2958,
+      "sha256": "889727793c41a1c46b679ea27fbb6d6e0a7f61ad8ee352273bd1bc4173ad45cd"
+    },
+    {
+      "path": "verification/check_single_hypothesis.py",
+      "bytes": 2556,
+      "sha256": "759f309df03e3ee21c903234b3ee7824fa2f252dfcd4c1c93875cfcda086ebca"
+    },
+    {
+      "path": "verification/check_transfer.py",
+      "bytes": 3583,
+      "sha256": "e2698f80f78bc4ae77941c421e5d800a780f59e8154f9591974c368d15823ff1"
+    },
+    {
+      "path": "verify_computations.py",
+      "bytes": 3593,
+      "sha256": "09ba39f13ada60bea9d9e5eb1c79d20cf48a6edc58ab5ec65ea1392999dca4d0"
+    },
+    {
+      "path": "verify_lean.py",
+      "bytes": 5416,
+      "sha256": "72c00f9d30065cb73e2adc7740f3e6b40779da3adc1e7e51af0a3ef728efd21e"
+    }
+  ]
+}

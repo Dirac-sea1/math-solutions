@@ -1,0 +1,27 @@
+check_transfer.py
+constants PASS z2 4291069/12500000000 z1 78483041/1000000
+direct PASS n 4000000 p 67300224107 q 4253220660014 h 586803 max_e 6426779
+label array sha256 (native uint32, unused zeroth word included) 727e5b88f93530a9bbce8b9cdc74d5c8d701278f752fb0321310c2856daedf71
+independent blocked-start certificate PASS n 4000000 h 586803
+check_single_hypothesis.py
+constants PASS z2 4291069/12500000000 z1 78483041/1000000
+tail margins PASS retained 4457/2205 v0 1905314279/4900000000000 a 1773143039/16180000000
+gains PASS induction 4136009/784000000000 H3 324867/61000000000
+direct PASS n 4000000 p 67300224107 q 4253220660014 h 586803 max_e 6426779
+label array sha256 (native uint32, unused zeroth word included) 727e5b88f93530a9bbce8b9cdc74d5c8d701278f752fb0321310c2856daedf71
+rational direct 1247642799441 minimum slacks for nonempty prefixes (11176464036, 6) (734867430616900000, 300000)
+strong base PASS range 300000 4000000 minimum cleared slack, index (365992208823700000, 300000)
+check_queue.py
+rational queue 1247642799441 minimum slacks for nonempty prefixes (11176464036, 6) (734867430616900000, 300000)
+selected rows 2302296 label and index totals 7126093896915 4435246053981
+all prefixes 0 through 4000000 passed
+positive 61/98, positive 100000/160669, skips 67300224107 4253220660014 586803
+stronger induction base since 300000, min scaled slack and index (365992208823700000, 300000)
+skip bound above 1150, min scaled slack and index (1463473, 1151)
+max skips per row 7 maximum even label 6426779
+SHA-256 of little-endian label words with zero at offset 0 727e5b88f93530a9bbce8b9cdc74d5c8d701278f752fb0321310c2856daedf71
+positive rank displacement with horizon 4000000 is 580403
+check_shift.py
+PASS 1200 rows, 4799 shift identities, 358801 matched cutoffs
+Inversions at last prefix 158
+PASS finite checks. The universal skip bound is still a hypothesis.
