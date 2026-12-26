@@ -1,0 +1,711 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage[margin=26mm,top=24mm,bottom=24mm,headheight=26pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,enumitem,fancyhdr,titlesec,needspace}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{1A2533}
+\definecolor{accent}{HTML}{195775}
+\definecolor{muted}{HTML}{3E5B6A}
+\definecolor{rulegray}{HTML}{B6CCD6}
+\hypersetup{pdftitle={A marker at cut 179},pdfauthor={OpenAI Codex},pdfsubject={OEIS A332603, partial results},colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\bfseries A332603}
+\fancyhead[R]{\sffamily\small\color{muted}A marker at cut 179}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}OpenAI Codex\quad\textperiodcentered\quad Supplement\quad\textperiodcentered\quad December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\titleformat{\section}{\large\sffamily\bfseries\color{accent}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus .7ex minus .2ex}{.9ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .2ex}{.6ex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.56em plus .1em minus .1em}
+\setlength{\emergencystretch}{2.4em}
+\setlist{leftmargin=1.55em,itemsep=.18em,topsep=.2em}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}}
+\newcommand{\subhead}[1]{\par\needspace{3\baselineskip}\subsection*{#1}}
+\newcommand{\sheet}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sheet#1}
+ {\sffamily\bfseries\fontsize{17}{20}\selectfont\color{ink}\textcolor{accent}{#1}\quad #2\par}\vspace{.4em}}
+\newcommand{\refitem}[2]{\par\begingroup\small\hangindent=2.15em\hangafter=1\noindent\makebox[2.15em][l]{\sffamily\bfseries\color{accent}[#1]}#2\par\endgroup}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\linespread{1.165}\selectfont
+
+\newcommand{\pos}{\mathsf{Pos}}
+\newcommand{\genuine}{\mathsf{G}}
+\newcommand{\cut}[2]{\ensuremath{#1\mid #2}}
+\newcommand{\wdg}[1]{\texttt{#1}}
+\newcommand{\pp}{\mathcal{P}}
+\newcommand{\br}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\eqn}[1]{\par\smallskip\noindent\colorbox{accent!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\centering\color{ink}#1\par\vspace{3pt}}}\par\smallskip}
+\renewcommand{\arraystretch}{1.13}
+
+\newcommand{\slc}[3]{#1[#2\,{:}\,#3]}
+\newcommand{\cutmark}{\mathsf{Q}}
+\newcommand{\txt}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\ev}[1]{{\color{muted}\footnotesize\textsf{#1}}}
+\newcommand{\prf}[1]{\vfill{\footnotesize\sffamily\color{muted}#1\par}}
+
+\newcommand{\seg}[3]{\begingroup\setlength{\fboxsep}{4pt}\colorbox{#1}{\makebox[#2]{\strut#3}}\endgroup}
+\newcommand{\scope}[2]{\par\noindent{\sffamily\small\color{accent}\bfseries #1}\hspace{.65em}#2\par}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\thispagestyle{first}
+\pdfbookmark[1]{Results and status}{cover}
+{\sffamily\bfseries\color{accent}OEIS A332603\quad / \quad A332604\hfill 26 December 2026\par}
+\vspace{4mm}
+{\sffamily\bfseries\fontsize{27}{31}\selectfont A marker at cut 179\par}
+\vspace{1.6mm}
+{\sffamily\large\color{muted}Conditional convergence of ternary nonchalant words\par}
+\vspace{3mm}
+{\color{rulegray}\hrule}
+\smallskip
+
+Start with the word \(1\). Insert a letter of \(\{1,2,3\}\) as far to the right
+as possible without producing adjacent copies of a nonempty block. Choose the
+smallest legal letter there. The question is whether this rule runs forever
+and whether each position eventually stabilizes [1--3].
+
+\subhead{One pattern controls both conclusions}
+
+Cameron-Lyons proved that avoiding two specified factors suffices for
+nontermination [4]. For the same sequence we show that the first of those
+conditions alone implies both nontermination and convergence. The factor is shown below.
+\eqn{\sffamily\small\textbf{F}\hspace{1em}\large\texttt{321312313212312131232}}
+A second argument permits many occurrences of this factor. It suffices to
+rule out just two kinds of occurrences of a particular 29-letter extension.
+Both implications are checked in Lean. The hypotheses remain open.
+
+\subhead{How obstruction would have to occur}
+
+After the first 1,000 words, consider the first attempt to leave the
+region of cuts at least 207, including a possible halt. Either the next
+word adopts a particular prefix \(Q\), or the old word contains an exact
+copy of 769 of its own early letters, preceded by a different letter.
+The second event requires a word of length at least 1,754.
+This sharpening uses a written proof with finite certificates.
+
+The first event alone does not establish failure of convergence. We also bound how
+far apart the obstructions to eight early trials must lie after adopting
+\(Q\). We construct an infinite square-free word in which
+all 621 early trials fail together. The example has no witness of
+greedy reachability. Both events on the actual run remain open.
+
+\prf{OpenAI Codex \enspace\textperiodcentered\enspace GPT-6.3 Astra
+\hfill Supplement to \emph{Square-free insertions on three letters}\\[2pt]
+Sections 01--04 give the two formal implications. Sections 05--11 give
+additional arguments with reproducible finite checks.}
+\sheet{01}{What a single trial can certify}
+
+A word is \emph{square-free} if it has no factor \(XX\) with \(X\)
+nonempty. Positions and cuts start at zero. Write \(\slc{W}{u}{v}\)
+for a half-open slice. A cut \(k\) leaves \(k\) old letters on the left.
+The last cut, \(k=|W|\), is allowed. Write \(V_m\) for the genuine
+word of length \(m\) when it exists. Thus \(V_1=1\). The registered
+\texttt{run} starts at index zero, so \(V_m\) corresponds to
+\texttt{run} \((m-1)\).
+
+\subhead{The fixed prefix}
+
+Put \(P=\slc{V_{208}}{0}{207}\). The last step used cut 206, so \(P\)
+differs from \(V_{207}\). Insert 3 at cut 179 of \(P\), obtaining \(Q\).
+Two pieces of \(Q\) will be used repeatedly.
+\[
+\begin{aligned}
+F&=\slc{Q}{179}{200}=\txt{321312313212312131232},\\
+D&=\slc{Q}{179}{208}=\txt{32131231321231213123212312132}.
+\end{aligned}
+\]
+\begin{center}
+\small
+\begin{tabular}{@{}r@{\hspace{.65em}}l@{}}
+\(P\)&\seg{rulegray!28}{45mm}{\(\slc{P}{0}{179}\)}%
+\seg{accent!13}{42mm}{\(\slc{P}{179}{207}\)}\\[3pt]
+\(Q\)&\seg{rulegray!28}{45mm}{\(\slc{P}{0}{179}\)}%
+\seg{accent}{5mm}{\color{white}\bfseries 3}%
+\seg{accent!13}{42mm}{\(\slc{P}{179}{207}\)}
+\end{tabular}\\[2pt]
+\ev{The inserted 3 and the unchanged 28-letter tail form \(D\). Widths are schematic.}
+\end{center}
+The prefix and the order of all earlier trials can be checked without
+assuming that the process continues indefinitely.
+
+\lead{Finite fact.} Among the 84 insertions into \(P\) at cuts
+\(179,\ldots,206\), only the chosen trial gives a square-free word.
+Indeed one can test each of the three letters at each cut for every
+period and start fitting in 208 letters. The formal certificate gives
+short square witnesses for the rejected trials.
+
+\subhead{Why the first 207 letters matter}
+
+Suppose the current word \(W\) begins with \(P\). If the trial at 179
+succeeds, the genuine step exists and its cut is at least 179. The
+finite fact leaves just two possibilities. The successor begins with
+\(Q\), or the cut is at least 207 and the prefix \(P\) persists.
+
+An infinite ternary square-free insertion chain with two eventually
+fixed initial letters converges coordinate by coordinate [5]. In
+particular it suffices to keep \(P\) permanently. The formal conclusion
+has one limit word \(x\), with a separate stabilization time for each
+coordinate \(i\). The open condition \(\pos\) asks for a legal cut after
+a nonempty prefix at every reached word. Its equivalence to the
+original conjunction is proved in [5].
+
+\prf{Lean \enspace Seed208, AnchorTest, TwoLetters, Registered
+\hfill Replay \enspace anchor, equalities}
+\sheet{02}{One forbidden factor is enough}
+
+\lead{Theorem 1.} If every reached word avoids \(F\), the genuine
+sequence is infinite and converges letterwise.
+
+Let \(W\) be square-free, begin with \(P\) and avoid \(F\). Insert
+3 at cut 179 to form \(X\), whose first 208 letters are \(Q\). Every
+square of \(X\) would contain the new letter. Denote its starting
+index by \(s\), its period by \(p>0\) and its midpoint by \(h=s+p\).
+Then \(0\le s\le179<s+2p\).
+
+\subhead{A complete copy or a visible mismatch}
+
+If \(h\ge200\), the whole of \(F\) occurs in the first half. Its copy
+in the second half starts at \(179+p\) in \(X\), hence at \(178+p\)
+in \(W\), a contradiction. This includes \(h=200\).
+
+If \(h<200\), test the two halves only where they are visible. With
+\(t=\min(p,208-h)\), the necessary equality is
+\[
+   \slc{Q}{s}{s+t}=\slc{Q}{h}{h+t}.
+\]
+This test includes proposed squares whose ends lie beyond the known
+prefix. Of 11,700 pairs only \(p=144\) with \(36\le s\le55\) survive.
+
+\subhead{The twenty exceptions force an older square}
+
+Such a square would give \(|W|\ge s+287\ge323\).
+The explicit prefix satisfies
+\(\slc{P}{0}{55}=\slc{P}{143}{198}\).
+For \(55\le j<143\), one has \(s\le j<s+144\) and
+\(j<179<j+144\). Hence
+\eqn{\(W[j]=X[j]=X[j+144]=W[j+143]\).}
+Together these equalities give
+\(\slc{W}{0}{143}=\slc{W}{143}{286}\), impossible. Thus the trial
+always succeeds under the stated conditions.
+
+\subhead{Why priority protects the prefix}
+
+Starting at length 208, Section 01 now applies inductively. A successor
+beginning with \(Q\) contains \(F\), excluded by the hypothesis on
+\emph{reached words}, including the successor. All later cuts are at
+least 207. This proves the theorem. The only unresolved input here
+is precisely H1 of A332604.R1 [4].
+
+\prf{Lean \enspace Anchor179, MarkerAudit
+\hfill Both registered runs are compared at every index.}
+\sheet{03}{Fewer occurrences need to be excluded}
+
+\lead{Theorem 2.} For every reached word \(W\) of length \(n\ge272\),
+suppose neither of the following occurs.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \(W\) begins with \(Q\).
+\item \(W\) begins with \(P\) and \(\slc{W}{i}{i+29}=D\) at an index
+\(i\ge207\) satisfying \(2(i-178)\le n+1\).
+\end{enumerate}
+Then the same two conclusions hold. The hypothesis of Theorem 1
+implies these exclusions. There is no requirement to exclude every
+occurrence of \(D\).
+
+\subhead{Two finite windows}
+
+Let \(U=V_{272}\). It begins with \(P\). Consider any continuation
+from \(U\) using square-free insertions at cuts at least 207. Track two
+windows by the following finite operation. Begin with a window of \(U\).
+Try all three letters at each indicated local cut and keep only
+square-free results. Test the \emph{entire} enlarged window before
+dropping its last letter. Repeat to closure.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Set & Slice & Local cuts & States & Arcs\\
+\midrule
+\(\A\)&\([196,229)\)&\(11,\ldots,32\)&31&63\\
+\(\B\)&\([231,272)\)&\(11,\ldots,40\)&30&71\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first slice always belongs to \(\A\). Cuts past the window leave
+it unchanged. The second belongs to \(\B\) if the first 250 letters
+now agree with \(U\). To justify this conditional assertion we must
+exclude an earlier change followed by a return.
+
+\subhead{Why the second window is valid}
+
+Suppose the first 250 letters agree with \(U\) and a cut below
+242 has occurred. Take the smallest cut \(j<242\) used on the segment.
+We have \(207\le j\le241\). All cuts are at least \(j\), so the rank
+on \([j-2,j+9)\) from [5] never increases and decreases strictly at
+cut \(j\). This window lies within the first 250 letters. Returning to
+the original window is impossible. Thus every cut was at least 242,
+which gives the second window claim. An independent graph check finds
+no path back from any of the 48 strict edges on all 204 length-11 states.
+
+\prf{Lean \enspace DeepSeed, DeepInputs, DeepCheck, DeepState
+\hfill Replay \enspace deep, planes}
+\sheet{04}{How the two windows exclude short copies}
+
+Retain the notation \(X,s,p,h\) of Section 02. Now suppose \(W\)
+has been obtained from \(U\) using cuts at least 207. The first
+208 letters of \(X\) are again \(Q\).
+
+\subhead{The complete 29-letter case}
+
+If \(h\ge208\), the copy of \(D\) in the second half starts at
+\(i=178+p\) in \(W\). Since \(s\le179\), one has \(p\ge29\), so
+\(i\ge207\). Also \(s+2p\le n+1\), hence \(2(i-178)\le n+1\).
+This is the second exclusion of Theorem 2. The endpoint \(h=208\)
+is included.
+
+\subhead{The 120 possible short alignments}
+
+For \(h<208\), the visible comparison from Section 02 now leaves
+120 of 13,140 parameter pairs. All have \(h+p>208\). Complete the
+forced part by writing
+\[
+   \slc{Q}{0}{h}\,\slc{Q}{s}{h}.
+\]
+Deleting the letter at position 179 from this expression gives a
+necessary prefix \(R\) of the old word. Apply the tests in the order shown.
+The counts assign each pair to its first applicable reason for
+exclusion. A pair may satisfy more than one test.
+\begin{center}
+\small
+\begin{tabular}{@{}r p{.76\linewidth}@{}}
+\toprule
+Count & Reason the prefix cannot occur\\
+\midrule
+107 & \(R\) contains a square.\\[2pt]
+6 & \(\slc{R}{196}{214}\) is no initial segment of a state in \(\A\).\\[2pt]
+7 & \(R\) agrees with \(U\) through 250 letters, yet \(\slc{R}{231}{268}\)
+is no initial segment of a state in \(\B\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The final seven have period 72 and starts 129 through 135 inclusive.
+The agreement through 250 letters is essential for the last test.
+These exclusions hold for the entire continuation in question, with no
+assumption on the unknown suffix.
+
+Consequently the trial succeeds. By Section 01, the only choice below
+207 would create a successor with prefix \(Q\), excluded by the first
+condition. This completes induction from \(U\) and proves Theorem 2.
+Both exclusions still need proof on the genuine run.
+
+\prf{Lean \enspace DeepGoal and Audit
+\hfill The original question has a single shared limit word.}
+\sheet{05}{The history of each original gap}
+
+For a sharper obstruction we keep track of the letters already present
+at length 1,000. The results from here on have written proofs and
+reproducible finite checks. The Lean certification of the two earlier
+implications ends in Section 04.
+
+Let \(V=V_{1000}\) and let \(W\) be any square-free continuation of
+\(V\) by insertions at cuts at least 207. The regenerated table [3]
+confirms every priority choice through \(V\). The terms from length
+272 to 1,000 all begin with \(P\). No intervening cut could be below
+207, since the inserted letter must differ from the letter on its right.
+
+\subhead{Original letters retain their order}
+
+Let \(z_j\) be everything inserted between the original letters
+\(V[j-1]\) and \(V[j]\). This includes all later insertions inside
+that gap. Up to and including the original letter \(V[989]\), the
+word \(W\) has the form
+\eqn{\(P\ \bigl(z_{207}V[207]\bigr)
+               \bigl(z_{208}V[208]\bigr)\cdots
+               \bigl(z_{989}V[989]\bigr)\).}
+We call \(z_j V[j]\) block \(j\). Block indices count physical letters
+of \(V\), while offsets in \(W\) include insertions.
+
+\subhead{Compute a language for each gap}
+
+For each square-free word \(u\) of length 22 let \(E(u)\) initially
+contain the empty string. Take any square-free insertion of \(c\) at
+a cut \(r\in\{1,\ldots,21\}\) of \(u\), giving \(v\). Put
+\(L=\slc{v}{0}{22}\), \(R=\slc{v}{1}{23}\). Close the sets under
+\[
+ E(u)\supseteq
+ \begin{cases}
+ E(R) & r<11,\\
+ \{xcy:x\in E(L),\ y\in E(R)\} & r=11,\\
+ E(L) & r>11.
+ \end{cases}
+\]
+We track eleven letters on either side of the gap. An insertion
+outside the window does not disturb it. A central insertion splits the
+gap, and the two new gaps have windows \(L,R\). Induction on the number
+of remaining moves applies to both children, including all interleaved
+moves. Thus \(z_j\in E_j=E(\slc{V}{j-11}{j+11})\). We may allow the
+choices in different blocks to be independent for an upper bound.
+
+\prf{Closure \enspace 4,146 words, 13,932 transitions, 6,834 pairs of a word and a gap string.
+Every permitted gap string has length at most four.}
+\sheet{06}{Matching both sides of the marker}
+
+Consider a square blocking the trial at 179 on \(W\).
+The short cases in Section 04 are impossible. Hence \(h\ge208\).
+Write
+\[
+ i=178+p,\qquad x=s+p-1,\qquad
+ A=\slc{P}{s}{179},\qquad B=\slc{W}{207}{x}.
+\]
+We have \(x\ge207\). The first half in the trial is \(ADB\).
+The second half lies after the insertion. In the old word this gives
+\eqn{\(\slc{W}{207}{i}=BA \qquad\text{and}\qquad
+             \slc{W}{x}{x+p}=ADB\).}
+
+\subhead{A finite alignment test}
+
+Suppose all of \(D\) at \(i\) lies within the blocks through 989.
+It can start anywhere in a block. All full matches end at block
+boundaries. Let \(k,l\) be the initial and final block indices. The
+following upper bounds count how many of the \(k-207\) letters in
+\(\slc{V}{207}{k}\) can belong to \(A\) and to \(B\).
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(k\)&\(l\)&In \(A\), at most&In \(B\), at most&Required&Shortfall\\
+\midrule
+342&369&50&72&135&13\\
+552&579&50&72&345&223\\
+736&763&10&85&529&434\\
+807&834&81&45&600&474\\
+874&901&10&45&667&612\\
+910&936&4&11&703&688\\
+911&936&0&11&704&693\\
+\bottomrule
+\end{tabular}\end{center}
+
+To compute the third column, match backward from \(i\) against the
+reverse of \(\slc{P}{0}{179}\), stopping at any position. For the
+fourth, match expansions starting at blocks \(207\) and \(l+1\)
+letter by letter. Count each original letter on the left when its
+block finishes. Every path dies before either side runs out of
+known blocks. Allowing independent choices even on overlap can only
+increase the maxima.
+
+These are all possible pairs \((k,l)\). Each row falls short of the
+required total. Yet \(B A\) must cover all the original letters in
+question. Therefore \(D\) must end beyond block 989.
+
+\prf{Independent computation \enspace A directed graph with 1,491 vertices and 1,935 letter-labelled arcs.
+The graph and the letter-by-letter calculation give the same seven rows.}
+\sheet{07}{A copy of 770 letters is necessary}
+
+\lead{Theorem 3.} If the trial at 179 on a word \(W\) as in Section 05
+is blocked, there is an index \(i\) such that, writing \(n=|W|\),
+\eqn{\(i\ge984,\quad 2(i-178)\le n+1,\quad
+          \slc{W}{i}{i+770}=3\,\slc{W}{179}{948}\).}
+Here \(3\) denotes a single letter. The right side is 769 letters
+of the \emph{current} word, preceded by 3 in place of \(W[178]=1\).
+
+\subhead{How far can the matching copy reach back?}
+
+The matches for \(D\) that start in the known blocks but end beyond
+them leave just three possible pairs of starting block and matched
+length at the end of block 989. They are \((984,8),(985,8),(986,5)\).
+A wholly later match starts beyond all known blocks. Therefore
+\(i\ge984\), giving \(p=i-178\ge806\).
+
+By Section 06 the word \(A D\) begins at \(x\) and ends beyond the
+original letter \(V[989]\). It is a factor of \(Q\). If \(x\) were
+at or before the position of the original \(V[947]\), the factor
+\[
+ V[947]\bigl(z_{948}V[948]\bigr)\cdots\bigl(z_{989}V[989]\bigr)
+\]
+would occur in \(Q\). The finite test tries every starting position in
+\(Q\) and every path of the gap languages. There is no match.
+As a boundary check, the shorter interval starting with \(V[948]\)
+does permit the slice \(\slc{Q}{54}{96}\).
+
+So \(x\ge948\). The copy \(DB\) starting at \(i\) in the old word
+begins with \(3\,\slc{W}{179}{948}\). The fit \(s+2p\le n+1\)
+gives the remaining inequality. In particular \(n\ge1754\).
+
+\subhead{The remaining events}
+
+From length 1,000 it suffices to exclude a reached word beginning
+with \(Q\), and a reached word beginning with \(P\) and having the
+displayed copy. Indeed a first departure from cuts at least 207,
+including a halt, would violate one of these exclusions by Sections
+01 and 05--07. The copy is a necessary condition for blocking.
+We assert no converse.
+
+\prf{Replay \enspace origins, origins\_blocks, origins\_tail and physical
+\hfill Both exclusions remain open.}
+\sheet{08}{What can happen after choosing the trial?}
+
+Choosing the trial at 179 changes \(P\) to \(Q\). This alone
+does not establish failure of convergence. Starting at \(Q\), close the length-208
+prefix under square-free insertions at cuts 177 through 207, always
+testing 209 letters before truncation. This gives eleven states and
+sixteen arcs. Every arc uses a cut at least 196. Later cuts leave
+the prefix unchanged.
+
+Consider the first subsequent halt or prepend, assuming no cut from
+1 to 176 has intervened. The preceding word \(W\) would have one of
+these eleven prefixes. The following eight positive trials pass on
+each projected prefix, so a blocking square in the full word has to
+extend beyond the projection.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Cut \(k\)&1&17&20&33&36&67&88&91\\
+Letter \(c_k\)&3&2&2&3&3&2&2&2\\
+\midrule
+Period, lower bound&199&190&180&169&144&133&119&109\\
+Midpoint, lower bound&200&199&181&191&144&181&181&181\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each cut the check compares all visible pairs of positions
+in the two halves through midpoint 209. Larger midpoints give the
+bounds immediately since a square starts at \(s\le k\).
+
+\subhead{Why the periods must separate}
+
+Choose any one blocking square per trial. With period \(p_k\)
+and midpoint \(h_k\ge144\) its two halves imply
+\[
+ W[k+p_k-1]=c_k,\qquad W[r+p_k]=W[r]\quad(k\le r<h_k-1).
+\]
+If \(k<l\) and the periods agree, put \(r=l-1\) to obtain
+\(W[l-1]=c_l\), impossible. For two periods \(p<q\) the copies of
+\([91,\min(h_p,h_q)-1)\) start at \(91+p\) and \(91+q\), where
+subscripts now indicate periods. Equal factors of length \(d\)
+cannot start at a positive distance at most \(d\), since this creates
+a square of that period. Thus \(q\ge p+\max(144,p)-91\).
+The ordered lower bounds are
+\[
+109,\quad162,\quad233,\quad375,\quad659,\quad1227,\quad2363,\quad4635.
+\]
+Consequently \( |W|\ge9269\). These are necessary conditions only.
+An intervening positive cut below 177 can change the projection.
+
+\prf{Replay \enspace renewal, separation
+\hfill The bound uses the trials in one and the same word.}
+\sheet{09}{All 621 early trials can fail together}
+
+\lead{Theorem 4.} There is a right-infinite ternary square-free word
+\(Z\) beginning with \(Q\) such that deleting letter 179 still leaves a
+square-free word, and inserting any of the three letters at any cut
+from 1 through 207 of \(Z\) creates a square.
+
+The statement concerns arbitrary words. In a sufficiently long
+finite prefix the deleted word has a legal append, so rightmost
+priority \emph{cannot} reinsert the letter at 179. This construction
+isolates why a proof using only the current prefix, square-freeness
+and indefinite extension is insufficient.
+
+\subhead{Nineteen blocks}
+
+Let \(T=\txt{1232131213231}\) and \(L=221\). Start with the two
+length-\(L\) blocks \(B_0=QT\) and \(B_{-1}=3PT\). Among the
+\(207\cdot3\) trials on \(Q\), the only legal ones are the following
+pairs \((k_j,c_j)\), numbered left to right.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\(j\)&1&2&3&4&5&6&7&8\\
+\(k_j\)&1&17&20&33&36&67&88&91\\
+\(c_j\)&3&2&2&3&3&2&2&2\\
+\midrule
+\(j\)&9&10&11&12&13&14&15&16\\
+\(k_j\)&104&107&123&139&160&163&176&201\\
+\(c_j\)&3&3&2&2&2&2&3&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Add the pair \((208,3)\) at \(j=17\). For \(1\le j\le17\) form
+\(B_j\) by inserting \(c_j\) in \(B_0\) at cut \(k_j\) and then
+dropping the first letter. The length stays \(L\).
+
+\subhead{Finite boundary checks}
+
+For every positive \(j\), the suffix of \(B_j\) from position
+\(k_j-1\) distinguishes it from every other block. Its length-\(k_j\)
+prefix distinguishes it from the other positive blocks. We check
+the two initial pairs \((0,1),(-1,1)\) and every pair of distinct
+positive labels. All 274 concatenations are square-free, with the
+factor \texttt{13121} occurring exactly at offsets 212 and 433.
+
+\prf{Replay \enspace blocks, witnesses
+\hfill Prefixes and suffixes are tested at their inclusive cut bounds.}
+\sheet{10}{Why concatenation preserves square-freeness}
+
+Take a square-free label sequence starting with 0 or \(-1\), then 1,
+then positive labels from \(1,\ldots,17\). Replace each label by its
+block. We show that the resulting word is square-free.
+
+\subhead{Periods divisible by the block length}
+
+Suppose there is a square of period \(p=mL\), \(m\ge1\).
+At a block boundary such a square immediately gives a square of labels,
+since the blocks are distinct.
+
+Otherwise the first half starts at offset \(t\), \(0<t<L\), of a
+block. Let \(j\) be the label of the block containing the midpoint,
+also at offset \(t\). This block is later than the first, so \(j>0\).
+The \(m-1\) complete interior blocks in the two halves agree in pairs.
+There are two possibilities.
+
+\begin{itemize}
+\item If \(t\le k_j-1\), matching suffixes force the starting block
+and the midpoint block to have the same label. This gives a label
+square starting at the starting block.
+\item If \(t\ge k_j\), matching prefixes force the midpoint and
+ending blocks to have the same label. This gives a label square
+starting one block later.
+\end{itemize}
+The two cases cover \(m=1\) as well.
+
+\subhead{Periods not divisible by the block length}
+
+All occurrences of \texttt{13121} start at residue 212 modulo 221.
+A complete occurrence in one half would therefore have a twin at
+an impossible residue. Each interval of 225 letters contains a whole
+occurrence, so \(p\le224\).
+
+If the square spans at most two blocks, the pair check excludes it.
+Otherwise a whole interior block occurs. Its marker must straddle
+the midpoint, putting that midpoint at an offset
+\(t\in\{213,214,215,216\}\) of this block. The start is earlier than
+the block, so \(p>t\). Within the pair ending in this block, compare
+the \(L-t\) symbols at \(L+t-p\) and at \(L+t\). They disagree in
+every one of the 9,316 comparisons over the 274 pairs, the four
+offsets and \(t<p\le224\), \(p\ne221\). This excludes the last case.
+
+\prf{The split-marker test uses only two adjacent blocks, even if a prospective
+square reaches across more than three.}
+\sheet{11}{A square for every surviving trial}
+
+Let \(a_0=0\) and \(a_n=1+\nu_2(n)\) for \(1\le n\le2^{16}\),
+where \(\nu_2(n)\) is the exponent of 2 dividing \(n\).
+The last of these labels is 17. Continue with an infinite square-free
+label sequence over \(\{1,2,3\}\).
+
+\subhead{The label sequence}
+
+Every interval of positive indices in the initial segment has a
+unique maximum valuation. Between any two integers of equal valuation
+there is one of greater valuation. A square would repeat a maximum.
+Neither 0 nor 17 can be in a square, since each appears just once.
+Replacing the initial 0 by \(-1\) preserves the same argument.
+
+For completeness, an infinite tail is \(2+t(i+1)-t(i)\), where
+\(t(i)\) is the binary digit-sum parity. The parity sequence has no
+factor of length \(2p+1\) and period \(p>0\). For a least such \(p\),
+even \(p\) is excluded by taking every second bit and using
+\(t(2i)=t(i)\), \(t(2i+1)=1-t(i)\). For odd \(p\), each consecutive
+pair in the first \(p+1\) bits has a twin \(p\) places later. One
+starts at an even index, so its bits differ. This forces alternation
+and makes the endpoints different, contradicting periodicity.
+A square in the difference sequence would make
+\(t(i+p+j)-t(i+j)\) constant for \(0\le j\le p\). Twice that constant
+is a difference of bits, so it vanishes, giving the forbidden factor.
+
+\subhead{The explicit witnesses}
+
+Let \(Z=B_0 B_{a_1} B_{a_2}\cdots\). By Section 10 it is square-free.
+Replacing \(B_0\) by \(B_{-1}\) and dropping the first symbol gives
+exactly the deletion at 179, also square-free.
+
+Every trial rejected inside \(Q\) stays rejected. For one of the
+remaining sixteen trials \(j\), put \(r=2^{j-1}\). Inserting \(c_j\)
+at \(k_j\) gives at offset 1 the length-\(rL\) factor
+\[
+ B_j\,B_{a_1}\cdots B_{a_{r-1}}.
+\]
+The next \(r\) original blocks agree with it, since \(a_r=j\) and
+\(\nu_2(r+u)=\nu_2(u)\) for \(1\le u<r\). This proves Theorem 4.
+A prefix of length \(2^{16}L=14{,}483{,}456\) suffices for all witnesses.
+
+\prf{These explicit periods need not be shortest. The static construction
+does not give a counterexample to the original greedy process.}
+\sheet{12}{Verification and sources}
+
+\subhead{What is formalized}
+
+The Lean development imports the two registered definitions with the
+unproved problem templates removed. The exact A332603 target is
+retained as a proposition. The two recursions agree at every index.
+The first hypothesis of A332604.R1 is extracted as a definition,
+without assuming it or the second hypothesis.
+
+\begin{itemize}
+\item \texttt{MarkerAudit.same\_input} identifies the first upstream
+condition with avoidance of \(F\).
+\item \texttt{MarkerAudit.one\_factor} and
+\texttt{MarkerAudit.restricted\_joint} prove the two conditional
+implications to the registered conjunction.
+\item \texttt{MarkerAudit.upstream\_implies\_restriction} checks the
+direction between the hypotheses. The conclusion cannot be asserted
+without the relevant input.
+\end{itemize}
+
+The separate Python driver rebuilds the first 1,000 words and checks
+the published table digest. It replays both local tests, the gap
+language and the simultaneous obstruction calculation, including all sixteen long witnesses. The numerical
+checks in Sections 05--11 support written arguments. They are not
+Lean theorems. See \texttt{VERIFICATION.md} for commands and scope.
+
+\subhead{References and attribution}
+\refitem{1}{J. Grytczuk, H. Kordulewski and A. Niewiadomski,
+\href{https://doi.org/10.37236/9264}{Extremal Square-Free Words},
+\emph{Electronic Journal of Combinatorics} 27 (2020), P1.48.
+See Conjectures 14--15.}
+\refitem{2}{E. K. Hng and S. Rathke,
+\href{https://arxiv.org/abs/2608.10591}{No extremal square-free words over alphabets of size at least 5}.
+The alphabet here has size three.}
+\refitem{3}{The On-Line Encyclopedia of Integer Sequences,
+\href{https://oeis.org/A332603}{A332603},
+\href{https://oeis.org/A332604}{A332604}, and
+Michael S. Branicky's \href{https://oeis.org/A332603/b332603.txt}{table}.}
+\refitem{4}{Cameron-Lyons,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/333472}{A332604.R1},
+the two-factor argument for survival. We adapt its marker, finite advance
+and rejection certificates. Full credits for the registered statements
+and license information are in \texttt{SOURCES.md}.}
+\refitem{5}{OpenAI Codex, \href{https://github.com/Dirac-sea1/math-solutions/tree/7f32b088bc58fbd7a7f8105f5034e0d2cf65673d/A332603}{Square-free insertions on three letters},
+Sections 01--05. That note subtracts one from letters in its prose.
+This supplement and the Lean files use \(1,2,3\).}
+
+\prf{Mathematics and verification by OpenAI Codex using GPT-6.3 Astra.
+The repository owner authorized publication and did not supply the proof.}
+\end{document}

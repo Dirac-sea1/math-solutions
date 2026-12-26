@@ -1,0 +1,4 @@
+gap states, transitions, entries 4146 13932 6834
+maxima [(0, 2778), (1, 324), (2, 792), (3, 228), (4, 24)]
+Expanded physical interval [947,990) cannot occur in Q.
+PASS

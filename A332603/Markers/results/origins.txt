@@ -1,0 +1,11 @@
+gap states, transitions, entries 4146 13932 6834
+maxima [(0, 2778), (1, 324), (2, 792), (3, 228), (4, 24)]
+partial at 990 [(984, '', '32131231'), (985, '1', '32131231'), (986, '', '32131')]
+start, end, before, after, matched, needed 342 369 50 72 116 135
+start, end, before, after, matched, needed 552 579 50 72 116 345
+start, end, before, after, matched, needed 736 763 10 85 132 529
+start, end, before, after, matched, needed 807 834 81 45 71 600
+start, end, before, after, matched, needed 874 901 10 45 68 667
+start, end, before, after, matched, needed 910 936 4 11 15 703
+start, end, before, after, matched, needed 911 936 0 11 15 704
+PASS

@@ -1,0 +1,14 @@
+PASS first 1000 words and exact source-table digest
+PASS checks/anchor.py
+PASS checks/blocks.py
+PASS checks/deep.py
+PASS checks/equalities.py
+PASS checks/origins.py
+PASS checks/origins_blocks.py
+PASS checks/origins_tail.py
+PASS checks/physical.py
+PASS checks/planes.py
+PASS checks/renewal.py
+PASS checks/separation.py
+PASS checks/witnesses.py
+PASS all twelve finite checks. Both trajectory exclusions remain open.

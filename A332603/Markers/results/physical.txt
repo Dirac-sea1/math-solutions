@@ -1,0 +1,101 @@
+{
+  "suffix947": [],
+  "suffix948": [
+    [
+      54,
+      96
+    ]
+  ],
+  "minimum_copy": 770,
+  "minimum_old_length": 1754,
+  "entries": 6834,
+  "gap_counts": {
+    "0": 2778,
+    "1": 324,
+    "2": 792,
+    "3": 228,
+    "4": 24
+  },
+  "graph_nodes": 1491,
+  "graph_edges": 1935,
+  "origins": [
+    {
+      "start": 342,
+      "end": 369,
+      "backwards": 50,
+      "forwards": 72,
+      "matched": 116,
+      "needed": 135,
+      "deficit": 13
+    },
+    {
+      "start": 552,
+      "end": 579,
+      "backwards": 50,
+      "forwards": 72,
+      "matched": 116,
+      "needed": 345,
+      "deficit": 223
+    },
+    {
+      "start": 736,
+      "end": 763,
+      "backwards": 10,
+      "forwards": 85,
+      "matched": 132,
+      "needed": 529,
+      "deficit": 434
+    },
+    {
+      "start": 807,
+      "end": 834,
+      "backwards": 81,
+      "forwards": 45,
+      "matched": 71,
+      "needed": 600,
+      "deficit": 474
+    },
+    {
+      "start": 874,
+      "end": 901,
+      "backwards": 10,
+      "forwards": 45,
+      "matched": 68,
+      "needed": 667,
+      "deficit": 612
+    },
+    {
+      "start": 910,
+      "end": 936,
+      "backwards": 4,
+      "forwards": 11,
+      "matched": 15,
+      "needed": 703,
+      "deficit": 688
+    },
+    {
+      "start": 911,
+      "end": 936,
+      "backwards": 0,
+      "forwards": 11,
+      "matched": 15,
+      "needed": 704,
+      "deficit": 693
+    }
+  ],
+  "unfinished": [
+    [
+      984,
+      8
+    ],
+    [
+      985,
+      8
+    ],
+    [
+      986,
+      5
+    ]
+  ],
+  "minimum_period": 806
+}

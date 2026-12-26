@@ -1,0 +1,607 @@
+{
+  "start": "2026-12-26T07:04:48+00:00",
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "manifest": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+  "plan": "ea3f144e4681ac1f517ed7b96729c4ea575b985372f8030a4fe031a99a72ee20",
+  "flags": [
+    "-j2",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "modules": [
+    {
+      "name": "OMAStatements/S_oeis_a332603.lean",
+      "sha256": "f3509a8ade1fb4e4fbefeed2d788a48b9c372ed1a2ebb27f3b5e6a1555b4703f",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "TwoLetters.lean",
+      "sha256": "e4ea417c0d3135201b8676109624383ca36eb0b67b71130f50ebbb12f301ae47",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "Registered.lean",
+      "sha256": "39709d21bb540771e777ee8a75d73f48ab9625bb8022c14e4fff07ed69a9d419",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "Excursion.lean",
+      "sha256": "f9e641bd47de67d37fe35936262497c33cf16e315b2bad1f0121f1bf4cf74dcd",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "ExcursionSound.lean",
+      "sha256": "bddc617508a5e4ea75a9ab8f8c65c1ee3bbdb97c57b0f9e51b1e321d0b4c94be",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "Necessity.lean",
+      "sha256": "bd2c01939b5f07416b3ef74a090ba2ab0bba7d63c7d6f1ca8ef0ebe59eb98635",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "OMAStatements/S_oeis_a332604.lean",
+      "sha256": "9c0e7069e6aa640fdda8312d56074ad2883881c1374be979ad24e1d680c8450c",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "OMAReductions/R_oeis_a332604_R1.lean",
+      "sha256": "b3a090978353c3097d6524cd5d236468d74c8578647699b004b3fde07693dfdf",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "Seed208.lean",
+      "sha256": "6bcf5ece3b06b0e497c9f0c3fffa65789fd7df07b5e3dd5ad54f3f4de87e82bf",
+      "axioms": {
+        "TernaryInsertions.Anchor.through207": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "AnchorTest.lean",
+      "sha256": "c27bcabf4821c1eba21e780899c170dfb39abb80bb9ce05eba5cdf21a24db32c",
+      "axioms": {
+        "TernaryInsertions.Anchor.short_test": [],
+        "TernaryInsertions.Anchor.trap_test": [
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "Anchor179.lean",
+      "sha256": "e379de6bc88c49aa38bd36a2775df98153bc8faf18d3c131f6878ac8406bc317",
+      "axioms": {
+        "TernaryInsertions.Anchor.exceptions": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.safe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.continuation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.positive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.joint_from_F": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "MarkerAudit.lean",
+      "sha256": "7b7526483788cd2d219ea5582f0b657408c4ac3df46af3dd3ca917a8d26634a6",
+      "axioms": {
+        "MarkerAudit.same_run": [],
+        "MarkerAudit.same_input": [
+          "Quot.sound",
+          "propext"
+        ],
+        "MarkerAudit.one_factor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "DeepSeed.lean",
+      "sha256": "2447bfbcae4de0e92053d5fd97ca868c2cb7b4e188f37a7e32b9492187ff9792",
+      "axioms": {
+        "TernaryInsertions.Anchor.through271": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "DeepInputs.lean",
+      "sha256": "84830449181097d8ef4a677f967285ea196508b28270e5a7e2306720bea5eddc",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "DeepCheck.lean",
+      "sha256": "daa138812d716d830ac10de6ae672805893a73b588444396261b4ef3b764a6e7",
+      "axioms": {
+        "TernaryInsertions.Anchor.Deep.closed_A": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.Deep.closed_B": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.Deep.partial_test": [],
+        "TernaryInsertions.Anchor.Deep.lock_test": [
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "DeepState.lean",
+      "sha256": "f5f487755ffeed9330d77479d95e8c17e8f1f594fd7fd5374f1ec3e0947aa1f0",
+      "axioms": {
+        "TernaryInsertions.Anchor.Deep.initial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.Deep.onward": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.Deep.possible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "DeepGoal.lean",
+      "sha256": "83a4fefb03a2e9c086354cd0a3263112ac8909921de766aad98e998259fcc0d8",
+      "axioms": {
+        "TernaryInsertions.Anchor.Deep.short_false": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.Deep.safe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.Deep.continuation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.Deep.positive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.Deep.joint_from_D": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.Deep.F_implies_guard": [
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "Audit.lean",
+      "sha256": "655400e39d6aff90c6b453b8cbb65c0c9a95c7564c7fe311f220d145d81bc7a7",
+      "axioms": {
+        "TernaryInsertions.free_drop": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.free_take": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.front_pass": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.covered": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.clean_pass": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.all_moves": [
+          "propext"
+        ],
+        "TernaryInsertions.move_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.put_drop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.put_take": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.put_late": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.tail_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.rank_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.exhaust": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.advance_cut": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.cuts_escape": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.converges": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.pair_check": [],
+        "TernaryInsertions.two_letters": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.graph": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.seed_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.from_twenty": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Registered.chosen": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Registered.trajectory": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Registered.twentieth": [],
+        "TernaryInsertions.Registered.joint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Excursion.finite": [],
+        "TernaryInsertions.Excursion.option_iff": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Excursion.unblocked": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Excursion.permitted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Excursion.forbidden": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Excursion.no_stop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Excursion.normalized": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Excursion.free_of_map": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Excursion.free_map": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Excursion.put_map": [
+          "propext"
+        ],
+        "TernaryInsertions.Excursion.move_map": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Excursion.properties": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Excursion.finite_excursion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Registered.best": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Registered.best_cut": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Registered.through_left": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Registered.through_right": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Registered.restrict": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Registered.infinite_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Registered.fixed_head": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Registered.facts_of_run": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Registered.early": [
+          "propext"
+        ],
+        "TernaryInsertions.Registered.backward": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Registered.necessary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Registered.equivalence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatementCheck.input_eq": [],
+        "StatementCheck.exact_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MarkerAudit.restricted_eq": [],
+        "MarkerAudit.upstream_implies_restriction": [
+          "Quot.sound",
+          "propext"
+        ],
+        "MarkerAudit.restricted_joint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.inside": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.skip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.advance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.start": [],
+        "TernaryInsertions.Anchor.through16": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.through32": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.through48": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.through64": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.through80": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.through96": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.through112": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.through128": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.through144": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.through160": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.through176": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.through192": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.remove_right": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.same_slice": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.late": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.through223": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.through239": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.through255": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.Deep.noSquare": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.Deep.push": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.Deep.localRank": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.Deep.second": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.Deep.without_conflict": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.Deep.head179": [
+          "propext"
+        ],
+        "TernaryInsertions.Anchor.Deep.late": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    }
+  ],
+  "end": "2026-12-26T07:11:50+00:00",
+  "status": "PASS",
+  "reports": 109
+}

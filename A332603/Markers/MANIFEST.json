@@ -1,0 +1,237 @@
+{
+  "sequence": "A332603",
+  "companion": "A332604",
+  "edition": "A marker at cut 179, December 2026",
+  "entry": "README.md",
+  "scope": "Two sufficient conditions for the joint target, a long-copy test and a static construction. Both trajectory exclusions remain open.",
+  "files": {
+    ".gitattributes": {
+      "bytes": 21,
+      "sha256": "a04c1ecee5f831666e805f64d7ab9b1f22cbb8550d7ca83bdad379e5f9a7439c"
+    },
+    "LICENSE": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "Marker179.pdf": {
+      "bytes": 246544,
+      "sha256": "233ede0e32f7feda41c9b80d634e634890c978989eca4ed9d11adeb9c7add8fb"
+    },
+    "NOTICE": {
+      "bytes": 1914,
+      "sha256": "138a1d7917ce7c1a1502fa7df352ca21a28a60e68d0159730684025a5be2bf2e"
+    },
+    "README.md": {
+      "bytes": 3622,
+      "sha256": "d4153c585be312eef11d2065cbfcabfdbb060fe586ecf7262f6aa6c3f165cbd4"
+    },
+    "SOURCES.md": {
+      "bytes": 5040,
+      "sha256": "9331f3e4f497c38c8f68fe449c4380b44350490afeda56d3467badab48f3c1cf"
+    },
+    "VERIFICATION.md": {
+      "bytes": 5617,
+      "sha256": "c1861c0e96ed643847c17e8795a72838f8fde30345d5424647df8bd1624f8f01"
+    },
+    "checks/anchor.py": {
+      "bytes": 1806,
+      "sha256": "0759055c0ebcc4fc20cdbc8cc319f07d746ad7c204d0da785ac19dcba8d961ae"
+    },
+    "checks/blocks.py": {
+      "bytes": 2861,
+      "sha256": "91dc1dc7e9c62ea267f22d0526ce8d3c86bdc7f75eb2e9bde8aabe233919bb43"
+    },
+    "checks/deep.py": {
+      "bytes": 2438,
+      "sha256": "b82711b5bf90b2c38f91878f52131c86db0f58fab899336c79edc0ed690f9354"
+    },
+    "checks/equalities.py": {
+      "bytes": 3863,
+      "sha256": "0c1db311ed32e22ce3ebb653f759bdf56e5dc5a3641184de163980c0ab5bbbb0"
+    },
+    "checks/origins.py": {
+      "bytes": 5584,
+      "sha256": "aeeae6e9298cafb3a9525074ef2759abfac6ab8d2a8cae054495b325e47398eb"
+    },
+    "checks/origins_blocks.py": {
+      "bytes": 2189,
+      "sha256": "727c463ce675bb6071996340d22187cda984aac19d418fc7fa1dd683d5ae1bb6"
+    },
+    "checks/origins_tail.py": {
+      "bytes": 1039,
+      "sha256": "9deeded03002379ddf7fb69c73d3142215a7675c06d0a93da476ed5ca072a813"
+    },
+    "checks/physical.py": {
+      "bytes": 5953,
+      "sha256": "145af5df08881e5456704b2f9143d8c6b5f4b5c6f4eff7b01d299b151c90b56f"
+    },
+    "checks/planes.py": {
+      "bytes": 4059,
+      "sha256": "338a4dcf001d624e65d3fd4c4ab59213128fac9297df79505bab6cdda7fd938e"
+    },
+    "checks/regenerate.py": {
+      "bytes": 1426,
+      "sha256": "8c97178fe6d30c0412d343953f0cd1acedfa37b3b64641e84b0f8c2630a2ed8b"
+    },
+    "checks/renewal.py": {
+      "bytes": 2114,
+      "sha256": "e7d973a69fd091942312c8ea3d7fa4d118de438516e3055ba59c39784a30327b"
+    },
+    "checks/separation.py": {
+      "bytes": 3101,
+      "sha256": "3961d153752fbdf564f41a50fcdea25f60127051026276f080f0948524ea7f17"
+    },
+    "checks/witnesses.py": {
+      "bytes": 3503,
+      "sha256": "b9b7ed3d4597c9846d45ae52439cf28980dac67d9552dcab974dbb5584aac006"
+    },
+    "evidence/computations.txt": {
+      "bytes": 414,
+      "sha256": "37932181b08fcf7e0a699349af5966499150448469a007e738e58c98c40a3a04"
+    },
+    "evidence/lean-1.json": {
+      "bytes": 16324,
+      "sha256": "43261892eeb5036d6af855bb80a78de6a327598a4473b57d82757fb2bd6ed7ed"
+    },
+    "evidence/lean-2.json": {
+      "bytes": 16324,
+      "sha256": "4b054a8d06e04e11b5138a35690ddfa8df5441ed7eb8798420ddfdd1bfd92a06"
+    },
+    "lean-files.json": {
+      "bytes": 6519,
+      "sha256": "ea3f144e4681ac1f517ed7b96729c4ea575b985372f8030a4fe031a99a72ee20"
+    },
+    "paper/Marker179.tex": {
+      "bytes": 31739,
+      "sha256": "38ea8cfadd9e91d30057768557c6f3289319c3bcddf38310b99e4935ef911303"
+    },
+    "proof/Anchor179.lean": {
+      "bytes": 8670,
+      "sha256": "e379de6bc88c49aa38bd36a2775df98153bc8faf18d3c131f6878ac8406bc317"
+    },
+    "proof/AnchorTest.lean": {
+      "bytes": 2403,
+      "sha256": "c27bcabf4821c1eba21e780899c170dfb39abb80bb9ce05eba5cdf21a24db32c"
+    },
+    "proof/Audit.lean": {
+      "bytes": 5393,
+      "sha256": "655400e39d6aff90c6b453b8cbb65c0c9a95c7564c7fe311f220d145d81bc7a7"
+    },
+    "proof/DeepCheck.lean": {
+      "bytes": 3253,
+      "sha256": "daa138812d716d830ac10de6ae672805893a73b588444396261b4ef3b764a6e7"
+    },
+    "proof/DeepGoal.lean": {
+      "bytes": 8334,
+      "sha256": "83a4fefb03a2e9c086354cd0a3263112ac8909921de766aad98e998259fcc0d8"
+    },
+    "proof/DeepInputs.lean": {
+      "bytes": 5649,
+      "sha256": "84830449181097d8ef4a677f967285ea196508b28270e5a7e2306720bea5eddc"
+    },
+    "proof/DeepSeed.lean": {
+      "bytes": 39838,
+      "sha256": "2447bfbcae4de0e92053d5fd97ca868c2cb7b4e188f37a7e32b9492187ff9792"
+    },
+    "proof/DeepState.lean": {
+      "bytes": 6421,
+      "sha256": "f5f487755ffeed9330d77479d95e8c17e8f1f594fd7fd5374f1ec3e0947aa1f0"
+    },
+    "proof/Excursion.lean": {
+      "bytes": 1811,
+      "sha256": "f9e641bd47de67d37fe35936262497c33cf16e315b2bad1f0121f1bf4cf74dcd"
+    },
+    "proof/ExcursionSound.lean": {
+      "bytes": 7316,
+      "sha256": "bddc617508a5e4ea75a9ab8f8c65c1ee3bbdb97c57b0f9e51b1e321d0b4c94be"
+    },
+    "proof/MarkerAudit.lean": {
+      "bytes": 975,
+      "sha256": "7b7526483788cd2d219ea5582f0b657408c4ac3df46af3dd3ca917a8d26634a6"
+    },
+    "proof/Necessity.lean": {
+      "bytes": 9502,
+      "sha256": "bd2c01939b5f07416b3ef74a090ba2ab0bba7d63c7d6f1ca8ef0ebe59eb98635"
+    },
+    "proof/OMAReductions/R_oeis_a332604_R1.lean": {
+      "bytes": 556,
+      "sha256": "b3a090978353c3097d6524cd5d236468d74c8578647699b004b3fde07693dfdf"
+    },
+    "proof/OMAStatements/S_oeis_a332603.lean": {
+      "bytes": 2602,
+      "sha256": "f3509a8ade1fb4e4fbefeed2d788a48b9c372ed1a2ebb27f3b5e6a1555b4703f"
+    },
+    "proof/OMAStatements/S_oeis_a332604.lean": {
+      "bytes": 2404,
+      "sha256": "9c0e7069e6aa640fdda8312d56074ad2883881c1374be979ad24e1d680c8450c"
+    },
+    "proof/Registered.lean": {
+      "bytes": 4600,
+      "sha256": "39709d21bb540771e777ee8a75d73f48ab9625bb8022c14e4fff07ed69a9d419"
+    },
+    "proof/Seed208.lean": {
+      "bytes": 67740,
+      "sha256": "6bcf5ece3b06b0e497c9f0c3fffa65789fd7df07b5e3dd5ad54f3f4de87e82bf"
+    },
+    "proof/TwoLetters.lean": {
+      "bytes": 14435,
+      "sha256": "e4ea417c0d3135201b8676109624383ca36eb0b67b71130f50ebbb12f301ae47"
+    },
+    "results/anchor.txt": {
+      "bytes": 318,
+      "sha256": "31538c492a4364b7dd534bc9c384d7f75abb4cc9f3b6b1ca68acef7a0b3780bc"
+    },
+    "results/blocks.txt": {
+      "bytes": 64,
+      "sha256": "390d75dee1842d61cf53d5051615fc53a144463376ba7c13a4f9f416af35de37"
+    },
+    "results/deep.txt": {
+      "bytes": 199,
+      "sha256": "f9b6d17ec4ac9420fbdcf18570e05d131a9b7c27b4979a3c993ffd2f3beb40c9"
+    },
+    "results/equalities.txt": {
+      "bytes": 6061,
+      "sha256": "40a5a72943a02d972b38df20017fa3e68d0d6138623db5559fbabff70b21f5d0"
+    },
+    "results/origins.txt": {
+      "bytes": 644,
+      "sha256": "1b0d89308f574b9597b99538c56ad97e0be0c1359c2f1d389b693b4f948c1b79"
+    },
+    "results/origins_blocks.txt": {
+      "bytes": 236,
+      "sha256": "6599ba995564934df50ceabf6ec63fbb71b29f0e59fb14c016a432187cf50719"
+    },
+    "results/origins_tail.txt": {
+      "bytes": 168,
+      "sha256": "fbb05c31f4765d1bd78a88d798f67e44f4a8d6ea16ab66e11448759ea785736e"
+    },
+    "results/physical.txt": {
+      "bytes": 1560,
+      "sha256": "df7ae31b8d6a5f39f972db4075a346e38a4b4cfd1ec5c8e831349c7f0eb350de"
+    },
+    "results/planes.txt": {
+      "bytes": 1496,
+      "sha256": "8890a3af80f05e4a92fa830d6bbb3aabe6a25b01592cf9d4c10d70e992f6ea40"
+    },
+    "results/renewal.txt": {
+      "bytes": 217,
+      "sha256": "46116a56e647523d3756a510fc19a54a3702a27ac7554207b324f3513fe1b6c7"
+    },
+    "results/separation.txt": {
+      "bytes": 615,
+      "sha256": "f3bbbecbd185ba74761235bfe6f1017e85cbb7a15049c8221aa044fa7c971f51"
+    },
+    "results/witnesses.txt": {
+      "bytes": 921,
+      "sha256": "2aab4a5366933a79232f523a1089edfd5c6e8377bca471cf98be1c543eb7e6ac"
+    },
+    "verify_computations.py": {
+      "bytes": 4506,
+      "sha256": "c71bcc8212af187f7b935610d0f7c725a2ffc5365696cd30875f75fae64c79d3"
+    },
+    "verify_lean.py": {
+      "bytes": 5940,
+      "sha256": "7f6d3b0b9da723c4435d5c6caf92e3e28a23599149fc81ce33453bec10f61e21"
+    }
+  }
+}

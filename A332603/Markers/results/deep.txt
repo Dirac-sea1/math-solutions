@@ -1,0 +1,4 @@
+D 32131231321231213123212312132
+project 207 229 states 31 arcs 63
+project 242 272 states 30 arcs 71
+compatible short cases Counter({'old square': 107, 'second projection': 7, 'first projection': 6})
