@@ -1,0 +1,40 @@
+{
+  "sequence": "A364201",
+  "edition": "Which offsets can the binary tape see? December 2026",
+  "entry": "README.md",
+  "scope": "Written partial results and finite checks. Coverage of every positive integer remains open. No new Lean proof.",
+  "files": {
+    ".gitattributes": {
+      "bytes": 21,
+      "sha256": "a04c1ecee5f831666e805f64d7ab9b1f22cbb8550d7ca83bdad379e5f9a7439c"
+    },
+    "BinarySums.pdf": {
+      "bytes": 301798,
+      "sha256": "63b3052b3351767cc51939f1a1ff6cd37af930794ee9f888730b23380b839715"
+    },
+    "README.md": {
+      "bytes": 3101,
+      "sha256": "80f9723f53434e4c5d642c48f083bb55f57a47327e31956b721114afbe8fdb23"
+    },
+    "SOURCES.md": {
+      "bytes": 3071,
+      "sha256": "5c6977d09cb6024213f3b2b90565211d9f8617d8c28dea3700aa41908fe6779f"
+    },
+    "VERIFICATION.md": {
+      "bytes": 4573,
+      "sha256": "648d554371c2dc275055e7368f29f0a401cf4fc4d2528c6e4fd9021905df6775"
+    },
+    "paper/BinarySums.tex": {
+      "bytes": 58891,
+      "sha256": "e0ef6077c2fe571a32016e93faf5a79cf002464e0d45e5f4962ae19bd16c0ab1"
+    },
+    "results.json": {
+      "bytes": 4978,
+      "sha256": "2a3063cf8c4c208cce579e7adc930ab0f5196db72da2ae99d9d26992ac1c58df"
+    },
+    "verify.py": {
+      "bytes": 10954,
+      "sha256": "79bb04c58e9fc8e1f10fc42fd07700d7864290bcf8bb53ef7ea0c7a587f105d7"
+    }
+  }
+}

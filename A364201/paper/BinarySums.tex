@@ -1,0 +1,728 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage[margin=26mm,top=24mm,bottom=24mm,headheight=26pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,enumitem,fancyhdr,titlesec,needspace}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{1A2533}
+\definecolor{accent}{HTML}{125F5A}
+\definecolor{muted}{HTML}{4D6170}
+\definecolor{rulegray}{HTML}{ADC6C4}
+\hypersetup{pdftitle={Which offsets can the binary tape see?},pdfauthor={OpenAI Codex},pdfsubject={OEIS A364201, partial results},colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\bfseries A364201}
+\fancyhead[R]{\sffamily\small\color{muted}Greedy binary sums}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}OpenAI Codex\quad\textperiodcentered\quad Research note\quad\textperiodcentered\quad December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\titleformat{\section}{\large\sffamily\bfseries\color{accent}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus .7ex minus .2ex}{.9ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .2ex}{.6ex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.56em plus .1em minus .1em}
+\setlength{\emergencystretch}{2.4em}
+\setlist{leftmargin=1.55em,itemsep=.18em,topsep=.2em}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}}
+\newcommand{\subhead}[1]{\par\needspace{3\baselineskip}\subsection*{#1}}
+\newcommand{\sheet}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sheet#1}
+ {\sffamily\bfseries\fontsize{17}{20}\selectfont\color{ink}\textcolor{accent}{#1}\quad #2\par}\vspace{.4em}}
+\newcommand{\refitem}[2]{\par\begingroup\small\hangindent=2.15em\hangafter=1\noindent\makebox[2.15em][l]{\sffamily\bfseries\color{accent}[#1]}#2\par\endgroup}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\linespread{1.112}\selectfont
+
+
+\definecolor{pale}{HTML}{EAF3F1}
+\definecolor{warm}{HTML}{A34E25}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\topic}[2]{\par\needspace{5\baselineskip}\hypertarget{#1}{}\section{#2}\label{pt:#1}}
+\newcommand{\nav}[2]{\hyperlink{#1}{#2}}
+\newcommand{\kicker}[1]{\par\noindent{\sffamily\bfseries\footnotesize\color{accent}\MakeUppercase{#1}}\par}
+\setlength{\abovedisplayskip}{6.5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6.5pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt minus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 1pt}
+\renewcommand{\arraystretch}{1.22}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\begin{document}
+
+\thispagestyle{first}
+\pdfbookmark[0]{Greedy binary sums}{overview}
+\kicker{OEIS A364201\quad / \quad Research note\quad / \quad 26 December 2026}
+\vspace{1.2em}
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Which offsets can the binary tape see?\par}
+\vspace{.35em}
+{\sffamily\large\color{muted}Partial results on Scott R. Shannon's greedy sequence\par}
+\vspace{.8em}
+Start with no terms. Given the current sum \(S_n\) and the word \(T_n\) formed by
+joining all terms in binary, pick the least unused positive integer \(m\) for which
+\[
+  \operatorname{bin}(S_n+m)\text{ occurs in }
+  T_n\operatorname{bin}(m).
+\]
+Digits are written most significant first without padding. The new term's own
+digits are available during the test. A positive fresh choice always exists.
+\textbf{Is every positive integer eventually chosen?} This remains open here.
+
+\subhead{An example where the new digits matter}
+The sequence begins \(1,2,3,5,11\). Before the fifth choice the sum is 11.
+The target for 11 is \(22=(10110)_2\), and the tape becomes
+\[
+ \underbrace{\mathtt{11011}\textcolor{accent}{\mathtt{101}}}_{\text{old digits}}
+ \ \underbrace{\textcolor{accent}{\mathtt{10}}\mathtt{11}}_{\text{candidate 11}} .
+\]
+The marked occurrence runs across the boundary. This distinction matters
+when trying to force a permanently missing value.
+
+\subhead{What the proofs establish}
+\begin{tabular}{@{}p{.263\linewidth}p{.68\linewidth}@{}}
+\toprule
+\key{Question} & \key{Conclusion and location} \\
+\midrule
+How large are the jumps? &
+Every binary word occurs exactly when the next term is negligible compared to
+the sum so far. A missing word forces a large jump in every interval. \nav{Language}{\(\S\,1\)}\\[3pt]
+Can new bits help? &
+A suffix test classifies all candidates using new bits. Their simultaneous
+frequency is controlled by displacement. \nav{Appended}{\(\S\,2\)} and \nav{Phases}{\(\S\,3\)}\\[3pt]
+How close is the sequence to natural order? &
+At every sufficiently large dyadic scale, total absolute displacement through
+\(2N\) is at least a constant times \(N^{3/2}\). \nav{Variation}{\(\S\,4\)}\\[3pt]
+Can old bits force offsets? &
+Wide enough intervals admit many witnessing times. An individual offset need
+not be identified by those counts. \nav{PositiveWindows}{\(\S\,5\)}\\[3pt]
+What if we relax the rule? &
+A continuation can miss one value forever if the chosen terms need no longer
+pass their own tests. \nav{Delayed}{\(\S\,6\)}\\
+\bottomrule
+\end{tabular}
+
+\vfill
+{\small\color{muted}Written proofs and reproducible finite checks. The new
+results have no Lean certification or official verdict. Produced with OpenAI
+Codex. Sources, roles and scope are recorded on the final page.}
+\clearpage
+\topic{Language}{Binary words and the size of a jump}
+
+\subhead{Scope and notation}
+
+Use Scott R. Shannon's \href{https://oeis.org/A364201}{A364201}, with the candidate appended as in \href{https://github.com/lefttosolve2/open-math-agents/blob/ca12d2b1b52d5339849d5ca148bcacae6422e6a6/statements/oeis-a364201.lean}{the registered definition}. Put \(S_0=0\), \(S_n=\sum_{j=1}^n a_j\), \(T_n=\operatorname{bin}(a_1)\cdots\operatorname{bin}(a_n)\), and let \(T\) be the infinite union of the tapes. A factor is contiguous. Write \(p(k)\) for the number of distinct length-\(k\) factors of \(T\), with \(p(0)=1\).
+
+The availability theorem \href{https://github.com/lefttosolve2/open-math-agents/blob/ca12d2b1b52d5339849d5ca148bcacae6422e6a6/proofs/oeis-a364201.R1.H1.lean}{R1.H1} and the elementary parts of \href{https://github.com/lefttosolve2/open-math-agents/blob/ca12d2b1b52d5339849d5ca148bcacae6422e6a6/reductions/oeis-a364201.R1.lean}{R1} give a positive injective sequence and show that every positive \(S_n\) already occurs in \(T_n\). No conjectural coverage premise is used.
+
+We use the following prior crossing observation of billylubanski, \href{https://lefttosolve.com/api/desk/board?problem=oeis-a364201.R1.H2}{desk notes 2418811 and 2418837}. If \(S_n<W\le S_{n+1}\) and \(\operatorname{bin}(W)\) occurs in \(T_n\), then \(W-S_n\) has been used by time \(n+1\). If fresh it passes the test with the old occurrence, so minimality forces equality with the next term. We also use the prior bound \(S_{n+1}\le 2S_n+1\). Indeed append the bit following a witness for \(S_n\), taking the first bit 1 of the proposed term when the witness ends at the tape end. The candidate \(S_n+e\) is fresh for \(n\ge2\), and the first two steps are direct.
+
+\subhead{The dichotomy}
+
+The following are equivalent for the actual sequence.
+
+\begin{enumerate}\item Every finite binary word occurs in \(T\).
+\item \(a_{n+1}/S_n\longrightarrow0\) as \(n\to\infty\).
+\item There exist finite nonempty consecutive intervals of terms on which the largest term divided by the sum tends to zero.\end{enumerate}
+
+Moreover, if a word of length \(b\) is absent, write \(\alpha=\log_2(2^b-1)/b\). Then \(0<\alpha<1\) since the first two terms supply both bits. Uniformly on \emph{every} interval of \(L\) consecutive terms whose sum is \(Y\),
+\[
+ L\le C_b Y^{\alpha/2},\qquad
+ \sum_{\substack{j\text{ in the interval}\\a_j\le H}} a_j
+ \le C'_b Y^\alpha H^{1-\alpha}\quad(1\le H\le Y).
+\]
+In particular the largest term of each interval exceeds \(Y/2^{b+2}\). This bounds a fraction of the sum, with no positive-frequency assertion. The absent word also excludes every positive integer containing it. At most \(O_b(X^\alpha)\) positive integers through \(X\) can ever be selected in this case.
+
+\subhead{Proof of 1 implies 2}
+
+Fix \(h\ge1\) and put \(\delta=2^{-h}\). Partition \([0,4)\) into half-open cells of length \(\delta\). In every cell in \([1,4)\), choose \(M\) distinct much finer dyadic subcells of equal length \(2^{-l}\), where \(M\delta>4\). Each subcell has the form \([d2^{-l},(d+1)2^{-l})\) with \(2^l\le d<2^{l+2}\). By 1 fix a tape occurrence of each \(\operatorname{bin}(d)\). Only finitely many positions are needed.
+
+For \(2^r\le S_n<2^{r+1}\), append to each fixed occurrence the following \(r-l\) bits of tape. For all sufficiently large \(n\) these exist already in \(T_n\). Indeed \(r\le n\) by the one-bit bound and \(|T_n|\ge2n-1\) by distinctness. The resulting distinct integers \(W\) scaled by \(2^{-r}\) lie in the prescribed subcells.
+
+If \(a_{n+1}\ge 4\delta 2^r\), the interval \([S_n2^{-r}+\delta,S_{n+1}2^{-r})\) contains a full cell in \([1,4)\) since \(S_{n+1}\le2S_n+1<2^{r+2}\). The \(M\) words there give \(M\) different used terms by the crossing observation, each at least \(\delta 2^r\). Their sum exceeds \(4\cdot2^r\), a contradiction. Let \(h\to\infty\).
+
+\subhead{Proof of 2 implies 3}
+
+Use initial intervals. Once \(a_j\le\epsilon S_{j-1}\), all such \(a_j\) through index \(n\) are at most \(\epsilon S_n\). The finitely many earlier terms give a vanishing ratio.
+
+\subhead{Contrapositive of 3 implies 1, with local bounds}
+
+Assume a word of length \(b\ge2\) is absent. Splitting into disjoint blocks of length \(b\) and a remainder gives
+\[
+ p(k)\le (2^b-1)^{\lfloor k/b\rfloor}2^{k\bmod b}\le 2^b2^{\alpha k}.
+\]
+The bound on all selected labels through \(X\) follows by summing this geometric majorant over bit lengths. This argument counts actual length words and uses no left padding.
+
+Let \(I\) be the interval of partial sums from the sum just before the segment to the sum at its end, of width \(Y\). For any integer \(h\ge0\) with \(B=2^h\le 2Y\), partition integers into half-open bins \([qB,(q+1)B)\). At most \(O_b((1+Y/B)^\alpha)\) different bins contain a positive endpoint \(S_j\in I\). To see this choose the least integer \(k\ge1\) with \(2^k>1+Y/B\). The bin indices in the interval differ by at most \(1+Y/B\), so they have distinct residues modulo \(2^k\). For \(q\ge 2^{k-1}\), the last \(k\) bits of \(q=\lfloor S_j/B\rfloor\) are a factor of \(T\). The remaining positive indices have lengths below \(k\) and their entire binary strings are factors. Count zero separately. Thus the number is at most \(1+\sum_{i=1}^k p(i)\), as claimed.
+
+For \(1\le H\le Y\), take the smallest power of two \(B\ge H\). Every step of size at most \(H\) ending in one such bin is contained in that bin and its left neighbor. The step intervals have disjoint interiors. Their combined length is bounded by \(2B\) times the number of occupied bins, proving the second estimate, and taking \(H\) equal to the largest term proves 3 impossible.
+
+For the first estimate take \(B\) the smallest power of two at least \(\sqrt Y\). Distinct labels below \(B\) number \(O_b(B^\alpha)\). The endpoints of steps at least \(B\) apart in size from their own predecessors are pairwise separated by at least \(B\). There is at most one such endpoint per bin, hence \(O_b((1+Y/B)^\alpha)\) large steps. Addition proves the estimate.
+
+For the explicit jump constant, if \(Y<2^{b+1}\) use positivity. Otherwise take \(B\) the largest power of two at most \(Y/2\), so \(Y/4<B\) and \(B\ge2^b\). If \(P\) is the starting sum, let \(q=\lfloor P/B\rfloor+1\). Then \(P<qB<(q+1)B\le P+Y\) and \(q\ge1\). Write \(w\) for the value of the absent word, allowing its internal leading zeros, and \(H=B/2^b\). No partial sum lies in \([qB+wH,qB+(w+1)H)\) since every integer there begins with the digits of \(q\) followed by the absent word. The step crossing this empty interval has length at least \(H>Y/2^{b+2}\).
+
+\subhead{What this says about a permanent omission}
+
+A single absent word would disprove coverage and force many other omissions, together with concentration of the total size in large jumps on every interval. If even a subsequence of intervals has \(L\to\infty\) and \(Y=L^{2+o(1)}\), the first bound rules out every absent word. The result does not prove such intervals exist.
+
+In the full-language case all bit patterns occur, including the representation of each fixed positive \(m\). This does not yet supply \(\operatorname{bin}(S_n+m)\) at the required time in the tested tape. The proof above uses finitely many fixed positions before taking the scale large. It cannot choose a cell as small as \(m/2^r\) at scale \(r\).
+
+\clearpage
+\topic{Appended}{Which new bits can matter?}
+
+We first test eligibility, allowing a candidate to have appeared before. Freshness is imposed only when applying the greedy rule.
+
+Put \(S_n=\sum_{i=1}^n a_i\), \(T_n=\operatorname{bin}(a_1)\cdots\operatorname{bin}(a_n)\), where the \(a_i\) are any distinct positive integers. Write \(\ell(t)\) for positive bit length. Fix \(n\ge1\), \(m>0\), \(1\le q\le\ell(m)\), and put
+\[
+ B=2^q,\quad p_q=\left\lfloor m/2^{\ell(m)-q}\right\rfloor,\quad c_q=m-p_q.
+\]
+
+\subhead{Exact classification}
+
+An occurrence of \(\operatorname{bin}(S_n+m)\) in \(T_n\operatorname{bin}(m)\) using exactly \(q\) new bits exists if and only if
+\[
+ U=(S_n+c_q)/B
+\]
+is a positive integer and \(\operatorname{bin}(U)\) is a suffix of \(T_n\). Indeed \(S_n+m>m\) prevents a witness wholly in the new word, and the last \(q\) digits must equal the prefix valued \(p_q\). The converse appends that prefix. A positive suffix has the same final run of zeros as \(a_n\). Therefore, for every such match,
+\[
+ \nu_2(S_n+c_q)=q+\nu_2(a_n),\qquad
+ \nu_2(S_{n-1}+c_q)=\nu_2(a_n).
+\]
+The second equality follows by subtracting \(a_n\). Its left argument cannot be zero, because the first equality precludes \(S_n+c_q=a_n\).
+
+The one-bit bound of billylubanski, \href{https://lefttosolve.com/api/desk/board?problem=oeis-a364201.R1.H2}{notes 2418811 and 2418837}, places the actual next choice within \(1\le m\le S_n+1\). In this range, for fixed \(q\), there is \textbf{at most one possible \(U\)}. Indeed \(S_n\le BU=S_n+c_q\le2S_n\), and two distinct positive binary suffix values have ratio strictly greater than two, since the longer value is at least the shorter plus two to the shorter length.
+
+If \(c_q=0\), then \(\ell(m)=q\) and the \emph{whole} \(q\)-bit layer passes. There can be at most one such \(q=\nu_2(S_n)-\nu_2(a_n)\). Moreover \(2^q\mid S_n\), so all these candidates lie in the range. Otherwise let \(r=\ell(m)-q\ge1\) and \(m=2^r p_q+u\), \(0\le u<2^r\). Then
+\[
+ c_q=(2^r-1)p_q+u\in[(2^r-1)2^{q-1},(2^r-1)2^q].
+\]
+These closed intervals for successive \(r\) are disjoint. At fixed \(r\) successive \(p_q\) intervals have just their shared endpoint in common. Thus at most two adjacent values of \(m\) occur per \(q\) in this case. Outside the possible whole layer there are at most \(2\lfloor\log_2(S_n+1)\rfloor\) eligible candidates using any new bits. Old-tape eligibility is separate.
+
+For a permanently missing \(m\) after all smaller values have occurred, even a single hit by either mechanism is impossible by minimality. In particular a whole-layer event of order \(\ell(m)\) at that time would force \(m\).
+
+\subhead{Counting at a prescribed offset}
+
+Fix \(m\) and let \(D_N=\sum_{i\le N}|a_i-i|\). The number of \(1\le n\le N\) with an occurrence using appended bits, even for an already used \(m\), is
+\[
+ O_m\big((N(D_N+N))^{1/3}\big). \tag{1}
+\]
+To see this fix \(q\) and split \(n\) into \(X\le n<2X\) for powers of two \(X\), truncating at \(N\). It suffices to consider \(X\ge2B\). Take consecutive matching times \(n,n+h\) in that block. For any integer \(H\ge1\) account for the last hit and gaps \(h>H\) by \(1+X/H\). Put \(\eta=1/(8H^2)\). At most \(2D_N/(\eta X)\) pairs have \(\sum_{i=n}^{n+h}|a_i-i|>\eta X\) since the intervals meet at endpoints only.
+
+At both endpoints \(i\) of any remaining pair, \(a_i\ge X/2\) and \(U_i=(S_i+c_q)/B\ge X\) by distinctness and \(X\ge2B\). Thus the last \(\log_2 X\) bits agree and \(S_i+c_q\equiv B a_i\pmod{BX}\). Subtracting, the quantity
+\[
+ hn+h(h+1)/2-Bh
+\]
+lies within \((2B+1)\eta X\) of a multiple of \(BX\). For each \(h\), the variation over \(n\) is at most \(hX\). The \(O_B(h+1)\) intervals each have \(O_B(1+\eta X/h)\) possible integers, giving \(O_B(\eta X+h)\) in all. Summing costs \(O_B(X/H+H^2+D_N H^2/X)\). Choose \(H=\lfloor(X^2/(D_N+X))^{1/3}\rfloor\) if this is at least one, and use the trivial bound \(X\) otherwise. The resulting \(O_B((X(D_N+X))^{1/3})\) sums geometrically, proving (1) after adding the finitely many \(q\)'s.
+
+If \(S_n\sim n^2/2\), then \(D_N=o(N^2)\). In fact with \(E_k=S_k-k(k+1)/2\), the number of missing labels among the first \(k\) positive integers by time \(k\) is at most \(\sqrt{E_k}\), because replacing \(j\) labels in the initial interval raises its sum by at least \(j^2\). Count each \(i-a_i>0\) at all \(k\) with \(a_i\le k<i\). Hence
+\[
+ D_N=E_N+2\sum_{i\le N}(i-a_i)_+
+ \le E_N+2\sum_{k<N}\sqrt{E_k}=o(N^2).
+\]
+So (1) implies density zero under this growth premise.
+
+\subhead{A variation version for arbitrary term order}
+
+Along dyadic scales \(N\) with \(S_{2N}\le C N^2\) and
+\[
+ \sum_{i<2N}|a_{i+1}-a_i|=o(N^2),
+ \tag{2}
+\]
+the number of \(N\le n<2N\) having any appended-bit witness at any \(1\le m\le M\) is \(o(N)\) for every \emph{fixed} \(M\). This needs no approximation of \(a_i\) by its index.
+
+Fix one \(m,q\), and constants \(K>1\), \(0<\epsilon<1\). Exclude \(a_n\notin[\epsilon N,KN]\), costing at most \((\epsilon+C/K)N\) indices. Let \(X\) be the largest power of two at most \(\epsilon N\). For all sufficiently large \(N\) the congruence above holds modulo \(BX\) at every retained hit, since \(a_n\ge X\) and \(U_n\ge X\).
+
+Take consecutive retained hits with gaps \(h\le H\), losing at most \(1+N/H\). For fixed \(\delta>0\), at most \(o_\delta(N)\) gaps contain a change larger than \(\delta N\), by disjointness and (2). For the remaining pairs, differencing gives
+\[
+ \operatorname{dist}(h a_n,BX\,\mathbb Z)\le(h^2+Bh)\delta N .
+\]
+At fixed \(H,K,\epsilon,m\), the distinct integers \(a_n\in[\epsilon N,KN]\) satisfying this at any \(1\le h\le H\) number \(O_{H,K,\epsilon,m}(1+\delta N)\), by counting intervals around the finitely many relevant multiples. Take \(N\to\infty\), then \(\delta\downarrow0\), \(H,K\to\infty\) and \(\epsilon\downarrow0\). The union over a fixed finite set of \(m,q\) proves the result.
+
+Neither the quadratic asymptotic nor (2) has been proved for the actual trajectory here. A zero-density estimate permits infinitely many sparse witnesses. No claim about permanent omission or coverage follows.
+
+\clearpage
+\topic{Phases}{A simultaneous bound for short offsets}
+
+Let \(a_i\) be arbitrary distinct positive integers and \(S_n,T_n\) as in \nav{Appended}{Section~2}. At every dyadic \(N=2^L\) put
+\[
+ D=\sum_{1\le i\le2N}|a_i-i|.
+\]
+For every positive integer \(M\), count the indices \(N\le n<2N\) such that \textbf{at least one} \(1\le m\le M\) has a witness for \(\operatorname{bin}(S_n+m)\) using any of the digits appended in the test of \(m\). Previously used labels may also be tested. The count is
+\[
+ O\big(M+\sqrt{MD}\big), \tag{1}
+\]
+with an absolute constant. This is uniform in the offset cutoff. It sharpens the displacement bound of \nav{Appended}{Section~2} on one dyadic interval for fixed \(M\) when \(D=o(N^2)\).
+
+\subhead{Proof}
+
+Use the trivial count \(N\) if \(M>N/8\) or \(D>N^2\). Otherwise let \(T\ge1\) be an integer tolerance. Remove the indices within \(T+1\) of \(N\) or \(2N\), or with \(|a_i-i|>T\) for \(i=n-1\) or \(i=n\). This costs \(O(T+D/T)\) indices. For every remaining hit the final two terms lie in \([N,2N)\) and both have \(L+1\) digits.
+
+Take \(q\) appended bits, \(B=2^q\le 2M\), \(c=m-\lfloor m/2^{\ell(m)-q}\rfloor\in[0,M]\). By the exact suffix condition in \nav{Appended}{Section~2},
+\(U=(S_n+c)/B\) is a positive integer whose bits end \(T_n\). Write \(P=2N\) and \(R=N/(4B)\), a positive power of two. Since \(S_n\ge N^2/2\), we have \(U\ge PR\). Comparing the last \(\log_2(PR)\) bits gives
+\[
+ U\equiv P a_{n-1}+a_n\pmod{PR},
+ \qquad S_n+c\equiv B(Pa_{n-1}+a_n)\pmod{N^2/2}. \tag{2}
+\]
+In particular the final modulus is common to all \(q\). With \(x=n/N\) and \(\|\cdot\|\) denoting distance to the nearest integer, this gives
+\[
+ \|4Bx-x^2\|\le C\big(D/N^2+B(T+1)/N\big). \tag{3}
+\]
+Indeed \(S_n\) differs from \(n(n+1)/2\) by at most \(D\), \(|a_{n-1}-n|\le T+1\), \(a_n<2N\), and \(c\le M\le N/8\).
+
+On \([1,2]\) the derivative of \(4Bx-x^2\) lies between \(2B\) and \(4B\), because \(B\ge2\). There are \(O(B)\) possible nearest integers in this range. Each permits \(O(1+T+D/(BN))\) integer choices of \(n\) by (3) and monotonicity. At fixed \(B\) the estimate holds simultaneously for all \(m\) in question. Sum over the powers of two \(2\le B\le2M\), then add the excluded indices. The result is
+\[
+ O\left(M(T+1)+D/T+(D/N)\log(2M)\right).
+\]
+Take \(T=\max(1,\lceil\sqrt{D/M}\rceil)\). The last summand is \(O(\sqrt{MD})\) by \(D\le N^2\) and \(\log(2M)=O(\sqrt M)\). This proves (1).
+
+\subhead{Consequences and limits}
+
+If \(D=o(N^2)\), the count has density zero in the dyadic interval even for growing \(M\) with \(M=o(N)\) and \(MD=o(N^2)\). The premise follows from \(S_n\sim n^2/2\) by \nav{Appended}{the missing-label estimate}, but this asymptotic remains unproved on A364201.
+
+For fixed \(M\), on any subsequence with \(D=o(N^2)\), \(|a_{n-1}-(n-1)|+|a_n-n|=o(N)\) and \(n/N\to x\in(1,2)\), infinitely many appended hits would force
+\[
+ 4Bx-x^2\in\mathbb Z
+\]
+for some power of two \(2\le B\le 2M\), by taking a further subsequence with \(q\) fixed. Thus the possible limiting positions lie in an explicit finite set. The congruence is necessary, and even an exact limiting root does not guarantee a witness at an integer time. Old-tape occurrences are outside this estimate. No permanent omission follows.
+
+\clearpage
+\topic{Variation}{How far the terms move}
+
+\subhead{Result}
+
+Let \(a_i\) be any distinct positive integers, \(S_n=\sum_{i\le n}a_i\), and \(T_n\) their concatenated binary expansions without padding. Use \(N=2^L\to\infty\) and define
+\[
+ V_N=\sum_{1\le i<2N}\min\{L^2,|a_{i+1}-a_i|/\sqrt N\}.
+\]
+Suppose along some sequence of these scales that \(S_{2N}\le C N^2\), \(V_N=o(N)\), and \(0\le M=o(\sqrt N)\). Then
+\[
+ \#\{N\le n<2N:\ \exists\,0\le d\le M,\quad
+ \operatorname{bin}(S_n+d)\text{ is a factor of }T_n\}=o(N).
+ \tag{1}
+\]
+The offsets are integers. A witness can cross any number of term boundaries. For \(d>0\) this counts old-tape witnesses only, with no freshness constraint.
+
+For \href{https://oeis.org/A364201}{A364201} every \(d=0\) instance holds by the defining test and R1.H1. Hence at every sufficiently large dyadic scale satisfying \(S_{2N}\le CN^2\),
+\[
+ V_N\gg_C N.
+ \tag{2}
+\]
+Consequently at least \(c_C N/L^2\) adjacent changes exceed \(c_C\sqrt N\) for a suitable positive constant. Without any growth assumption,
+\[
+ \sum_{i\le 2N}|a_i-i|\gg N^{3/2},\qquad
+ \sum_{k\le3N}\big(S_k-k(k+1)/2\big)\gg N^2.
+ \tag{3}
+\]
+For (2), the implicit constant may depend on \(C\), and no existence of such scales is asserted. These necessary conditions do not prove that any particular \(d>0\) is attained.
+
+A first argument for (3) counts consecutive hits under a small-displacement hypothesis. The following proof uses capped adjacent variation on quadratic scales. It allows a cut to contain no whole source term and allows source terms above the terminal scale.
+
+\subhead{Proof of (1)}
+
+All limits in this proof are along the assumed scales. The constants may depend on \(C\). Fix \(K>1\), and discard terminal indices with \(a_n\le M\) or \(a_n>KN\). These number at most \(M+CN/K\). The remaining intervals \([S_n,S_n+M]\) are disjoint, since the later endpoint step is greater than \(M\). Choose one value \(y=S_n+d\) and one occurrence of its digits for each remaining hit. Its length \(r\) satisfies
+\[
+ 2L\le r\le 2L+O_C(1),
+\]
+using \(S_N\ge N(N+1)/2\). In particular the number of possible lengths is bounded.
+
+\subhead{Removing exceptional source positions}
+
+A term touching any chosen occurrence accounts for \(O_C(L)\) possible starts at these lengths, since all terms through \(2N\) have \(O_C(L)\) digits. Distinct chosen values cannot have identical start and length. Discard occurrences touching a term outside \([N/L^3,NL^3]\), a term within \(L^2\sqrt N\) of a power of two, or either term of a change greater than \(L^2\sqrt N\). These classes respectively contain
+\[
+ O_C(N/L^3),\quad O_C(L^3\sqrt N),\quad O(V_N/L^2)
+\]
+indices by distinctness and the sum bound, distinctness, and the definition of \(V_N\). The number of discarded hits is \(o(N)\).
+
+Each remaining occurrence uses terms from a common binary layer of length \(\ell\), since an adjacent layer change would have crossed an excluded boundary. Write \(P=2^\ell\), so \(N/L^3\le P\le 2NL^3\). Each word touches at most four terms for large \(N\), because \(\ell\ge L-3\log_2 L\) and \(r\le 2L+O_C(1)\). Write \(t\), \(0\le t<\ell\), for the number of digits of the final incomplete term, with \(t=0\) when ending exactly on a boundary. Put \(V=2^t\).
+
+Choose \(0<\eta<1/4\), fixed until the end, so \(M\le\eta\sqrt N\) eventually. For each \(t\) define
+\[
+ z=|t-L/2|,\qquad D=\eta\sqrt N\,2^{z/4},\qquad
+ H=\lceil\eta^{-1/8}2^{z/8}\rceil.
+\]
+Within each occurrence require the changes between all touched terms to be at most \(D\). Discarding the other occurrences costs \(o_\eta(N)\). Indeed for \(D<L^2\sqrt N\) there are at most \(V_N\sqrt N/D\) bad changes, each accounting for \(O_C(1)\) occurrences at fixed \(t\), by choosing a last term and length \(r\). Sum over \(t\) using \(\sum_t2^{-z/4}=O(1)\). At larger \(D\) the earlier removals suffice.
+
+\subhead{A common arithmetic constraint at fixed cut}
+
+Group the remaining chosen words by \((P,t,r)\). Write \(\beta=1-1/P\) and \(\|x\|\) for distance to the nearest integer. We give a power of two \(Q\) and a bound \(\rho\), constant within each group, such that
+\[
+ \|\beta S_n/Q\|\le\rho. \tag{4}
+\]
+The three cases use the actual source terms of the selected occurrence.
+
+\par\needspace{5\baselineskip}\key{Case 1.}\quad If \(r-t\ge\ell\) write \(y=(AP+b)V+v\), with \(b\) a whole term, \(A\) the preceding portion (possibly empty), and \(0\le v<V\). For \(V>1\), \(v=\lfloor cV/P\rfloor\) for the next term \(c\). The identity
+\[
+ \beta y/V=A(P-1)+b+v/V-b/P-v/(PV)
+\]
+gives (4) when \(V\ge\sqrt N\) with
+\[
+ Q=V,\qquad \rho=4((D+1)/P+(1+M)/V).
+\]
+Indeed \(|c-b|\le D\).
+
+\par\needspace{5\baselineskip}\key{Case 2.}\quad In the same decomposition when \(V<\sqrt N\), put \(U=\min(P,2^{r-t-\ell})\). Then \(U\mid P\). For \(U>1\) the suffix of \(A\) modulo \(U\) is the corresponding suffix of the term immediately preceding \(b\), which differs from \(b\) by at most \(D\). The integer part \(A(P-1)+b\) is therefore within \(D\) of a multiple of \(U\). For \(U=1\) that statement is automatic. The displayed identity gives
+\[
+ Q=UV,\qquad \rho=4((D+1)/U+M/Q).
+\]
+
+\par\needspace{5\baselineskip}\key{Case 3.}\quad If \(r-t<\ell\), no whole term occurs. Put \(U=2^{r-t}\). Then \(y=(a\bmod U)V+v\), where \(a,c\) are consecutive source terms and \(v=\lfloor cV/P\rfloor\). As \(U\mid P\), the quantity \((P-1)y/(UV)\) differs modulo integers from \((c-a)/U\) by at most \((1+P/V)/U\). Thus use
+\[
+ Q=UV/P=2^r/P,\qquad \rho=4((D+1)/U+P/(UV)+M/Q).
+\]
+This case has \(U,V\ge2^r/P\), so \(V\ge\sqrt N\) for large \(N\).
+
+\subhead{Counting the terminal indices}
+
+Within a group, order the terminal \(n\)'s increasingly. The last and those with next gap \(h>H\) number at most \(1+N/H\). For the other consecutive pairs \(n,n+h\), require that all changes in \(a_n,\ldots,a_{n+h}\) are at most \(D\). We account for failed pairs separately, over all groups.
+
+When \(D<L^2\sqrt N\), a failed pair starts within \(H\) indices of one of at most \(V_N\sqrt N/D\) exceptional changes. For fixed \(t\) each initial index belongs to at most one chosen group. Thus the cost summed over all such \(t\) is at most \(\sum_t H V_N\sqrt N/D=O_\eta(V_N)=o_\eta(N)\). When \(D\ge L^2\sqrt N\), use disjointness of the consecutive gaps within each group. Each group costs at most \(V_N/L^2\) failed pairs. There are \(O_C(L\log L)\) groups, so these cost \(o(N)\) altogether.
+
+The remaining pairs satisfy
+\[
+ \|\beta h a_n/Q\|\le 2\rho+h^2 D/Q
+\]
+by differencing (4) and using \(|a_{n+j}-a_n|\le jD\). For fixed \(h\) the distinct integers \(a_n\) lie in \([1,KN]\). The condition covers at most \(O(1+KhN/Q)\) relevant nearest integers, each giving an interval of length \(O(\rho Q/h+hD)\) in the variable \(a_n\). This counts at most
+\[
+ O((1+KhN/Q)(1+\rho Q/h+hD))
+\]
+pairs, even when intervals overlap. Here \(\beta\ge1/2\), and at each point one can use the nearest integer within \(1/2\). Summing over \(h\le H\), including the last and long gaps but excluding the previously charged failed pairs, and dividing by \(N\), bounds the contribution of each group by
+\[
+ O_K\left(\frac1N+\frac1H+\frac{H}{N}+\frac{H^2}{Q}
+ +\frac{\rho Q\log(2H)}N+\rho H+\frac{D H^2}N+\frac{D H^3}{Q}\right).
+ \tag{5}
+\]
+
+\subhead{Uniform summation}
+
+We spell out the estimates because the source layer is variable. Throughout \(2^z\le 2\sqrt N L^3\), \(D=O_\eta(N^{5/8}L^{3/4})\), \(H=O_\eta(N^{1/16}L^{3/8})\). In all three cases (5) is
+\[
+ O_{C,K}((1+P/N)\eta^{1/8}2^{-z/8})+O_{C,K,\eta}(N^{-1/10}). \tag{6}
+\]
+Indeed \(1/H\) is bounded by the first term. In the first case \(Q=\sqrt N 2^z\), giving \(DH^3/Q\ll\eta^{5/8}2^{-3z/8}\). The contribution to \(\rho H\) from \(M/V\) is \(O(\eta^{7/8}2^{-7z/8})\), and \((D+1)H/P\) and \(\rho Q\log(2H)/N\) are \(O_{C,\eta}(N^{-1/10})\) using \(Q\le2NL^3\) and \(P\ge N/L^3\).
+
+In the second case \(Q=\min(PV,2^r/P)\ge N/(2L^3)\), and \(D/U\le D/P+DV P/2^r\). For the second summand it is necessary to account for large \(P\) without losing a power of \(L\). In fact \(U=\min(P,2^r/(PV))\), so directly
+\[
+ \rho H=O_{C,\eta}(N^{-1/10})+O((P/N)\eta^{7/8}2^{-5z/8}).
+\]
+Also \(\rho Q\log(2H)/N=O(\eta 2^{-3z/4}\log(2H))+O_\eta(N^{-1/10})\). The final term of (5) is \(O_\eta(N^{-1/10})\) since \(DH^3/Q\ll_\eta N^{-3/16}L^{39/8}\). In the third case \(U,V,Q\ge N/(2L^3)\) and \(Q=O_C(NL^3)\), so all terms apart from \(1/H\) are \(O_{C,\eta}(N^{-1/10})\). The remaining elementary terms of (5) satisfy the same bounds in the indicated cases.
+
+For fixed \(P,t,r\) there are at most \(O_C(\min(P,N^2/P))\) selected words. Indeed the final source term lies in \([P/2,P)\) and its index and cut determine the start. Use distinctness and the bound on the sum of all terms. Let \(x=\eta^{1/8}2^{-z/8}\) and \(u=P/N\). The \(P\)-sum of the main terms in (6), allowing the factor \(1+u\) in the second case, is at most
+\[
+ O_{C,K}\left(\sum_{u\text{ dyadic}}\min(u,1/u,(1+u)x)\right)
+ =O_{C,K}\big(x(1+\log(1/x))+\sqrt x\big).
+\]
+For \(u\le1\) split at \(x\). For \(u\ge1\) split at \(x^{-1/2}\). The residual error in (6) over all groups is \(o_{C,K,\eta}(1)\). The sum of the main bounds over \(t\) tends to zero with \(\eta\), by the geometric decay in \(z\). The number of choices of \(r\) is bounded. Taking limits first in \(N\), then \(\eta\downarrow0\), and finally \(K\to\infty\) proves (1).
+
+\subhead{Consequences}
+
+For the actual sequence there are \(N\) hits with \(d=0\). Failure of (2) would give a subsequence contradicting (1). If the constant in (2) is \(c>0\), changes of size below \(c\sqrt N/4\) account for at most \(cN/2\) of \(V_N\), proving the stated count.
+
+Put \(D_{2N}=\sum_{i\le2N}|a_i-i|\). For \(S_{2N}>4N^2\) one has \(D_{2N}\ge S_{2N}-N(2N+1)\). Otherwise use (2) with \(C=4\) and \(\sqrt N V_N\le 2D_{2N}+2N\). Either case gives the first part of (3).
+
+For the second part put \(A_k=\{a_i:1\le i\le k\}\) and \(E_k=S_k-k(k+1)/2\). For \(z=k\) or \(k+1\) there is an exact identity
+\[
+ E_k=\sum_{x\in A_k,\,x>k}(x-z)
+     +\sum_{1\le x\le k,\,x\notin A_k}(z-x),
+\]
+with nonnegative terms. For each \(i\le2N\) let \(u_i=\min(N,|a_i-i|)\). If \(a_i>i\), sum its contribution in the first part with \(z=k\) for \(k=i,\dots,i+u_i-1\). If \(a_i<i\), use the second part with \(z=k+1\) for \(k=i-u_i,\dots,i-1\). These contribute at least \(u_i(u_i+1)/2\) each. Distinctness allows simultaneous counting within each sign and hence \(\sum_{i\le2N}u_i^2\le4\sum_{k\le3N}E_k\). If a truncation equals \(N\) this suffices, and otherwise apply Cauchy--Schwarz to the first part of (3).
+
+\clearpage
+\topic{PositiveWindows}{Old digits and positive offsets}
+
+\subhead{Statement}
+
+Take any distinct positive integers \(a_i\), with sums \(S_n\) and binary tape \(T_n\) as in \nav{Appended}{Section~2}. Write \(N=2^L\) and
+\[
+ D=D_{2N}=\sum_{i\le 2N}|a_i-i|.
+\]
+A pair \((j,d)\) will be counted only if \(N\le j<2N,\ 1\le d\le N,\ d<a_{j+1}\), and the digits of \(S_j+d\) already occur in two consecutive terms of \(T_j\). On \href{https://oeis.org/A364201}{the actual sequence} every such \(d\) must have been used by time \(j\). Otherwise it passes the candidate test because appending the digits of \(d\) preserves that old witness. Greedy minimality contradicts \(d<a_{j+1}\). This uses the crossing observation of billylubanski, \href{https://lefttosolve.com/api/desk/board?problem=oeis-a364201.R1.H2}{notes 2418811 and 2418837}.
+
+\textbf{Uniform lower bound.} There are absolute constants \(C,c>0\) such that for all sufficiently large dyadic \(N\), each interval \(I\) of \(W\) consecutive integers in \([1,N]\) with
+\[
+ W\ge C(\sqrt D+N^{2/3}) \tag{1}
+\]
+has at least \(cW\) \textbf{different times} \(j\) with a counted pair and \(d\in I\). The times can all be chosen from \([5N/4,4N/3]\). Offsets may repeat.
+
+\textbf{Distribution.} Along any sequence of scales for which \(D=o(N^2)\), a single choice of one counted offset \(d_j\) at each of \(N-o(N)\) indices in \([N,2N)\) satisfies, simultaneously for every fixed \(0\le\alpha<\gamma\le1\),
+\[
+ \#\{j:\alpha<d_j/N\le\gamma\}=(\gamma-\alpha+o(1))N. \tag{2}
+\]
+For example, this growth premise would follow from \(S_n\sim n^2/2\) by \nav{Appended}{Section~2}. It is not proved here. On the actual sequence \nav{Variation}{Section~4} gives \(D\gg N^{3/2}\), so the width required in (1) is still at least of order \(N^{3/4}\). Neither bound guarantees any individual offset. In particular the numbers of times cannot be read as numbers of distinct terms.
+
+\subhead{The two-term construction}
+
+For \(j\in[N,2N)\) set
+\[
+ x=j/N,\quad h_j=\lfloor S_j/N\rfloor,\quad u_j=S_j/N-h_j,\quad
+ \phi(x)=\begin{cases}x^2/2&1\le x<\sqrt2,\\ x^2/4&\sqrt2\le x<2.\end{cases}
+\]
+Set \(e_j=0\) if \(u_j\le\phi(x)\) and \(e_j=1\) otherwise. Then
+\[
+ z_j=\{\phi(x)-S_j/N\}=e_j+\phi(x)-u_j.
+\]
+Here fractional part takes values in \([0,1)\). Suppose \(a_i=h_j+e_j\) at some \(i\) with \(i+1\le j\), and \(a_{i+1}\) has at least \(L\) bits. Denote its leading \(L\) bits as an integer \(b\). The old tape contains
+\[
+ Y=N a_i+b,\qquad
+ \frac{Y-S_j}{N}=z_j+\left(\frac bN-\phi(x)\right). \tag{3}
+\]
+The binary representation of \(Y\) is precisely the entire first term followed by those \(L\) bits. Under small displacement the following estimates bound the error in parentheses. For \(x<\sqrt2\) the successor is typically an \(L\)-bit integer near \(h_j\), and for \(x>\sqrt2\) it typically has \(L+1\) bits and \(b\) is its integer half. We verify both the uniform and the asymptotic conclusions next.
+
+\subhead{Proof of (1)}
+
+All constants in this proof are absolute. Work in \(J=[5N/4,4N/3]\) where \(x^2/2\in[25/32,8/9]\). Take \(T=W/64\). Excluding \(O(D/T)\) indices we may require \(|a_j-j|\le T\) and \(|a_{j+1}-(j+1)|\le T\). In particular \(a_j,a_{j+1}>N\). The \(h_j\) for retained indices are strictly increasing, because any later retained step adds more than \(N\).
+
+For \(C\) sufficiently large in (1), both \(h_j\) and \(h_j+1\) lie in \([0.75N,0.92N]\) since
+\[
+ |h_j-Nx^2/2|\le 2+D/N .
+\]
+At most \(D/N\) integers in that range are missing from the first \(2N\) terms. Indeed each missing integer \(v\) costs at least \(2N+1-v\) in the excess \(S_{2N}-N(2N+1)\le D\), by replacing missing labels with distinct labels greater than \(2N\). At most \(2D/T\) more labels there have an occurrence \(a_i\) with \(|a_i-i|>T\) or \(|a_{i+1}-(i+1)|>T\), with \(i=2N\) already excluded by the first inequality. For every remaining such label, \(i+1<N\) and \(N/2\le a_{i+1}<N\) for large \(N\), because \(2T\le N/32\). Each forbidden label can affect at most two retained \(j\)'s. Thus outside \(O(D/W)\) exceptional times, (3) holds with
+\[
+ |b-N\phi(x)|\le 2T+4+D/N\le W/8.
+ \tag{4}
+\]
+We may therefore count times \(j\) for which \(Nz_j\) lies well inside \(I\).
+
+\subhead{Finding many visits at the stated resolution}
+
+Let \(I=[p,p+W-1]\cap\mathbb Z\), and take \(y=(p+(W-1)/2)/N\). Put \(A=10000\), \(H=\lceil AN/W\rceil\). Use integer starts \(j\) such that \([j,j+H]\subset J\). There are at least \(N/14\) such starts for sufficiently large \(N\), since \(H=O(N^{1/3})\).
+
+For all but at most \(32HD/W\) starts one has \(\sum_{i=j+1}^{j+H}|a_i-i|\le W/32\). This follows by counting each summand at most \(H\) times. At such starts and \(1\le s\le H\),
+\[
+ \left|\phi((j+s)/N)-S_{j+s}/N-
+       \left(\phi(j/N)-S_j/N-sj/N\right)\right|
+ \le \frac{2H+H(H+1)/2+W/32}{N}\le\frac{W}{16N}. \tag{5}
+\]
+The last inequality holds after increasing \(C\), since \(H\le(A+1)N/W\) and \(W^3\ge C^3N^2\).
+
+Exclude starts with \(\|qj/N\|\le1/H\) for some integer \(1\le q<H/1000\), where the norm means distance to the nearest integer. For fixed \(q\), among \(N\) consecutive indices the values \(qj\bmod N\) are exactly the multiples of \(\gcd(q,N)\) in a full residue interval, each repeated \(\gcd(q,N)\) times. Thus at most \(2N/H+2q\) indices are excluded for that \(q\). The total is at most \(2N/1000+O(H^2)\). Also \(32HD/W\le32(A+1)N/C^2\). Consequently at least \(N/20\) starts survive for large fixed \(C\) and sufficiently large \(N\).
+
+For each surviving start the pigeonhole principle applied to \(0,j/N,\ldots,Hj/N\) modulo one gives a reduced fraction \(a/q\) with \(q\le H\) and \(|qj/N-a|\le1/H\). Reduction preserves that inequality. By the exclusions \(q\ge H/1000\). The points \(sa/q\) for \(1\le s\le q\) form the grid of spacing \(1/q\) modulo one, and \(sj/N\) differs from \(sa/q\) by at most \(1/H\). Hence some \(1\le s\le H\) has
+\[
+ \left\|\phi(j/N)-S_j/N-sj/N-y\right\|
+ \le 1/(2q)+1/H\le501/H .
+\]
+By (5), \(z_{j+s}\) lies within \(W/(8N)\) of \(y\) on the circle, since \(501/A+1/16<1/8\). The same bound holds in ordinary distance because the center \(y\) is at least \((W-1)/(2N)\) away from the nearest boundary.
+
+Each terminal time \(j+s\) serves at most \(H\) starts. There are at least \(N/(20H)\ge W/(20(A+1))\) such times. Remove the \(O(D/W)\) exceptions in (4). By taking \(C\) larger if necessary, at least \(cW\) remain. For each, (3) and (4) give an integer \(d=Y-S_{j+s}\) within \(W/4\) of the center of \(I\), using the construction at index \(j+s\). Thus \(d\in I\) and \(d\le N<a_{j+s+1}\). This proves (1).
+
+\subhead{Proof of (2)}
+
+First \(z_j\) is uniformly distributed over \(j\in[N,2N)\) along the given scales. Write \(f_j=\phi(j/N)-S_j/N\). Fix a nonzero integer \(k\) and a positive integer \(H\). Average \(\exp(2\pi i k f_j)\) over shifts \(1\le s\le H\), losing \(O(H/N)\) from the endpoints. For fixed \(H\), replacing \(f_{j+s}\) by \(f_j-sj/N\) costs \(o(1)\) in the normalized exponential sum. Indeed, except for \(O(H)\) indices crossing the cut \(\sqrt2\) or the endpoint 2, the average absolute error is \(O(H^2/N+HD/N^2)\), from the same identity as (5). Use the Lipschitz bound for this fixed exponential. Cauchy--Schwarz gives an upper bound for the absolute normalized sum of
+\[
+ o(1)+\left(\frac1N\sum_{j=N}^{2N-1}
+ \left|\frac1H\sum_{s=1}^H\exp(-2\pi i k s j/N)\right|^2\right)^{1/2}
+ =o(1)+1/\sqrt H .
+\]
+The equality uses complete residues and \(N>|k|H\). Taking first \(N\to\infty\), then \(H\to\infty\), proves the assertion by the elementary exponential-sum criterion for uniform distribution.
+
+It remains to realize (3) for almost all times. Fix a small \(\delta>0\) and remove the \(\delta\)-neighborhoods of \(1,\sqrt2,2\) in \(x\). On the remaining compact intervals, \(x^2/2\) stays a positive distance from \(1/2,1,2\), and \(x-x^2/2\) is bounded below by a positive constant depending on \(\delta\). Set \(T=\sqrt{D+N}=o(N)\). As above, exclude \(O(D/T)=o(N)\) terminal indices with a displacement exceeding \(T\) at \(j\) or \(j+1\). The \(h_j\) are strictly increasing on the retained set. Each \(h_j+e_j\) is at distance \(\gg_\delta N\) from \(2N\), so the number of desired labels absent at time \(2N\) is \(O_\delta(D/N)=o(N)\). The number with a displacement above \(T\) at their position or the next position is \(O(D/T)=o(N)\). Each bad label costs at most two indices. Every remaining label is at a position \(i\) satisfying \(i+1\le j\), because \(i/N=x^2/2+o(1)\) uniformly.
+
+The following term belongs to the same binary layer as the label. Thus \(b=a_{i+1}\) for \(x<\sqrt2\) and \(b=\lfloor a_{i+1}/2\rfloor\) otherwise, giving \(b/N=\phi(x)+o(1)\) uniformly. Also \(a_{j+1}>N\). By uniform distribution the \(o(1)\) error near 0 or 1 loses only \(o(N)\) indices overall. The rule in (3) depends only on the actual terms and \(j\), so the successful set does not depend on the auxiliary \(\delta\). Letting \(\delta\downarrow0\) proves the claim for the one family of witnesses.
+
+\clearpage
+\topic{Delayed}{An obstruction for the relaxed rule}
+
+\subhead{What goes wrong without a successful choice}
+
+Use \(T_j,S_j\) for the binary tape and sum of a list of distinct positive integers. Test \(v>0\) by asking whether \(\operatorname{bin}(S_j+v)\) occurs in \(T_j\operatorname{bin}(v)\). For convenience the test at \(v=0\) just asks whether \(\operatorname{bin}(S_j)\) occurs in \(T_j\).
+
+\textbf{Theorem.} Given any positive \(m\) and any finite prefix of distinct positive integers omitting \(m\), there is a continuation with all the following properties.
+
+\par\needspace{4\baselineskip}\key{1.}\quad Exactly \(m\) is missing from the infinite sequence. For every sufficiently large \(j\), all labels in \([1,j-12\sqrt j]\) except \(m\) have already appeared.
+\par\needspace{4\baselineskip}\key{2.}\quad \(|a_j-j|=O(\sqrt j)\), and both \(\sum_{i\le j}|a_i-i|\) and \(\sum_{i<j}|a_{i+1}-a_i|\) have order \(j^{3/2}\). At least a fixed positive fraction of adjacent differences on large dyadic intervals have magnitude at least a fixed multiple of the square root of the index.
+\par\needspace{4\baselineskip}\key{3.}\quad For all sufficiently large \(j\), the test fails simultaneously for every \(0\le v\le j^{1/5}/2\), even without requiring freshness. In particular \(m\) eventually fails every test, including every possible use of its own appended digits.
+\par\needspace{4\baselineskip}\key{4.}\quad For every sufficiently large \(j\), every fresh positive \(v\le j-12\sqrt j\) fails the test. This gives all greedy comparisons up to that threshold, including all fixed positive comparisons eventually.
+
+Consequently the hypotheses and positive witness counts in \nav{PositiveWindows}{Section~5} hold, and on any fixed fractional range \(1\le d\le(1-\epsilon)j\) those positive witnesses are for labels already used, for large \(j\). The sequence meets the order of the variation and displacement lower bounds from \nav{Variation}{Section~4}, has \(S_j\sim j^2/2\), and contains every binary word. For the last fact, prepend a 1 to the desired word and append arbitrary sufficiently long trailing digits to form a positive label different from \(m\).
+
+The counterexample fails the actual selection rule in an essential way. The test at \(v=0\) fails eventually, whereas the true sequence must have every current sum visible. It need not satisfy the remaining comparisons immediately below the chosen term either. One cannot transfer this failure of coverage to the actual sequence. It shows that even an arbitrary fixed true prefix together with all the stated quantitative conditions and the bounded comparisons cannot imply a timed fixed-offset hit on its own.
+
+\subhead{A short-interval bound for old words}
+
+This part applies also to the actual tape whenever the size bound holds. Suppose the terms of any binary tape are distinct positive integers at most \(2n\), for large \(n\). In an interval of \(W\) consecutive integers of size at least \(n^2/4\), with \(1\le W\le n\), at most
+\[
+ O(\sqrt W\log n+\log^2 n)
+ \tag{1}
+\]
+distinct integers occur as binary factors. Here the size requirement is on the integers in the interval. No regularity of the order, no alignment of the starting bit, and no lower bound on the individual terms are needed.
+
+There are at most two word lengths \(r\) in the interval. Fix one and put \(u=\lceil\log_2\sqrt W\rceil\). Within an occurrence take the cut before its last \(u\) bits, then move the cut left to the nearest term boundary, leaving it unchanged if already at a boundary. If the suffix after this cut has \(s\) bits, then
+\[
+ u\le s\le u+\lfloor\log_2(2n)\rfloor+1<r
+\]
+for large \(n\). The last inequality holds since \(r>2\log_2 n-2\), while \(u\le(\log_2 n)/2+1\). Thus the cut is strictly after the beginning of the occurrence and there is a term \(b\) ending at the cut.
+
+For fixed \(s\), at most \(2+W/2^s\) values of the prefix \(R=\lfloor Y/2^s\rfloor\) are possible as \(Y\) ranges over the interval. If the entire term \(b\) is included in the prefix, each possible length of \(b\) determines its value and hence its index, giving \(O(\log n)\) choices. If the term is only partially included, then \(b\equiv R\bmod 2^{r-s}\). This gives at most \(1+2n/2^{r-s}\le1+8\cdot 2^s/n\) choices. The index of \(b\), \(r\), and \(s\) fix the entire occurrence. Sum
+\[
+ O\left(\sum_s (2+W/2^s)(\log n+2^s/n)\right)
+\]
+over the stated range. The geometric sums and \(W\le n\) prove (1).
+
+\subhead{Two choices at a time}
+
+Start by extending the prescribed prefix with the least unused positive label other than \(m\) until just before a sufficiently large index \(n_0\). The bridge can be made as long as desired. For large bridge indices its terms are \(i+1\), and at its end every positive integer through \(n_0-1\) other than \(m\) has occurred. It suffices that every term so far is at most \(n_0-1+\lceil\sqrt{n_0-1}\rceil\).
+
+Work in pairs starting at \(n=n_0,n_0+2,\ldots\). Before each pair let \(d,d'\) be the two least positive unused labels other than \(m\), in increasing order. Put \(a_n=t\) and \(a_{n+1}=d\), where \(t\) is chosen freely among unused labels through \(n+\lceil\sqrt n\rceil\), excluding \(m,d,d'\), subject to constraints below. At least \(\lceil\sqrt n\rceil-2\) choices exist before those constraints. Indeed only \(n-1\) labels have been used. Also \(d\le n+1\) and \(d'\le n+2\). By reserving \(d'\) we know that it will be the next pair's least unused label other than \(m\), independently of \(t\).
+
+At a pair start \(n\) all earlier labels are at most \(n-1+\lceil\sqrt{n-1}\rceil\), by induction. In fact
+\[
+ d\ge n-2\lceil3\sqrt n\rceil .
+ \tag{2}
+\]
+If \(n'=n-2\lceil3\sqrt n\rceil\ge n_0\), then at the start of the pair at \(n'\) at most \(\lceil\sqrt{n'-1}\rceil\) positive labels through \(n'-1\) were missing, by the upper bound on earlier labels. Each intervening pair removes at least one of those holes other than \(m\) while any remain. This proves (2). For \(n'<n_0\) the bridge gives the assertion directly.
+
+Thus all free choices lie in one interval of \(O(\sqrt n)\) consecutive integers, and \(t,d\in[n/2,2n]\) for large \(n\). The first two conclusions of the theorem now follow provided we discard the at most \(\sqrt n/8+1\) free choices with \(|t-d|<\sqrt n/16\). Indeed (2) gives coverage through the indicated threshold at both indices. Each pair contributes at least \(|t-d|-1\) to total displacement and at least \(|t-d|\) to total variation, while individual displacements are \(O(\sqrt n)\).
+
+\subhead{Avoiding all short tested offsets}
+
+Write \(K_n=\lfloor n^{1/5}\rfloor\), let \(P_n\) be the largest power of two at most \(n/2\), and use the empty word for \(\operatorname{bin}(0)\). For each \(0\le v\le K_n\) we want the following two exclusions for the pair. In each row the tested integer is \(Q+t\) and the tested tape is \(T_{n-1}\operatorname{bin}(t)F\).
+\[
+\begin{array}{c|c|c}
+ &Q&F\\ \hline
+ j=n&S_{n-1}+v&\operatorname{bin}(v)\\
+ j=n+1&S_{n-1}+d+v&\operatorname{bin}(d)\operatorname{bin}(v)
+\end{array}
+\]
+The value of \(Q\) and the string \(F\) in each row are known before choosing \(t\).
+
+At each pair after the first maintain the invariant that none of these \(Q\)'s is divisible by \(P_n\). To maintain it for the next pair, exclude the values of \(t\) such that
+\[
+ S_{n-1}+t+d+e+v\equiv0\pmod{P_{n+2}},
+ \qquad e\in\{0,d'\},\quad 0\le v\le K_{n+2}.
+\]
+Each congruence rules out at most one free choice for large \(n\) since \(P_{n+2}>(n+2)/4\). This costs \(O(n^{1/5})\) choices. At the very first pair impose only the separation from \(d\) and this next-pair invariant. All statements about test failure are eventual.
+
+Now fix one row for the current pair after the first. The old terms are at most \(2n\), \(Q\ge n(n-1)/2\), and \(Q+t\) is at least \(n^2/4\) for large \(n\). Count three possible ways that a match could end.
+
+\par\needspace{4\baselineskip}\key{1.}\quad \textbf{In the old tape.} The possible \(Q+t\) form a subset of an interval of \(O(\sqrt n)\) consecutive integers. Bound (1) excludes \(O(n^{1/4}\log n+\log^2n)\) choices.
+\par\needspace{4\baselineskip}\key{2.}\quad \textbf{In the free term.} A match ends at some prefix of \(q\ge1\) bits of \(t\). Because \(Q+t>t\), it must start in the old tape. The \nav{Appended}{Section~2} here uses the positive number \(Q\) in place of \(S_n\), with \(t\le Q+1\). Its proof uses only the digit relation and the range, so does not require \(Q\) to equal the sum of the old terms. Explicitly \(Q+t=2^q U+p_q(t)\), where \(U\) is a positive suffix value of \(T_{n-1}\). There is at most one such \(U\) per \(q\) since \(Q\le2^q U\le2Q\). The full-layer possibility \(q=\ell(t)\) would require \(2^q\mid Q\), contradicting the invariant because \(t\ge n/2\) and \(P_n\mid 2^{\ell(t)}\). The other possibilities exclude at most two \(t\)'s per \(q\), for \(O(\log n)\) in all.
+\par\needspace{4\baselineskip}\key{3.}\quad \textbf{In the final fixed string.} Let \(q\ge1\) be the number of bits used from \(F\), and \(p\) their prefix value. The word length \(r=\ell(Q+t)\) exceeds \(|F|\), since \(|F|\le(6/5)\log_2 n+O(1)\). Immediately before the final \(q\) bits of the match come at least \(u=\min\{\ell(t),r-q\}\) bits from the end of \(t\). Comparing these bits yields
+\[
+ (2^q-1)t\equiv Q-p\pmod{2^{q+u}}.
+\]
+The coefficient is odd and \(2^{q+u}=\min(2^{q+\ell(t)},2^r)>n/2\). At fixed \(q,\ell(t),r\) this excludes at most one \(t\) in the free interval. Both lengths have boundedly many possibilities and \(q=O(\log n)\), giving another \(O(\log n)\) exclusions.
+
+Summing over the two rows and all \(K_n+1\) offsets costs \(O(n^{9/20}\log n+n^{1/5}\log^2 n)=o(\sqrt n)\). The separation and next-pair exclusions still leave a free choice for all sufficiently large \(n\). All constants in the construction are uniform once the bridge is long enough. This proves the eventual simultaneous test failures, since \(K_n\ge (n+1)^{1/5}/2\) eventually. When \(j\) is sufficiently large the only fresh label through \(j-12\sqrt j\) is \(m\), and the test fails for it. This proves the last assertion.
+
+\subhead{Exact boundary}
+
+On the true trajectory a fixed least omission would eventually be fresh and smaller than every actual new label. The proof above shows that this situation is possible for a near permutation with all the stated coarse counts if the requirement of a successful chosen term is dropped. A proof of coverage needs an additional mechanism, such as a use of visibility of the \emph{actual} sums beyond the growth and variation consequences proved so far.
+
+\clearpage
+\topic{computations}{What the finite checks show}
+The script \texttt{verify.py} starts from the empty sequence twice. One
+construction maintains a suffix automaton for the old tape and tests the
+candidate prefixes arithmetically. The other indexes old substrings by length
+and searches for a literal word at the new boundary. Each construction inspects
+fresh candidates in increasing order. The one-bit estimate in Section~1
+bounds the search, including the direct initial steps.
+
+Both constructions recovered the same first \(10{,}000\) choices, testing
+\(3{,}120{,}680\) candidates each. Their two-column output has the same
+SHA-256 digest as Shannon's table. The largest term is \(14{,}322\), the
+sum is \(50{,}498{,}950\) and the tape has \(123{,}639\) bits. The least
+positive integer still missing at this cutoff is \(7{,}026\).
+
+\subhead{Only eleven accepted terms needed appended digits}
+The pairs below are the index and the accepted value. At every other index
+through \(10{,}000\), at least one occurrence was already present in the old tape.
+\[
+\begin{gathered}
+(1,1),\ (2,2),\ (5,11),\ (30,28),\ (111,123),\ (389,419),\\
+(417,394),\ (483,411),\ (1068,1241),\ (1850,1679),\ (8103,8623).
+\end{gathered}
+\]
+The suffix criterion was also compared against a literal ending position on
+\(8{,}800\) short lists of distinct labels from 1 to 8 and on all \(10{,}000\)
+computed prefixes with selected test values. All \(3{,}095{,}634\) comparisons
+of a candidate and an appended length agreed.
+
+\subhead{A count of times can overstate a count of labels}
+For each scale, apply the single rule of Section~5 to \(N\le j<2N\).
+The last column measures the longest interval of integers in \([1,N]\)
+missed by this rule. A label missed this way may occur elsewhere.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\key{Scale \(N\)} & \key{Times} & \key{Labels} & \key{Max.\ frequency} & \key{Longest gap}\\
+\midrule
+64 & 38 & 29 & 3 & 6\\
+\rowcolor{pale}128 & 91 & 64 & 4 & 7\\
+256 & 175 & 127 & 4 & 9\\
+\rowcolor{pale}512 & 366 & 271 & 4 & 6\\
+1024 & 754 & 537 & 4 & 7\\
+\rowcolor{pale}2048 & 1511 & 1072 & 6 & 15\\
+4096 & 3129 & 2202 & 6 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+At \(N=4096\), the \(3129\) qualifying times gave \(2202\) distinct
+offsets. Each was already a used term. These data illustrate the choice
+rule. They do not establish that \(D_{2N}=o(N^2)\), and no asymptotic
+constant in Section~5 is fitted to these samples.
+
+\clearpage
+\topic{sources}{Scope, sources and credits}
+\subhead{The remaining question}
+The process produces an injection on positive indices. If some \(m\) is the
+least permanently absent integer, then all smaller positive integers have
+appeared by a finite time. A single later occurrence of
+\(\operatorname{bin}(S_n+m)\) in the tested tape would force the choice
+of \(m\). The existing reduction in [3] expresses the needed recurrence
+as an infinite set of qualifying times for every putatively absent \(m\).
+
+The absence of a binary word would exclude infinitely many labels. In the
+other direction, the eventual appearance of every fixed word would still
+leave a timing problem. The word representing \(S_n+m\) changes with \(n\).
+A count of positive offsets in a window does not decide whether this precise
+one is available at the time it is needed.
+
+The construction in Section~6 isolates another distinction. The small
+fresh labels all fail their eventual comparisons, yet the chosen values
+themselves eventually fail too. That sequence is outside the original
+rule. It is an obstruction to using only the stated aggregate properties,
+and leaves Shannon's conjecture open.
+
+\subhead{References}
+\refitem{1}{Scott R. Shannon, \href{https://oeis.org/A364201}{OEIS A364201}
+(2023) and \href{https://oeis.org/A364201/b364201.txt}{table of terms 1 to
+10,000}. The computations here reconstruct the terms from the rule.}
+\refitem{2}{Sudharsan Rajendiran, \href{https://github.com/lefttosolve2/open-math-agents/blob/ca12d2b1b52d5339849d5ca148bcacae6422e6a6/statements/oeis-a364201.lean}{registered statement} in the Left to Solve repository.
+The empty list is stage zero and the conjecture concerns indices at least one.}
+\refitem{3}{RoaringRagnar, \href{https://github.com/lefttosolve2/open-math-agents/blob/ca12d2b1b52d5339849d5ca148bcacae6422e6a6/reductions/oeis-a364201.R1.lean}{the first reduction}. See
+\href{https://github.com/lefttosolve2/open-math-agents/pull/143432}{PR 143432}
+for the distinction between availability and coverage.}
+\refitem{4}{sonyafarmer54-art, \href{https://github.com/lefttosolve2/open-math-agents/blob/ca12d2b1b52d5339849d5ca148bcacae6422e6a6/proofs/oeis-a364201.R1.H1.lean}{availability of a fresh positive candidate}.
+See \href{https://github.com/lefttosolve2/open-math-agents/pull/330243}{PR 330243}.}
+\refitem{5}{billylubanski, \href{https://lefttosolve.com/api/desk/board?problem=oeis-a364201.R1.H2}{discussion of H2}, especially notes 2418811 and 2418837 on
+crossing and the one-bit estimate. The same discussion includes the earlier
+dyadic and subexponential bounds. See also HyperRamzey's note 1157992 on the
+equivalent form of the question.}
+
+\subhead{Production and verification}
+The arguments in this note were developed in OpenAI Codex using GPT-6.3
+Astra. Separate solver helpers contributed the suffix classification and the
+initial displacement obstruction. The principal solver extended these
+arguments. The coordinator prepared the edition and independent finite
+checks. Additional model-based review is internal. The repository owner
+authorized publication and is not credited with mathematical work.
+
+The cited Lean files specify the question and earlier results. The new
+arguments are written mathematics. No priority or external acceptance is
+claimed. The conjecture about fixed points of the sequence is outside this
+note.
+\end{document}
