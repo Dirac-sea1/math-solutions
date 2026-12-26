@@ -1,0 +1,810 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage[left=26mm,right=26mm,top=28mm,bottom=24mm,headheight=25pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage{xcolor,booktabs,array,fancyhdr,titlesec,enumitem}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{172E3E}
+\definecolor{sea}{HTML}{006962}
+\definecolor{quiet}{HTML}{526877}
+\definecolor{fine}{HTML}{BDCECE}
+\definecolor{accent}{HTML}{A14624}
+\hypersetup{pdftitle={How often can a shifted Stern determinant vanish?},pdfauthor={OpenAI Codex},pdfsubject={Counting zeros of shifted Stern Hankel determinants},colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,bookmarksnumbered=true}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\bfseries HAN 5.1}
+\fancyhead[R]{\sffamily\small\color{quiet}Counting possible zeros}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}OpenAI Codex\quad\textperiodcentered\quad Counting supplement\quad\textperiodcentered\quad December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{fine}\leaders\hrule height .45pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\sffamily\large\color{sea}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{9pt}
+
+\newcommand{\lead}[1]{\par\smallskip\noindent{\bfseries\color{sea}#1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\pg}[1]{\hyperref[#1]{p.\,\pageref*{#1}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\val}{\nu_2}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\one}[1]{[\,#1\,]}
+\newcommand{\reason}[1]{\par\medskip\noindent{\sffamily\footnotesize\color{quiet}#1}\par}
+\newcommand{\fresh}[2]{\clearpage\section{#1}\label{#2}}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\fn}[1]{\texttt{\small #1}}
+\newcommand{\tabhead}{\sffamily\small\bfseries\color{sea}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\reglink}{https://lefttosolve.com/p/stern-shifted-hankel-determinants-nonvanishing}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.1pt plus 1pt minus 1pt}
+\setlist[itemize]{leftmargin=1.45em,itemsep=3pt,topsep=2pt}
+\setlength{\emergencystretch}{1.1em}
+\linespread{1.17}
+\raggedbottom
+\newcommand{\parenturl}{https://github.com/Dirac-sea1/math-solutions/tree/cd7f21d94d75092239cbb09129a13d6f0a20301b/Han51}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{8pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\pdfbookmark[1]{Bound and scope}{start}
+{\sffamily\small\bfseries\color{accent}NUMBER THEORY\quad / \quad COUNTING SUPPLEMENT}\par
+\vspace{5pt}
+{\fontsize{26}{30}\selectfont\bfseries How often can a shifted Stern\\[2pt]determinant vanish?\par}
+\vspace{4pt}
+{\large\sffamily\color{sea}A bound from matched binary words and Boolean fibers\par}
+\vspace{8pt}
+
+Stern's sequence starts with \(s(0)=0,\ s(1)=1\) and satisfies
+\(s(2i)=s(i)\), \(s(2i+1)=s(i)+s(i+1)\) for \(i\ge1\). Consider
+\[
+ H_n=\det(s(i+j))_{0\le i,j<n},\qquad
+ D_n=\det(s(i+j+1))_{0\le i,j<n}.
+\]
+Han's \href{https://arxiv.org/abs/2612.26228v3}{Conjecture 5.1} asks whether \(D_4=0\) is the only zero at positive order. We bound the size of the exceptional set. The bound permits further isolated zeros.
+
+\lead{Theorem.} Write \(\val(0)=+\infty\), let \(E(n)=\val(D_n)-(n-2)\) for \(n\ge2\), and set \(\gamma=\sqrt{7/(3\pi)}\). As \(N\to\infty\),
+\[
+ \boxed{\displaystyle
+ \#\{1\le n\le N:D_n=0\}\le(\gamma+o(1))\frac{N}{\sqrt{\log_2N}}.} \tag{1}
+\]
+More generally, uniformly for every integer \(K\ge1\),
+\[
+ \frac1N\#\{2\le n\le N:E(n)\ge K+1\}
+ \le 2^{-K-1}+\frac{\gamma+o(1)}{\sqrt{\log_2 N}} . \tag{2}
+\]
+
+\lead{What changes.} The \href{\parenturl}{earlier paper} bounded the zero count by \(O(N/\log\log N)\). Instead of changing one high binary digit at a time, we now choose many disjoint pairs of words at the same precision. After a normalization, each choice has an odd linear effect. The higher interactions are divisible enough to bound the number of choices giving one value.
+
+\lead{Reading guide.} The general bound on fibers starts on \pg{fiber}. Readers familiar with the binary transfer on \pg{denoms}--\pageref*{finite} can go directly to the word pairing on \pg{pairs}. The counting argument is on \pg{law}--\pageref*{constant}. The checks and sources are on \pg{refs}.
+
+\reason{OpenAI Codex \quad / \quad Partial result on Conjecture 5.1. The proof uses exact finite computations. The order four is included in the count.}
+
+\fresh{A sharp bound on Boolean fibers}{fiber}
+For \(S\subseteq[m]=\{1,\ldots,m\}\) write \(x_S=\prod_{i\in S}x_i\).
+Every function \(f:\{0,1\}^m\to\Z_2\) has a unique expansion
+\(f=\sum_S c_Sx_S\) by inclusion--exclusion. Here \(\Z_2\) denotes the
+2-adic integers. Assume that
+\[
+ c_{\{i\}}\text{ is odd for each }i,\qquad
+ 2^{\val(c_S)}>|S|\quad\text{when }|S|\ge2.                   \tag{3}
+\]
+
+\lead{Fiber lemma.}
+Let \(q\) be a power of two, including 1, and put \(L=\lfloor m/2\rfloor\).
+For any \(\alpha\in\Z_2\),
+\[
+ \boxed{\displaystyle
+ \#\{x:f(x)\equiv\alpha\pmod q\}
+ \le\sum_{\substack{0\le r\le m\\r\equiv L\bmod q}}\binom mr .}       \tag{4}
+\]
+The sum \(f(x)=\sum_i x_i\) attains equality for \(\alpha=L\).
+Taking \(q>m\) bounds every exact fiber by \(\binom mL\).
+
+\lead{Why interactions matter.}
+Replacing the strict inequality in (3) by a weak one would allow
+the three-bit parity function
+\[
+       x_1+x_2+x_3-2(x_1x_2+x_1x_3+x_2x_3)+4x_1x_2x_3 .
+\]
+It takes the value zero on the empty set and the three sets of size
+two. These four inputs violate the exact bound \(\binom31=3\).
+The quadratic coefficients are divisible by two but not by four.
+
+\lead{Leading terms.}
+Work in the algebra of Boolean functions over \(\F_2\), so \(x_i^2=x_i\).
+For a 2-adic integer \(u\), define \((1+t)^u\) by multiplying
+\(1+t^{2^j}\) over its set bits \(j\). Truncation to degrees below
+\(2^k\) uses only \(u\bmod2^k\) and respects addition of exponents.
+The first nonconstant term for \(u\ne0\) has degree \(2^{\val(u)}\).
+Pointwise in the Boolean algebra,
+\[
+ (1+t)^{f-\alpha}=(1+t)^{c_\varnothing-\alpha}
+   \prod_{S\ne\varnothing}\left(1+x_S\big((1+t)^{c_S}-1\big)\right).
+\]
+Thus the coefficient of \(t^d\) has Boolean degree at most \(d\).
+Its top part is \(e_d=\sum_{|S|=d}x_S\), coming only from distinct
+singleton terms. On the fiber the exponent is a multiple of \(q\).
+Thus for \(0<d<q\) that coefficient vanishes there. This gives a family
+of polynomial identities with prescribed highest-degree terms, even
+when we know nothing else about the coefficients of \(f\).
+
+\fresh{A basis indexed by subsets}{subset}
+Filter the algebra of functions on the fiber by the degree of a polynomial
+representative. Every such function has a representative since point
+indicators do. The associated graded algebra is a quotient of
+\[
+  \mathcal A=\F_2[x_1,\ldots,x_m]/(x_1^2,\ldots,x_m^2).
+\]
+Indeed in the graded algebra the degree-two part of \(x_i^2-x_i\)
+vanishes. The dimension of the graded algebra equals the size of the
+fiber by summing the increments of the filtration. By \pg{fiber} the
+kernel contains \(e_d\) for every power of two \(d<q\). It suffices to
+bound the dimension after imposing just those relations.
+
+\lead{Subset layers.}
+Call \(T=\{t_1<\cdots<t_j\}\) admissible if \(t_i\ge2i\) for every \(i\).
+Subsets of admissible sets are admissible. For \(0\le r\le m\) a basis of
+the homogeneous part \(\mathcal A_r\) is given by
+\[
+ v(T,r)=\sum_{\substack{|R|=r\\T\subseteq R}}x_R,\qquad
+ T\text{ admissible},\quad |T|\le\min(r,m-r).
+\]
+This is the Bier basis in the lower layers. We give the argument over
+\(\F_2\) for both halves. See the attribution on \pg{refs}.
+
+For \(1\le r\le m/2\), use induction on \(m\), degree zero being
+immediate. Split rows \(R\) and columns \(T\) according as they contain
+\(m\) or not. Columns containing \(m\) vanish on rows omitting it.
+The diagonal blocks are the bases of degrees \(r\) and \(r-1\) on
+\(m-1\) points. When \(m=2r\), every admissible \(r\)-set contains
+\(m\), giving exactly the smaller column-size bound in the first block.
+For the other block adjoining \(m\) preserves admissibility since
+\(2r\le m\).
+
+For \(r>m/2\) take complements of the rows. The column for \(T\)
+becomes \(\sum_{U\subseteq T}(-1)^{|U|}v(U,m-r)\) by inclusion--exclusion.
+This is a triangular change of basis with diagonal 1 in \(\F_2\).
+
+Subtracting consecutive lower-layer dimensions now shows that the number
+of admissible sets of size \(j\le L\) is
+\[
+              a_j=\binom mj-\binom m{j-1},\qquad \binom m{-1}=0.
+\]
+
+\fresh{Counting the surviving basis vectors}{dimensions}
+Let \(I\) be the ideal generated by \(e_d\) for \(d=1,2,4,\ldots<q\).
+Keep \(L=\lfloor m/2\rfloor\) and let \(U=m-L\).
+
+\lead{Lower layers.}
+If \(r\le L\) and \(j=|T|\le r-d\), multiplication gives
+\[
+                 e_d v(T,r-d)=\binom{r-j}{d}v(T,r).
+\]
+For a fixed output set one chooses \(d\) new elements outside \(T\).
+When \(q\nmid r-j\), take \(d<q\) to be a set bit of \(r-j\), viewed
+as a power of two. The binomial coefficient is odd by the binary product
+on \pg{fiber}. The quotient dimension in this layer is at most
+\(\sum_{j\le r,\;r-j\equiv0\bmod q}a_j\).
+
+\lead{Upper layers.}
+If \(r>L\), put \(b=m-r<r\). Taking the coefficient of \(x_{[m]}\)
+in a product pairs \(\mathcal A_r\) perfectly with \(\mathcal A_b\).
+The annihilator of \(I_r\) in \(\mathcal A_b\) is the common kernel of
+multiplication by the indicated \(e_d\), since \(I_r=\sum_d e_d\mathcal
+A_{r-d}\) with negative layers zero.
+
+Process \(d\) in increasing order. Before the step \(d\), surviving
+columns have \(b-j\equiv d-1\bmod d\), vacuous at \(d=1\). Thus
+\[
+                       j\le b-d+1\le m-b-d .
+\]
+If no such \(j\) exists the kernel is zero. Otherwise the images in
+degree \(b+d\) are multiples of distinct basis vectors, even across the
+middle. Their multipliers \(\binom{b+d-j}{d}\) are odd precisely when
+the bit \(d\) of \(b-j\) is zero. The survivors satisfy
+\(b-j\equiv2d-1\bmod 2d\). The final dimension is
+\(\sum_{j\le b,\;b-j\equiv q-1\bmod q}a_j\).
+
+\lead{Summation.}
+For fixed \(j\), the total multiplicity in these bounds is
+\[
+ 1+\left\lfloor\frac{L-j}{q}\right\rfloor+
+ \left\lfloor\frac{U-j}{q}\right\rfloor .
+\]
+This counts \(r\in[j,m-j]\) congruent to \(L\bmod q\). Summing first
+over such \(r\) and using \(\sum_{j\le\min(r,m-r)}a_j=\binom mr\)
+proves (4), also for \(q=1\) and \(m=0\).
+
+\lead{A numerical example.}
+For \(m=8,\ q=4\), the contributing indices are \(0,4,8\), so at
+most \(1+70+1=72\) inputs share a residue. At most 70 share an exact
+value. The ordinary sum of eight bits realizes both bounds, using the
+residue of 4 in the first case and the value 4 in the second.
+
+\fresh{The rational functions behind the valuation law}{denoms}
+We derive the transfer used in the \href{\parenturl}{earlier paper}. Define the linear functional
+\(L(x^i)=s(i)\). The letter \(L\) here replaces the integer used in
+the proof of the fiber lemma.
+
+We use Han's unshifted theorem and the shifted valuation he cites
+in \href{https://arxiv.org/abs/2612.26228v3}{Section 5.1}. With brackets denoting indicators they give
+\[
+ \val(H_n)=n-2+\one{n\equiv1\bmod4}\quad(n\ge2),\qquad
+ \val(D_n)=n-2\quad(n\equiv2,3\bmod4).
+ \tag{5}
+\]
+Over \(\Q\), let \(Q_n\) be the monic polynomial of degree \(n\ge2\)
+satisfying \(L(x^iQ_n)=0\) for \(0\le i<n\). It exists uniquely since
+\(H_n\ne0\). Cramer's rule and a change of basis give
+\[
+ q_n=Q_n(0)=(-1)^nD_n/H_n,\qquad
+ h_n=L(Q_n^2)=H_{n+1}/H_n.
+\]
+The norm formula follows by replacing the last monomial by \(Q_n\)
+in the Gram matrix. For \(n\ge3\) the three-term relation is
+\[
+ Q_{n+1}=(x-a_n)Q_n-b_nQ_{n-1},\qquad b_n=h_n/h_{n-1}.
+\]
+Indeed \(xQ_n-Q_{n+1}\) is orthogonal through degree \(n-2\).
+The space of such polynomials of degree at most \(n\) has dimension two.
+Pairing with \(Q_{n-1}\) gives the indicated coefficient. Consecutive
+polynomials are coprime since \(b_n\ne0\) and
+\(Q_2=x^2-x-1,\ Q_3=x^3-2x+1\) are coprime.
+
+\lead{The transfer.}
+Define \(R_n=b_nQ_{n-1}/Q_n\) for \(n\ge3\), and
+\(R_2=2/(1+x-x^2)\) separately. With \(W(x)=1+x+x^2\), write
+\(R_n\bmod W=U+Vx\) and put
+\[
+ X=\frac{R_n(x^2)+V(1+x)-U}{W(x)} .
+\]
+In this part \(X\) denotes the displayed rational function. We claim
+\[
+ \boxed{\displaystyle R_{2n}=(1-V)\frac{X}{1-X},
+ \qquad R_{2n-1}=x+\frac UV-\frac VX.}
+ \tag{6}
+\]
+These identities hold in \(\Q(x)\). At \(x=0\) we evaluate fractions
+projectively, allowing a pole. At a root of \(W\) we cancel first or
+use the regular expansion constructed on \pg{series}.
+
+\reason{The derivation uses the parity decomposition recorded by Harry-Jing and IvanTrendafilov in the public discussion of the problem. The following page gives the algebra including the initial case.}
+
+
+\fresh{Proof of the two branches}{split}
+Put \(B(x)=1-x+x^2\), so \(W(x^2)=W(x)B(x)\).
+The Stern identities give \(L(B f(x^2))=0\) and
+\(L(B^2 f(x^2))=-L(W f)\). The basis
+\[
+ x^{2i}\ (0\le i<n),\qquad Bx^{2j}\ (0\le j<n-1)
+\]
+spans the polynomials through degree \(2n-2\) since the odd coefficients
+of the second group are independent. Its Gram matrix splits into the
+order-\(n\) matrix for \(L\) and the negative order-\((n-1)\) matrix
+for \(L(W\cdot)\). Both are nonsingular by (5).
+
+Thus \(W\) cannot divide \(Q_n\), since \(Q_n/W\) would be a nonzero
+kernel vector of the second block. As \(W\) is irreducible over \(\Q\),
+we can write \(Q_{n-1}/Q_n\bmod W=p+tx\) for \(n\ge3\). If \(t=0\),
+the same contradiction results from \((Q_{n-1}-pQ_n)/W\). In particular
+\(V=b_nt\ne0\). Form the monic degree-\((n-1)\) polynomial
+\[
+ P(y)=\frac{(y+p/t)Q_n(y)-Q_{n-1}(y)/t}{W(y)}.
+\]
+It is orthogonal through degree \(n-2\) for \(L(W\cdot)\), with squared
+norm \(h_n-h_{n-1}/t\) by pairing its numerator with \(y^{n-1}\).
+In the split basis the leading even powers cancel, giving
+\[
+ Q_{2n-1}=Q_n(x^2)-B(x)P(x^2)=Q_n(x^2)X/V,\qquad h_{2n-1}=h_n/V .
+\]
+This polynomial is monic and orthogonal to the entire basis. Subtracting
+the component along it from \(Q_n(x^2)\) gives
+\[
+ Q_{2n}=Q_n(x^2)-VQ_{2n-1}=Q_n(x^2)(1-X),\qquad
+ h_{2n}=(1-V)h_n.
+\]
+Thus \(V\ne1\). The norm ratio proves the even branch of (6).
+The next-to-leading coefficients of \(Q_{2n-1}\) and \(Q_{2n}\) are
+\(-U/V\) and \(-V\), respectively. Hence \(a_{2n-1}=V-U/V\).
+Substitution in the three-term relation proves the odd branch.
+At \(n=2\) direct substitution uses \(U=0,V=-1\),
+\(Q_4=x^4+x^3-x^2-2x\) and \(h_2=-2,h_3=2,h_4=-4\).
+
+Writing \(r=n\bmod4\), the norm formulas and (5) give
+\[
+\begin{array}{c|cccc}
+ r&0&1&2&3\\ \hline
+ \val(V)&1&0&0&1\\
+ \val(1-V)&0&1&1&0
+\end{array}
+\qquad
+ V=\epsilon+2v,\quad
+ \epsilon=\one{r\in\{1,2\}},\quad v\in\Z_2^\times.
+\]
+
+
+\fresh{The integral power series}{series}
+Work in the ring \(\Q_2[[u]][x]/(x^2+x+1-2u)\). Every element has a
+unique expression \(f(u)+xg(u)\). An integral series is a unit if its
+constant pair is nonzero modulo 2, since \(x^2+x+1\) is irreducible
+over \(\F_2\). In particular \(x^2=2u-1-x\) in all coefficient calculations.
+
+Put \(\rho=2^{\one{r<2}}\) and \(\tau=\one{r\ge2}\). Expand
+\[
+ R_n=U+Vx+\rho u h,\qquad
+ h=a+bx+\sum_{j\ge1}(a_j+b_jx)u^j .
+\]
+We will show that \(h\) has integral coefficients, \(a\) is odd and
+\(b\equiv\tau\pmod2\). No integrality assumption on \(U\) is needed.
+Write
+\[
+ H=(u-x)h\bigl(2u(u-x),x^2\bigr).
+\]
+The substitution is valid since \(W(x^2)/2=2u(u-x)\) is divisible by
+\(u\). Then \(X=V+\rho H\). The symbol \(H\) without an index here
+denotes only this substituted series.
+
+Use \(Y=v+H\) in rows 0 and 1, \(Y=2v+H\) in rows 2 and 3. The
+even and odd output series \(\mathcal E,\mathcal O\) are
+\[
+\renewcommand{\arraystretch}{1.38}
+\begin{array}{c|cc}
+ r&\mathcal E&\mathcal O\\ \hline
+ 0 &(1-2v)Y/(1-2Y)&x-v/Y\\
+ 1 &2v+v/Y&H/(1+2Y)\\
+ 2 &v+v/Y&x-(1+2v)/(1+Y)\\
+ 3 &(1-2v)Y/(1-Y)&-v/Y
+\end{array}
+\]
+By (6), \(R_{2n}=2^{\one{r\ {\rm even}}}\mathcal E\), and \(R_{2n-1}-U/V\)
+is \(\mathcal O\) in even rows, \(x-1+2\mathcal O\) in row 1 and
+\(x+2\mathcal O\) in row 3. The child's \(h\) is obtained by dropping
+the constant pair of the output and dividing the remainder by \(u\).
+Its \(v\) follows from the coefficient of \(x\) at \(u=0\) in \(R\).
+
+For \(n=2\) one has \(R_2=(-u-x)/(1-3u+u^2)\), giving
+\(v=-1,\ a=-1,\ b=-3\). Inductively \(H\bmod2\) is \(x+u\)
+if \(r<2\), and \(1+x+ux\) otherwise. All denominators above are units.
+The outputs modulo \((2,u^2)\) are
+\[
+\begin{array}{c|cc}
+r&\mathcal E&\mathcal O\\ \hline
+0,2 &1+x+u&\one{r=2}+(1+x)u\\
+1,3 &x+(1+x)u&x+u
+\end{array}
+\]
+as required for the child type. The parity of \(v\) follows from (5).
+
+
+\fresh{A scalar that detects singularity}{scalar}
+Let \(\eta(T)\) be the coefficient of \(x\) minus the constant coefficient
+in \(T\) at \(u=0\). Write \(e=\eta(\mathcal E)\), \(c=\eta(\mathcal O)\).
+Define \(S=R_n(0)+V-U\), using the original rational function at \(x=0\),
+a different evaluation from the residue at \(u=0\). Put
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{c|cccc}
+r&0&1&2&3\\\hline
+z_n &1/S&S/(1-S)&(S-1)/2&S/2
+\end{array}
+\]
+on the projective line. In particular \(z_2=0\). Let \(z=z_n\). The scalar
+maps obtained from (6) and \pg{series} are given below. The auxiliary
+letter \(t\) is local to its row.
+\[
+\renewcommand{\arraystretch}{1.72}
+\begin{array}{c|cc}
+r &z_{2n}&z_{2n-1}\\ \hline
+0 &\dfrac{z-1}{1-2v+2e(z-1)}&c/2-vz\\[3pt]
+1 &-vz+(e-1)/2&\dfrac{tz-1-2v}{(1-t)z+1+2v}\\[3pt]
+2 &\dfrac{z}{v+2(v+e)z}&\dfrac{c-1-2v}{2}+\dfrac{(1+2v)z}{1+2z}\\[4pt]
+3 &\dfrac{(1-2v)z}{1-2z}+\dfrac{e-1}{2}&\dfrac{tz-v}{(1-t)z+v}
+\end{array}
+\]
+Here \(t=1+2c-2v\) in row 1, \(t=1+2c\) in row 3. For example,
+\(X(0)=S\) gives the even child's value of \(S\) as
+\((1-V)S/(1-S)+2^{\one{r\ {\rm even}}}e\).
+The odd child's value is \(c-V/S\) in even rows, \(2+2c-V/S\)
+in row 1 and \(1+2c-V/S\) in row 3. Substitution gives the table.
+
+Every halving is integral by the low-degree table on \pg{series}.
+After combining fractions, each map has a matrix
+\(\left(\begin{smallmatrix}A&B\\ C&D\end{smallmatrix}\right)\)
+with odd diagonal, even \(C\) and odd determinant. The determinant pairs
+in row order are \((1-2v,-v),(-v,1+2v),(v,1+2v),(1-2v,v)\).
+Consequently every map is a bijective isometry of \(\Z_2\) by subtraction
+of fractions, and all \(z_n\) are integral.
+
+\lead{Readout.} The polynomial identities on \pg{split} give
+\(z_n=q_n/(Vq_{2n-1})\) for \(r=0\), and
+\(1+z_n=q_n/q_{2n}\) for \(r=1\).
+The two child \(q\)'s in the denominators are units by (5).
+These identities still hold when \(q_n=0\). Therefore
+\[
+ E(n)=
+ \begin{cases}
+ 1+\val(z_n)&r=0,\\
+ 1+\val(1+z_n)&r=1,\\
+ 0&r=2,3 .
+ \end{cases}\tag{7}
+\]
+
+
+\fresh{Which finite calculations suffice?}{precision}
+Starting at \(n=2\), read label \(0\) for \(n\mapsto2n\) and \(1\)
+for \(n\mapsto2n-1\). These maps append the complementary digit to
+\(n-1\) in binary. For the proof of uniform distribution we keep the type
+\(r\), the even coordinate \(Z=2z\) and a base independent of \(z\),
+\[
+ G=(v,a,\ell,c_1,d_1,c_2,d_2,\ldots),\qquad
+ \ell=(b+\tau a)/2,\qquad (c_j,d_j)=2^{j-1}(a_j,b_j).
+\]
+The scaling makes the base finite at every fixed precision. In these
+coordinates the substituted series on \pg{series} is
+\[
+ (u-x)\left(a+(2\ell-\tau a)x^2+
+ 2\sum_{j\ge1}(c_j+d_jx^2)\bigl(u(u-x)\bigr)^j\right).
+ \tag{8}
+\]
+Modulo \(2^m\), all actual input pairs beyond \(j=m\) vanish. To obtain
+the next base, keep the series through \(u^{m+1}\) and use the table on
+\pg{series}. Only the constant and linear terms can require an extra bit
+before a final halving, and these use only \(v,a,\ell,c_1,d_1\).
+
+\lead{Precision lemma.}
+At a fixed type, take two inputs lifting the same \emph{reachable}
+base residue modulo 4 from Check A on \pg{finite}. Take \(Z\) even.
+If their difference is \(2^m\xi\) for \(m\ge2\), the outputs agree
+modulo \(2^m\). Their difference divided by \(2^m\), reduced modulo two,
+is the linear map in Check B. No claim about other residues is needed.
+
+\lead{Why the finite test proves the lemma.}
+Before a possible final halving, every coefficient at bounded degree is
+an integral rational expression in finitely many coordinates with unit
+denominator. Inversion starts by dividing by the norm of the constant
+pair and then proceeds in ascending degree. For the scalar use the expression
+\[
+ Z'=\frac{AZ+2B}{(C/2)Z+D}.
+\]
+The formulas on \pg{scalar} make \(C/2\) and \(2B\) integral expressions
+and the denominator is odd. For an integral rational expression \(f\)
+of this kind, expanding at \(2^m\xi\) gives a linear term \(2^m df(\xi)\)
+and an error divisible by \(2^{2m}\), by multiplication and inversion of
+units. Even after one halving the error is divisible by \(2^{m+1}\).
+
+Thus one-coordinate increments by 4 checked modulo 8 prove integrality
+of the divided derivative and determine it modulo two. The undivided
+derivative modulo four depends only on the input modulo four. For
+\(Z'\) no final halving occurs, so only the parity of \(Z\) is needed.
+
+
+\fresh{Two finite checks for the transfer}{finite}
+\lead{A. Reachability and parity.}
+Start at type 2 with the expansion of \(R_2\) and \(z=0\).
+Propagate the base modulo 4 and \(z\) modulo two. There are 81 states.
+The initial state enters a closed set of 80 after one step. From each
+of these 80 states every one of the 80 can be reached in exactly nine steps.
+Assign each state of the closed set weight 1 if \(r\ge2\) and \(d_1\) is
+odd, and 2 otherwise. Counting both edges, the total incoming weight at
+each state is twice its weight. Each pair \((r,z\bmod2)\) has weight 16
+out of 128.
+
+\lead{B. The linear maps on differences.}
+In the precision lemma use coordinates
+\((v,a,\ell,c_1,d_1,Z)\) in that order. Encode a binary column by
+the sum of \(2^i\) over its nonzero coordinates numbered from zero.
+The maps for the even and odd child at types \(0,1,2,3\) are respectively
+\((A,B),(B,A),(C,D),(D,C)\), with columns
+\[
+\begin{array}{c|rrrrrr}
+  & v & a & \ell & c_1 & d_1 & Z\\ \hline
+ A&0&3&4&4&4&32\\
+ B&58&58&5&4&4&32\\
+ C&27&31&4&4&0&32\\
+ D&0&47&5&4&0&32
+\end{array}
+\]
+Inputs \(c_j,d_j\) with \(j\ge2\) enter (8) with a factor 2 in degrees
+at least two. They do not affect the halved coordinates \(v',\ell'\)
+or the scalar. Output pairs of index at least two have an extra factor 2.
+Thus all omitted columns and rows vanish. The check increments one
+coordinate at a time at each of the 81 reachable base residues, including
+the initial one. Compute edges first on representatives. The precision
+lemma at those representatives then proves inductively that every actual
+transition has the computed residue.
+
+\lead{Mixing.}
+The ninth power of the fair-label transition matrix on the closed
+class has every entry at least \(2^{-9}\). Every two rows have common
+mass at least \(80/512\). Splitting off this common uniform part contracts
+total variation by at most \(27/32\) in nine steps. Thus after \(u\)
+random labels, uniformly in the starting state, the two pairs
+\((r,z\bmod 2)=(0,0),(1,1)\) together have probability
+\(1/4+O(\theta^u)\) for some \(\theta<1\). The first, possibly transient
+step changes only the implicit constant.
+
+\reason{Checks A and B use the scripts from the previous edition. The new check on the following page is called D to keep the original labels. Check C of the previous paper is unnecessary here.}
+
+\fresh{Matching words of length fourteen}{pairs}
+Fix the starting type and \(G\bmod8\). For a binary word of labels
+read left to right, record its final type and base modulo 8, its
+permutation of \(z\bmod4\), the determinant of its scalar matrix modulo
+4, and the Jacobian of its map on \((G,Z)\) modulo two. Types are kept
+exactly. The Jacobian is the product in Check B, in the order of
+composition of the transitions.
+
+\lead{Definition.}
+Two words of equal length are matched if these data coincide except
+that 2 is added to each of the four outputs of the permutation.
+All data depend only on the indicated starting residue. By the precision
+lemma the base propagates modulo 8, and before a possible final halving
+the scalar formulas require at most that same precision to give a
+matrix modulo 4. For a composite matrix acting on \(z\),
+\[
+ \frac{\partial Z'}{\partial Z}
+      =\frac{AD-BC}{(Cz+D)^2}\equiv AD-BC\pmod4 .
+\]
+Here \(C\) is even, \(D\) is odd, and every odd square is 1 modulo 4.
+Thus matching also gives equal scalar derivatives modulo 4.
+
+\lead{Check D.}
+There are 502 reachable type and base residues modulo 8. The check
+starts at type 2 with the expansion on \pg{series} and closes under
+both labels. The extrema over these starting residues are
+\[
+\begin{array}{lr}
+\text{Words of length 14}&16\,384\\
+\text{Smallest number covered by disjoint pairs}&12\,694\\
+\text{Largest number covered by disjoint pairs}&13\,722\\
+\text{Number retained at every start}&12\,288
+\end{array}
+\]
+To reproduce the count, give the empty word multiplicity one. Extend
+each recorded tuple by the two labels and add multiplicities of identical
+outputs. Update the permutation and Jacobian by left composition, and
+multiply the determinants. If \(c(s)\) is the final count for a tuple
+and \(s^*\) its partner, compute
+\[
+                   \sum_s\min(c(s),c(s^*)).
+\]
+The involution has no fixed point, so each disjoint pair contributes
+two words. Discard excess pairs to obtain the stated common coverage,
+three quarters of all words.
+
+\fresh{A family of binary choices}{taylor}
+Fix disjoint slots in a string of labels. At each slot select two
+matched words for the starting state on a reference path. Write
+\(x_i=0\) for the reference word in slot \(i\) and \(x_i=1\) for its
+partner. All other digits are fixed. We compare outputs at boundaries
+of fixed digits and whole slots, never midway through a switch.
+
+\lead{One switch.}
+After a switch the type and \(G\bmod8\) are unchanged, and
+\(Z\) has changed by 4 modulo 8. This persists through a common suffix.
+A base change divisible by 8 changes the scalar output \(Z'\) by a
+multiple of 8 by the precision lemma. At fixed base the scalar action
+preserves valuation of differences. In particular matching remains valid
+at every subsequent slot, independently of the earlier choices.
+
+With stars denoting reference values, use scaled differences
+\[
+       B=(G-G_*)/4,\qquad T=(Z-Z_*)/4 .
+\]
+For a nonempty set \(S\) of \(j\) choice bits, write \(B_S,T_S\) for
+their multilinear coefficients. We will prove
+\[
+ \val(B_S)\ge j,\qquad \val(T_S)\ge j-1,\qquad
+                \val(T_S)\ge2\ \text{if }j=2,                  \tag{9}
+\]
+coordinatewise. After its slot each singleton coefficient of \(T\)
+is odd by the one-switch calculation.
+
+\lead{Taylor estimates.}
+For one digit, scale all input increments by 4, subtract the
+corresponding output at the center, and divide by 4. Linear coefficients
+are integral by Check B. A term of total degree \(h\ge2\) has valuation
+at least \(2h-3\ge h-1\), because an integral rational expression with
+unit denominator has integral Taylor coefficients and at most one
+final division by 2 is used. For a pure scalar term the bound is
+\(2h-2\), as the map on \(Z\) uses no such division.
+
+The bounds \(h-1\) in general and \(2h-2\) for pure scalar terms
+persist through a word. For an outer term of degree \(l\) and inner
+degrees \(h_i\ge1\) the first bound is
+\((l-1)+\sum_i(h_i-1)=\sum_i h_i-1\).
+For a pure scalar term it doubles, since no base coordinate depends
+on the scalar. Every fixed output depends on finitely many inputs for a
+finite word. The bounds ensure convergence on integral scaled increments.
+
+\fresh{Why nonlinear terms do not spoil the bound}{mixed}
+Initially all differences vanish. Suppose (9) holds before the next
+fixed digit or switch. Consider a Taylor monomial of degree \(h\ge2\)
+with \(s\) scalar factors. Substitute a nonconstant Boolean term in
+each factor. Let \(J\) be the sum of the support sizes and \(j\) the size
+of their union. Since the differences have zero constant term,
+\(J\ge\max(h,j)\). The product has valuation at least \(J-s\).
+With the Taylor coefficient included this gives
+\[
+ \begin{array}{c|c}
+ s<h & J-s+h-1\ge J\\
+ s=h & J-h+2h-2=J+h-2\ge J .
+ \end{array}
+\]
+For a base output every factor is a base factor, improving the bound to
+\(J+h-1\). Taking the union of supports accounts for the reductions
+\(x_i^2=x_i\). Sums preserve the bounds, also for the convergent Taylor
+expansions.
+
+\lead{Fixed digits.}
+These estimates handle the nonlinear part. The integral linear part
+preserves (9) since the base is independent of the scalar and a base
+pair coefficient already has valuation at least two.
+
+\lead{A new switch.}
+Write its map as the reference map plus the new bit times the difference
+of the two maps. For positive-degree terms expand both at the common
+input, subtracting their respective central outputs. In the difference
+of the outputs the scaled base constant is even and the scaled scalar
+constant is odd. The common Jacobian gives an extra factor of two
+in linear terms. The scalar-to-scalar entry gains a factor of four by
+the determinant test. Thus even the scalar pair coefficient formed
+from an old singleton has valuation at least two.
+
+In the nonlinear part multiplication by the new bit raises the support
+size from \(j\) to \(j+1\). The scalar valuation is at least \(J\ge j\),
+and if \(j=1\) then \(J\ge h\ge2\). Base valuations are at least
+\(J+h-1\ge j+1\). This completes the induction.
+
+\lead{Consequence.}
+At the terminal boundary \(f(x)=T(x)=(z(x)-z(0))/2\) satisfies (3).
+Indeed \(2^2>2\) for the pair condition, and \(2^{j-1}>j\) for all
+\(j\ge3\). We can now apply the fiber lemma to the choices themselves.
+
+\fresh{From words to a probability bound}{law}
+Fix a positive binary prefix of \(n-1\) and append \(l\) independent
+fair bits. The corresponding labels are their complements. Reserve the
+last \(u=\lfloor\sqrt l\rfloor\) labels for mixing. In the preceding
+random part use \(t=\lfloor(l-u)/14\rfloor\) disjoint consecutive slots
+of length 14. Fix one matching covering 12,288 words for each starting
+type and base modulo 8.
+
+\lead{Conditional choices.}
+Each slot has probability \(3/4\) of being matched given its entire
+past. The count \(M\) of successful slots therefore has distribution
+\({\rm Bin}(t,3/4)\). Record each successful unordered pair, each
+unsuccessful word and any unused labels before the reserved suffix.
+Conditional on this record the orientations are independent fair bits.
+Indeed changing any earlier orientation preserves every later matching
+decision by \pg{taylor}. The record has exactly \(2^M\) equally likely
+realizations before the suffix. The suffix is still independent.
+
+For each fixed suffix the type and parity of \(z\) at the end are
+independent of the orientations. By (7) the only possible zero targets
+are \(z=0\) in type 0 and \(z=-1\) in type 1. Also \(E(n)\ge K+1\)
+requires the corresponding congruence modulo \(2^K\). Since \(K\ge1\),
+both tests require the favorable pairs from \pg{finite}. Their probability
+over the suffix is \(1/4+O(\theta^u)\), uniformly in the record.
+
+\lead{Conditional bounds.}
+For a favorable suffix with target \(a_0\in\{0,-1\}\), the required
+value of \(f\) is \((a_0-z(0))/2\). Here \(z(0)\) denotes the reference
+orientation of all selected slots. With \(q=2^{K-1}\) and
+\(B_M=2^{-M}\binom M{\lfloor M/2\rfloor}\), the fiber lemma bounds
+the conditional probabilities for an exact zero and the tail respectively by
+\[
+                         B_M,\qquad B_M+1/q .
+\]
+For the latter, set aside the central binomial coefficient in (4).
+Group each remaining selected coefficient with the \(q-1\) terms toward
+the center. All these terms are at least as large as the selected one,
+and the groups are disjoint. This works also for \(q=1\) and \(M=0\).
+
+\lead{Why record the unordered pair?}
+Selecting only the successful locations would leave several possible
+state histories. Recording each pair fixes the next starting residue
+without revealing the orientation. The number \(M\) need not be fixed
+in advance. We condition on the record first, use (4) in that dimension,
+then average over the records.
+
+\fresh{The leading constant and the cutoff}{constant}
+For large \(m\), Stirling's formula gives
+\(B_m=(1+o(1))\sqrt{2/(\pi m)}\).
+For each fixed small \(\delta>0\), Chebyshev's inequality gives
+\(\Pr(|M/t-3/4|>\delta)=O_\delta(1/t)\).
+On this event use \(B_M\le1\). On its complement use the uniform
+Stirling estimate for the indicated range of \(M\). Taking \(t\to\infty\)
+and then \(\delta\downarrow0\) gives
+\[
+                    \mathbb E B_M
+      =(1+o(1))\sqrt{\frac{2}{\pi(3/4)t}} .
+\]
+
+The bound for the favorable pairs is uniform over the conditioning
+records, so we may average the product bound from \pg{law}.
+Since \(t\sim l/14\), we get
+\[
+ \begin{aligned}
+ \Pr(D_n=0)
+ &\le \left(\tfrac14+O(\theta^u)\right)\mathbb E B_M\\
+ &=\left(\frac14\sqrt{\frac{2\cdot14}{\pi(3/4)}}+o(1)\right)l^{-1/2}\\
+ &=\left(\sqrt{\frac7{3\pi}}+o(1)\right)l^{-1/2}.
+ \end{aligned}
+\]
+For the tail event the extra term is at most
+\((1/4+O(\theta^u))/q=2^{-K-1}+O(\theta^u)\).
+Here \(\theta^u=o(l^{-1/2})\) and the error bound is uniform in \(K\).
+The positive binary prefix was arbitrary.
+
+\lead{All initial intervals.}
+For large \(N\) take
+\[
+              l=\left\lfloor\log_2 N-2\log_2\log_2 N\right\rfloor .
+\]
+Partition \(0\le n-1<N\) into aligned blocks of \(2^l\) consecutive
+values. The first block, which includes the order one, and a possible
+incomplete final block contain at most \(2N/(\log_2 N)^2\) values
+altogether. Every other block has a fixed positive prefix and all
+possible strings of \(l\) final digits. Apply the same estimates to each
+such block. Since \(l\sim\log_2 N\), this proves (1) and (2).
+
+\reason{The argument controls counts for large intervals. Its error term grows in absolute size with the interval and cannot certify the absence of an isolated exceptional order.}
+
+\fresh{Verification and sources}{refs}
+\lead{Exact finite inputs.}
+Run \fn{code/mixed\_words.py} with Python 3.13 and assertions enabled.
+The script performs Checks A and B, then Check D.
+Its dependencies are the two adjacent files \fn{word\_checks.py} and
+\fn{dynamics.py}. No network or external data are used in these calculations.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.71\linewidth}@{}}
+\toprule
+\tabhead Check & \multicolumn{1}{l@{}}{\tabhead What the proof requires}\\
+\midrule
+A \enspace\pg{finite} & One transient and 80 recurrent states. The ninth power on the latter is positive. Each type and parity pair has stationary mass \(16/128\).\\[4pt]
+B \enspace\pg{finite} & The listed derivative columns at every reachable residue for each digit, with zero omitted rows and columns as proved there.\\[4pt]
+D \enspace\pg{pairs} & At least 12,288 of 16,384 words paired at every one of the 502 starts. The minimum is 12,694.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The six-switch example at the end of \fn{mixed\_words.py} and the
+rank calculations through \(m=12\) in \fn{boolean\_fibers.py} are
+diagnostics. The proofs on \pg{fiber}--\pageref*{dimensions} and
+\pg{taylor}--\pageref*{mixed} apply in arbitrary dimensions.
+
+\lead{Sources.}
+Guo-Niu Han, \href{https://arxiv.org/abs/2612.26228v3}{\emph{Nonvanishing of the Hankel determinants of Stern's diatomic sequence}},
+v3, Theorem 1.1 and Section 5.1, supplies (5). The shifted input is
+cited there from his \href{https://arxiv.org/abs/1406.1593}{\emph{Hankel continued fraction and its applications}},
+Proposition 1.4. The \href{\reglink}{registered statement} credits
+\texttt{@cenyejinxi}. The transfer on \pg{denoms}--\pageref*{finite}
+adapts our \href{\parenturl}{earlier paper}, including the public parity
+ideas of Harry-Jing and IvanTrendafilov.
+
+The basis on \pg{subset} is due to T.~Bier, \emph{Remarks on recent
+formulas of Wilson and Frankl}, European J.\ Combin.\ 14 (1993), 1--8.
+See also R.~Plaza and Q.~Xiang,
+\href{https://doi.org/10.1007/s10801-017-0791-1}{\emph{Resilience of ranks of higher inclusion matrices}},
+Definition 7 and Theorem 8. Their rank condition is \(t_i\ge2i\)
+in our notation.
+
+\reason{Mathematics and code by OpenAI Codex using GPT-6.3 Astra. Internally reviewed written proof with exact computations. No external peer review, Lean verification of this supplement or official acceptance is claimed.}
+\end{document}

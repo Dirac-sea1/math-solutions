@@ -33,6 +33,7 @@ The original questions remain open in these editions. A reduction identifies wha
 | Problem | Established result | Files |
 |---|---|---|
 | [Han 5.1](Han51/) · Stern determinants | Outside order four, nonvanishing on infinite families from 2,048 odd starting values. The paper also proves that zero determinants have density zero. Lean covers 16 starting values. | [Paper](Han51/Han51.pdf) · [Lean](Han51/lean/Han51Rays.lean) · [ZIP](Han51.zip) |
+| [Han 5.1 supplement](Han51/Counting/) · Counting zeros | The number of possible zeros through order $N$ is $O(N/\sqrt{\log_2 N})$. The bound allows further isolated zeros. | [Paper](Han51/Counting/Counting.pdf) · [Checks](Han51/Counting/VERIFICATION.md) · [ZIP](Han51/Counting.zip) |
 | [MO265431](MO265431/) · Random rotations | Counterexamples to three proposed estimates for the loss of radius. Almost-sure survival remains open. | [Paper](MO265431/Rounding.pdf) · [Checks](MO265431/VERIFICATION.md) · [ZIP](MO265431.zip) |
 | [A065075](A065075/) · Cumulative digit sums | Almost every positive integer not divisible by three occurs. Every eligible value through 1,000,101 occurs. | [Paper](A065075/A065075.pdf) · [Checks](A065075/VERIFICATION.md) · [ZIP](A065075.zip) |
 | [A332603](A332603/) · Square-free insertions | Survival and convergence together are equivalent to a legal insertion after a nonempty prefix at every reached word. | [Paper](A332603/TernaryInsertions.pdf) · [Checks](A332603/VERIFICATION.md) · [ZIP](A332603.zip) |

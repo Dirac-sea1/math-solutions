@@ -1,0 +1,49 @@
+{
+  "problem": "Han51",
+  "edition": "Counting possible zeros, December 2026",
+  "entry": "README.md",
+  "scope": "Uniform upper bounds for zero counts and valuation tails. The all-order conjecture is open.",
+  "parent": "cd7f21d94d75092239cbb09129a13d6f0a20301b",
+  "files": {
+    ".gitattributes": {
+      "bytes": 21,
+      "sha256": "a04c1ecee5f831666e805f64d7ab9b1f22cbb8550d7ca83bdad379e5f9a7439c"
+    },
+    "Counting.pdf": {
+      "bytes": 269743,
+      "sha256": "ef97e2cb49819f6900ac159674119ee70dd5736fb7fdf7e8b0fe93e12245e3bf"
+    },
+    "README.md": {
+      "bytes": 1925,
+      "sha256": "eae107188d7f7caef7ea158f79bc39464de1202ca3570c5453eb15d3f8a6f325"
+    },
+    "SOURCES.md": {
+      "bytes": 3525,
+      "sha256": "adb3858c64a985431055f72d959f7ca64f4181946661f6efaad0cf743cd80eaa"
+    },
+    "VERIFICATION.md": {
+      "bytes": 2503,
+      "sha256": "69a6ce2c41680bf703882e7ee5c01b840d7ed30153b6b99c5eeab424e9c97d49"
+    },
+    "code/boolean_fibers.py": {
+      "bytes": 1568,
+      "sha256": "f2423e5b4284bab6019e7151f88c9407c96317a18c76e0222f3e744215ed0cef"
+    },
+    "code/dynamics.py": {
+      "bytes": 5728,
+      "sha256": "fff4713ed3fc2b5560a724b7d1f9c3a7894f597411ceb3ffbdfd05cba225be37"
+    },
+    "code/mixed_words.py": {
+      "bytes": 4041,
+      "sha256": "bcfd93b8aa25385d57c83751bed5f54787c82dfc627a1191b0b72cd2f42378ee"
+    },
+    "code/word_checks.py": {
+      "bytes": 4827,
+      "sha256": "1ade0e36dcc509b99213021165c634562404c07a9731c29c6d69b1cb01b41c16"
+    },
+    "paper/Counting.tex": {
+      "bytes": 36857,
+      "sha256": "f05180460a9bf005af553f2639578a5a4e7d7f991729d8782752afb73d2eea9a"
+    }
+  }
+}
