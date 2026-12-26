@@ -1,0 +1,838 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage[left=26mm,right=26mm,top=28mm,bottom=24mm,headheight=25pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage{xcolor,booktabs,array,fancyhdr,titlesec,enumitem}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{172E3E}
+\definecolor{sea}{HTML}{006962}
+\definecolor{quiet}{HTML}{526877}
+\definecolor{fine}{HTML}{BDCECE}
+\definecolor{accent}{HTML}{A14624}
+\hypersetup{pdftitle={Shifted Hankel determinants of Stern's sequence},pdfauthor={OpenAI Codex},pdfsubject={HAN 5.1. Valuations, density and doubling},colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,bookmarksnumbered=true}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\bfseries HAN 5.1}
+\fancyhead[R]{\sffamily\small\color{quiet}Stern's sequence and Hankel determinants}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}OpenAI Codex\quad\textperiodcentered\quad Research note\quad\textperiodcentered\quad December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{fine}\leaders\hrule height .45pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\sffamily\large\color{sea}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{9pt}
+
+\newcommand{\lead}[1]{\par\smallskip\noindent{\bfseries\color{sea}#1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\pg}[1]{\hyperref[#1]{p.\,\pageref*{#1}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\val}{\nu_2}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\one}[1]{[\,#1\,]}
+\newcommand{\reason}[1]{\par\medskip\noindent{\sffamily\footnotesize\color{quiet}#1}\par}
+\newcommand{\fresh}[2]{\clearpage\section{#1}\label{#2}}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\fn}[1]{\texttt{\small #1}}
+\newcommand{\tabhead}{\sffamily\small\bfseries\color{sea}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\reglink}{https://lefttosolve.com/p/stern-shifted-hankel-determinants-nonvanishing}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.1pt plus 1pt minus 1pt}
+\setlist[itemize]{leftmargin=1.45em,itemsep=3pt,topsep=2pt}
+\setlength{\emergencystretch}{1.1em}
+\linespread{1.17}
+\raggedbottom
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{8pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\pdfbookmark[1]{Results and scope}{start}
+{\sffamily\small\bfseries\color{accent}NUMBER THEORY\quad / \quad PARTIAL RESULTS}\par
+\vspace{4pt}
+{\fontsize{26}{30}\selectfont\bfseries Shifted Hankel determinants\\[2pt]of Stern's sequence\par}
+\vspace{3pt}
+{\large\color{quiet}A valuation law and certificates for infinite families of orders\par}
+\vspace{9pt}
+Let \(s(0)=0,\ s(1)=1\) and, for \(i\ge1\), put
+\[
+ s(2i)=s(i),\qquad s(2i+1)=s(i)+s(i+1).
+\]
+We study the two integer determinants
+\[
+ H_n=\det\bigl(s(i+j)\bigr)_{0\le i,j<n},\qquad
+ D_n=\det\bigl(s(i+j+1)\bigr)_{0\le i,j<n}.
+\]
+Han proved \(H_n\ne0\) for \(n\ge2\). His \href{https://arxiv.org/abs/2612.26228v3}{Conjecture 5.1} asks if
+\(D_n\ne0\) for every positive order except \(4\). The first eight values of \(D_n\)
+are \(1,1,-2,0,32,16,-32,128\).
+
+\lead{Theorem A \enspace$\cdot$\enspace Nonvanishing on infinite families.}
+For every odd \(m\) with \(1\le m\le4095\) and every \(k\ge0\), both
+\(m2^k\) and \(m2^k+1\) are orders with nonzero shifted determinant, with the
+single exception of the order \(4\). A separate certificate over \(\F_{37}\)
+handles powers of two and their successors from order 16 on.
+
+\lead{Theorem B \enspace$\cdot$\enspace Distribution of valuations.}
+Set \(E(n)=\val(D_n)-(n-2)\) for \(n\ge2\), taking \(\val(0)=+\infty\).
+Within each of the two residue classes \(n\equiv0,1\pmod4\), separately,
+the relative natural density of \(E(n)=j\) is \(2^{-j}\) for every \(j\ge1\).
+In the other two classes \(E(n)=0\), as already known.
+
+\medskip
+\begin{center}
+\small\sffamily
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Excess \(E\) & \(1\)&\(2\)&\(3\)&\(4\)&\(\ge5\)\\
+\midrule
+Relative frequency & \(1/2\)&\(1/4\)&\(1/8\)&\(1/16\)&\(1/16\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\medskip
+In particular the number of zeros through \(N\) is \(O(N/\log\log N)\).
+The density argument still allows infinitely many isolated exceptions.
+\textbf{The full conjecture remains open in this work.}
+
+\reason{Theorem A starts on \pg{lift}. Theorem B starts on \pg{denoms}. The finite computations use exact arithmetic. Reproduction and attribution are on \pg{checks}.}
+
+
+\fresh{When a single order controls all its doubles}{lift}
+Over a field, let \(L\) denote the linear functional on polynomials specified by
+\(L(X^i)=s(i)\), with the moments mapped to that field. Write
+\(W(Y)=1+Y+Y^2\). For any polynomial \(Q\) put \(r_i=L(X^iQ)\).
+The Stern recurrences hold also at \(i=0\). Thus for any \(f\),
+\[
+ L(f(X^2))=L(f),\qquad L(X f(X^2))=L((1+X)f).
+\]
+
+\lead{Lemma 1.}
+Suppose \(H_m\ne0\), and \(Q\) is monic of degree \(m\ge1\) with
+\[
+ r_0=\cdots=r_m=0,\qquad r_{m+1}\ne0,\qquad
+ Q(0)\ne0,\qquad \gcd(Q,W)=1.
+ \tag{1}
+\]
+The same conditions hold at \(2m\) with \(Q(X^2)\) and the same first
+nonzero residual. Both \(D_m\) and \(D_{m+1}\) are nonzero.
+
+\lead{Proof.}
+In a size \(m\) unshifted moment matrix the columns are the tests of
+\(1,X,\ldots,X^{m-1}\) against the same monomials. Hence every polynomial
+of degree at most \(m\) killed by those \(m\) tests is a scalar multiple of \(Q\).
+
+Write a putative kernel vector for \(H_{2m}\) as the coefficients of
+\(e(X^2)+Xo(X^2)\), where \(\deg e,\deg o<m\). Applying the even and
+odd row tests gives two polynomials killed by the \(m\) tests just described,
+\[
+ e(Y)+(1+Y)o(Y),\qquad (1+Y)e(Y)+Yo(Y).
+\]
+Both have degree at most \(m\), so \(Q(Y)\) divides both. The determinant
+of the coefficient matrix in \(e,o\) is \(-W(Y)\). Applying its adjugate
+and using coprimality shows that \(Q\) divides \(e\) and \(o\). The degree
+bounds force the zero vector. Thus \(H_{2m}\ne0\).
+
+The residuals of \(Q(X^2)\) at \(2i,2i+1\) are \(r_i,r_i+r_{i+1}\).
+They vanish through \(2m\), with value \(r_{m+1}\) at \(2m+1\).
+The constant coefficient is unchanged. Substitution \(Y\mapsto Y^2\)
+induces an involution modulo \(W\), since \(Y^3=1\) there. It preserves
+units, even in characteristic three.
+
+Finally replace the last column in \(H_{m+1}\) by the column for \(Q\).
+The same operation in \(D_{m+1}\) uses the residuals starting at index one.
+Cramer's rule on the first \(m\) tests also gives the constant coefficient.
+Together these identities are
+\[
+ H_{m+1}=H_m r_m,\qquad D_m=(-1)^m H_m Q(0),\qquad
+ D_{m+1}=D_m r_{m+1}\quad(r_m=0).
+ \tag{2}
+\]
+This proves the lemma. \hfill\(\square\)
+
+\lead{Consequence.}
+Given one such certificate over a finite field of prime order, apply
+the lemma indefinitely. Both determinants at orders \(2^j m,2^j m+1\)
+are nonzero modulo the same prime for every \(j\ge0\). Thus they
+are nonzero as integers.
+
+
+\fresh{A certificate of order 16}{power}
+For a polynomial with remainder \(a+bY\) modulo \(W\), write
+\(\Norm(a,b)=a^2-ab+b^2\). Multiplication by \(a+bY\) in the quotient
+has determinant \(\Norm(a,b)\), so this remainder is a unit precisely
+when the norm is nonzero.
+
+\lead{Powers of two.}
+Work modulo 37. In increasing order of degree, the coefficients of the polynomial \(Q\) are
+\[
+\begin{array}{rrrrrrrrr}
+14&23&25&26&33&15&5&17&32\\
+25&28&21&21&32&6&36&1&
+\end{array}
+\]
+The first row ends at degree 8. For this certificate the required data are
+\[
+\begin{gathered}
+ H_{16}=5,\quad Q(0)=14,\quad Q\bmod W=28+35Y,\\
+ \Norm(28,35)=30,\quad (r_0,\ldots,r_{17})=(0,\ldots,0,30).
+\end{gathered}
+\]
+All these equalities are in \(\F_{37}\). For example, the remainder is
+obtained by summing coefficients in each class modulo three and subtracting
+the class-2 sum from each of the first two. The residual check consists of
+eighteen dot products of length 17. Elimination gives the following further
+entries, included as checks only.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.8\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\(m\)&\(H_m\)&\(D_m\)&\(H_{m+1}\)&\(D_{m+1}\)\\
+\midrule
+16&5&33&0&28\\
+32&10&29&0&19\\
+64&3&5&0&2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Lemma 1 gives \(D_{2^k}D_{2^k+1}\not\equiv0\pmod{37}\) for \(k\ge4\).
+For smaller orders the direct calculation through 15 leaves only \(4\)
+zero modulo 37. At order four the integer matrix kills the column
+\((-2,-1,1,1)^{\mathsf T}\), proving actual vanishing.
+
+\lead{What the certificate uses.}
+A zero in the \emph{unshifted} determinant modulo a prime supplies one
+more vanishing moment than ordinary orthogonality would give. This extra
+row is exactly what is needed at the last odd test after doubling.
+Nonvanishing modulo a prime at one order, by itself, has no such consequence.
+The argument for powers of two uses only Lemma 1 and the data above.
+It is independent of the density theorem and the larger computation.
+
+\reason{The routine \fn{small\_certificate} in \fn{rays.py} implements the dot products, the norm and the small determinant checks. Earlier work already covers the successor orders.}
+
+
+\fresh{From one certificate to 2,048 families}{many}
+For \(n\ge2\) define \(C_n=H_n/2^{n-2}\), \(d_n=D_n/2^{n-2}\). The
+polynomial \(p_n\) is the bordered determinant of the first \(n\) moment
+rows on \(1,X,\ldots,X^n\), followed by the row \((1,X,\ldots,X^n)\),
+divided by \(2^{n-2}\). Its leading and constant coefficients are \(C_n\)
+and \((-1)^n d_n\). These coefficients and the entire polynomial are integral.
+Indeed the moments modulo two repeat \(0,1,1\) by induction, so each
+minor on \(n\) moment rows has rank at most two modulo two. Integer row
+operations make at least \(n-2\) rows even. Repetition of a row gives
+\(L(X^i p_n)=0\) for \(0\le i<n\).
+
+\lead{Finding a prime.}
+If \(p_m\bmod W=a+bY\), remove from \(\lvert C_{m+1}\rvert\) all prime
+factors shared with
+\[
+ 2 C_m d_m d_{m+1}\Norm(a,b)
+ \tag{3}
+\]
+by repeated division by the gcd until the gcd is one. This needs no list
+of primes. If the remaining integer exceeds one, take any prime divisor.
+Over this field \(Q=p_m/C_m\) is defined, \(H_{m+1}=0\), and
+\(H_m,D_m,D_{m+1}\) and the norm are nonzero. Formula (2) proves (1).
+Thus one positive test certifies every subsequent double and its successor.
+
+\lead{Exact computation.}
+The initial rows are \(p_2=1+X-X^2,\ p_3=1-2X+X^3\). For \(n\ge3\)
+let \(c=C_n,\ t=[X^{n-1}]p_n,\ d=L(X^n p_n)/2=C_{n+1}\) and
+\(w=L(X^{n+1}p_n)/2\). Then
+\[
+ c^2 p_{n+1}=cdX p_n-(cw+td)p_n-d^2p_{n-1}.
+ \tag{4}
+\]
+Indeed \(L(X^n p_{n-1})=-2t\) follows by pairing \(p_n\) with \(p_{n-1}\).
+Specifically, pairing with \(X^{n-1}\) gives \(2cd^2-2cd^2\),
+and pairing with \(X^n\) gives \(2cdw-2d(cw+td)+2td^2\).
+The right side has leading coefficient \(c^2d\) and pairs to zero
+through degree \(n\), which proves (4) by uniqueness. Here \(w\) is integral
+since the moment sequence modulo two has period three and the first three row tests vanish. All divisions
+in \fn{rays.py} are checked. The computation also checks that the required
+leading coefficients are nonzero.
+
+Through order 4096 only \(d_4\) vanishes among the tested \(d_n\).
+For \(2\le m\le4095\), test (3) supplies no witness exactly at
+\[
+ 2,\ 3,\ 4,\ 6,\ 7,\ 8,\ 11,\ 12,\ 22,\ 24.
+\]
+The odd parts \(1,3,7,11\) start instead at \(16,48,14,44\), respectively.
+All earlier pairs have already been checked, including \(D_1=1\).
+The other odd parts start immediately. This proves Theorem~A.
+
+
+\fresh{The rational functions behind the valuation law}{denoms}
+We now turn to Theorem B. The proof will read binary digits using a
+power series and one scalar. The series determines which scalar map is
+applied. Later we will find two interchangeable strings of digits that
+change a prescribed bit of the scalar while preserving all lower bits.
+
+We use Han's unshifted theorem and the shifted valuation he cites
+in \href{https://arxiv.org/abs/2612.26228v3}{Section 5.1}. With brackets denoting indicators they give
+\[
+ \val(H_n)=n-2+\one{n\equiv1\bmod4}\quad(n\ge2),\qquad
+ \val(D_n)=n-2\quad(n\equiv2,3\bmod4).
+ \tag{5}
+\]
+Let \(Q_n=p_n/C_n\), now over \(\Q\), \(n\ge2\). Put
+\[
+ q_n=Q_n(0)=(-1)^nD_n/H_n,\qquad
+ h_n=L(Q_n^2)=H_{n+1}/H_n.
+\]
+The norm formula follows by replacing the last monomial by \(Q_n\)
+in the Gram matrix. For \(n\ge3\) the three-term relation is
+\[
+ Q_{n+1}=(x-a_n)Q_n-b_nQ_{n-1},\qquad b_n=h_n/h_{n-1}.
+\]
+Indeed \(xQ_n-Q_{n+1}\) is orthogonal through degree \(n-2\).
+The space of such polynomials of degree at most \(n\) has dimension two.
+Pairing with \(Q_{n-1}\) gives the indicated coefficient. Consecutive
+polynomials are coprime since \(b_n\ne0\) and
+\(Q_2=x^2-x-1,\ Q_3=x^3-2x+1\) are coprime.
+
+\lead{The transfer.}
+Define \(R_n=b_nQ_{n-1}/Q_n\) for \(n\ge3\), and
+\(R_2=2/(1+x-x^2)\) separately. With \(W(x)=1+x+x^2\), write
+\(R_n\bmod W=U+Vx\) and put
+\[
+ X=\frac{R_n(x^2)+V(1+x)-U}{W(x)} .
+\]
+In this part \(X\) denotes the displayed rational function. We claim
+\[
+ \boxed{\displaystyle R_{2n}=(1-V)\frac{X}{1-X},
+ \qquad R_{2n-1}=x+\frac UV-\frac VX.}
+ \tag{6}
+\]
+These identities hold in \(\Q(x)\). At \(x=0\) we evaluate fractions
+projectively, allowing a pole. At a root of \(W\) we cancel first or
+use the regular expansion constructed on \pg{series}.
+
+\reason{The derivation uses the parity decomposition recorded by Harry-Jing and IvanTrendafilov in the public discussion of the problem. The following page gives the algebra including the initial case.}
+
+
+\fresh{Proof of the two branches}{split}
+Put \(B(x)=1-x+x^2\), so \(W(x^2)=W(x)B(x)\).
+The Stern identities give \(L(B f(x^2))=0\) and
+\(L(B^2 f(x^2))=-L(W f)\). The basis
+\[
+ x^{2i}\ (0\le i<n),\qquad Bx^{2j}\ (0\le j<n-1)
+\]
+spans the polynomials through degree \(2n-2\) since the odd coefficients
+of the second group are independent. Its Gram matrix splits into the
+order-\(n\) matrix for \(L\) and the negative order-\((n-1)\) matrix
+for \(L(W\cdot)\). Both are nonsingular by (5).
+
+Thus \(W\) cannot divide \(Q_n\), since \(Q_n/W\) would be a nonzero
+kernel vector of the second block. As \(W\) is irreducible over \(\Q\),
+we can write \(Q_{n-1}/Q_n\bmod W=p+tx\) for \(n\ge3\). If \(t=0\),
+the same contradiction results from \((Q_{n-1}-pQ_n)/W\). In particular
+\(V=b_nt\ne0\). Form the monic degree-\((n-1)\) polynomial
+\[
+ P(y)=\frac{(y+p/t)Q_n(y)-Q_{n-1}(y)/t}{W(y)}.
+\]
+It is orthogonal through degree \(n-2\) for \(L(W\cdot)\), with squared
+norm \(h_n-h_{n-1}/t\) by pairing its numerator with \(y^{n-1}\).
+In the split basis the leading even powers cancel, giving
+\[
+ Q_{2n-1}=Q_n(x^2)-B(x)P(x^2)=Q_n(x^2)X/V,\qquad h_{2n-1}=h_n/V .
+\]
+This polynomial is monic and orthogonal to the entire basis. Subtracting
+the component along it from \(Q_n(x^2)\) gives
+\[
+ Q_{2n}=Q_n(x^2)-VQ_{2n-1}=Q_n(x^2)(1-X),\qquad
+ h_{2n}=(1-V)h_n.
+\]
+Thus \(V\ne1\). The norm ratio proves the even branch of (6).
+The next-to-leading coefficients of \(Q_{2n-1}\) and \(Q_{2n}\) are
+\(-U/V\) and \(-V\), respectively. Hence \(a_{2n-1}=V-U/V\).
+Substitution in the three-term relation proves the odd branch.
+At \(n=2\) direct substitution uses \(U=0,V=-1\),
+\(Q_4=x^4+x^3-x^2-2x\) and \(h_2=-2,h_3=2,h_4=-4\).
+
+Writing \(r=n\bmod4\), the norm formulas and (5) give
+\[
+\begin{array}{c|cccc}
+ r&0&1&2&3\\ \hline
+ \val(V)&1&0&0&1\\
+ \val(1-V)&0&1&1&0
+\end{array}
+\qquad
+ V=\epsilon+2v,\quad
+ \epsilon=\one{r\in\{1,2\}},\quad v\in\Z_2^\times.
+\]
+
+
+\fresh{The integral power series}{series}
+Work in the ring \(\Q_2[[u]][x]/(x^2+x+1-2u)\). Every element has a
+unique expression \(f(u)+xg(u)\). An integral series is a unit if its
+constant pair is nonzero modulo 2, since \(x^2+x+1\) is irreducible
+over \(\F_2\). In particular \(x^2=2u-1-x\) in all coefficient calculations.
+
+Put \(\rho=2^{\one{r<2}}\) and \(\tau=\one{r\ge2}\). Expand
+\[
+ R_n=U+Vx+\rho u h,\qquad
+ h=a+bx+\sum_{j\ge1}(a_j+b_jx)u^j .
+\]
+We will show that \(h\) has integral coefficients, \(a\) is odd and
+\(b\equiv\tau\pmod2\). No integrality assumption on \(U\) is needed.
+Write
+\[
+ H=(u-x)h\bigl(2u(u-x),x^2\bigr).
+\]
+The substitution is valid since \(W(x^2)/2=2u(u-x)\) is divisible by
+\(u\). Then \(X=V+\rho H\). The symbol \(H\) without an index here
+denotes only this substituted series.
+
+Use \(Y=v+H\) in rows 0 and 1, \(Y=2v+H\) in rows 2 and 3. The
+even and odd output series \(\mathcal E,\mathcal O\) are
+\[
+\renewcommand{\arraystretch}{1.38}
+\begin{array}{c|cc}
+ r&\mathcal E&\mathcal O\\ \hline
+ 0 &(1-2v)Y/(1-2Y)&x-v/Y\\
+ 1 &2v+v/Y&H/(1+2Y)\\
+ 2 &v+v/Y&x-(1+2v)/(1+Y)\\
+ 3 &(1-2v)Y/(1-Y)&-v/Y
+\end{array}
+\]
+By (6), \(R_{2n}=2^{\one{r\ {\rm even}}}\mathcal E\), and \(R_{2n-1}-U/V\)
+is \(\mathcal O\) in even rows, \(x-1+2\mathcal O\) in row 1 and
+\(x+2\mathcal O\) in row 3. The child's \(h\) is obtained by dropping
+the constant pair of the output and dividing the remainder by \(u\).
+Its \(v\) follows from the coefficient of \(x\) at \(u=0\) in \(R\).
+
+For \(n=2\) one has \(R_2=(-u-x)/(1-3u+u^2)\), giving
+\(v=-1,\ a=-1,\ b=-3\). Inductively \(H\bmod2\) is \(x+u\)
+if \(r<2\), and \(1+x+ux\) otherwise. All denominators above are units.
+The outputs modulo \((2,u^2)\) are
+\[
+\begin{array}{c|cc}
+r&\mathcal E&\mathcal O\\ \hline
+0,2 &1+x+u&\one{r=2}+(1+x)u\\
+1,3 &x+(1+x)u&x+u
+\end{array}
+\]
+as required for the child type. The parity of \(v\) follows from (5).
+
+
+\fresh{A scalar that detects singularity}{scalar}
+Let \(\eta(T)\) be the coefficient of \(x\) minus the constant coefficient
+in \(T\) at \(u=0\). Write \(e=\eta(\mathcal E)\), \(c=\eta(\mathcal O)\).
+Define \(S=R_n(0)+V-U\), using the original rational function at \(x=0\),
+a different evaluation from the residue at \(u=0\). Put
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{c|cccc}
+r&0&1&2&3\\\hline
+z_n &1/S&S/(1-S)&(S-1)/2&S/2
+\end{array}
+\]
+on the projective line. In particular \(z_2=0\). Let \(z=z_n\). The scalar
+maps obtained from (6) and \pg{series} are given below. The auxiliary
+letter \(t\) is local to its row.
+\[
+\renewcommand{\arraystretch}{1.72}
+\begin{array}{c|cc}
+r &z_{2n}&z_{2n-1}\\ \hline
+0 &\dfrac{z-1}{1-2v+2e(z-1)}&c/2-vz\\[3pt]
+1 &-vz+(e-1)/2&\dfrac{tz-1-2v}{(1-t)z+1+2v}\\[3pt]
+2 &\dfrac{z}{v+2(v+e)z}&\dfrac{c-1-2v}{2}+\dfrac{(1+2v)z}{1+2z}\\[4pt]
+3 &\dfrac{(1-2v)z}{1-2z}+\dfrac{e-1}{2}&\dfrac{tz-v}{(1-t)z+v}
+\end{array}
+\]
+Here \(t=1+2c-2v\) in row 1, \(t=1+2c\) in row 3. For example,
+\(X(0)=S\) gives the even child's value of \(S\) as
+\((1-V)S/(1-S)+2^{\one{r\ {\rm even}}}e\).
+The odd child's value is \(c-V/S\) in even rows, \(2+2c-V/S\)
+in row 1 and \(1+2c-V/S\) in row 3. Substitution gives the table.
+
+Every halving is integral by the low-degree table on \pg{series}.
+After combining fractions, each map has a matrix
+\(\left(\begin{smallmatrix}A&B\\ C&D\end{smallmatrix}\right)\)
+with odd diagonal, even \(C\) and odd determinant. The determinant pairs
+in row order are \((1-2v,-v),(-v,1+2v),(v,1+2v),(1-2v,v)\).
+Consequently every map is a bijective isometry of \(\Z_2\) by subtraction
+of fractions, and all \(z_n\) are integral.
+
+\lead{Readout.} The polynomial identities on \pg{split} give
+\(z_n=q_n/(Vq_{2n-1})\) for \(r=0\), and
+\(1+z_n=q_n/q_{2n}\) for \(r=1\).
+The two child \(q\)'s in the denominators are units by (5).
+These identities still hold when \(q_n=0\). Therefore
+\[
+ E(n)=
+ \begin{cases}
+ 1+\val(z_n)&r=0,\\
+ 1+\val(1+z_n)&r=1,\\
+ 0&r=2,3 .
+ \end{cases}\tag{7}
+\]
+
+
+\fresh{Which finite calculations suffice?}{precision}
+Starting at \(n=2\), read label \(0\) for \(n\mapsto2n\) and \(1\)
+for \(n\mapsto2n-1\). These maps append the complementary digit to
+\(n-1\) in binary. For the proof of uniform distribution we keep the type
+\(r\), the even coordinate \(Z=2z\) and a base independent of \(z\),
+\[
+ G=(v,a,\ell,c_1,d_1,c_2,d_2,\ldots),\qquad
+ \ell=(b+\tau a)/2,\qquad (c_j,d_j)=2^{j-1}(a_j,b_j).
+\]
+The scaling makes the base finite at every fixed precision. In these
+coordinates the substituted series on \pg{series} is
+\[
+ (u-x)\left(a+(2\ell-\tau a)x^2+
+ 2\sum_{j\ge1}(c_j+d_jx^2)\bigl(u(u-x)\bigr)^j\right).
+ \tag{8}
+\]
+Modulo \(2^m\), all actual input pairs beyond \(j=m\) vanish. To obtain
+the next base, keep the series through \(u^{m+1}\) and use the table on
+\pg{series}. Only the constant and linear terms can require an extra bit
+before a final halving, and these use only \(v,a,\ell,c_1,d_1\).
+
+\lead{Precision lemma.}
+At a fixed type, take two inputs lifting the same \emph{reachable}
+base residue modulo 4 from Check A on \pg{finite}. Take \(Z\) even.
+If their difference is \(2^m\xi\) for \(m\ge2\), the outputs agree
+modulo \(2^m\). Their difference divided by \(2^m\), reduced modulo two,
+is the linear map in Check B. No claim about other residues is needed.
+
+\lead{Why the finite test proves the lemma.}
+Before a possible final halving, every coefficient at bounded degree is
+an integral rational expression in finitely many coordinates with unit
+denominator. Inversion starts by dividing by the norm of the constant
+pair and then proceeds in ascending degree. For the scalar use the expression
+\[
+ Z'=\frac{AZ+2B}{(C/2)Z+D}.
+\]
+The formulas on \pg{scalar} make \(C/2\) and \(2B\) integral expressions
+and the denominator is odd. For an integral rational expression \(f\)
+of this kind, expanding at \(2^m\xi\) gives a linear term \(2^m df(\xi)\)
+and an error divisible by \(2^{2m}\), by multiplication and inversion of
+units. Even after one halving the error is divisible by \(2^{m+1}\).
+
+Thus one-coordinate increments by 4 checked modulo 8 prove integrality
+of the divided derivative and determine it modulo two. The undivided
+derivative modulo four depends only on the input modulo four. For
+\(Z'\) no final halving occurs, so only the parity of \(Z\) is needed.
+
+
+\fresh{Three reproducible checks}{finite}
+\lead{A. Reachability and parity.}
+Start at type 2 with the expansion of \(R_2\) and \(z=0\).
+Propagate the base modulo 4 and \(z\) modulo two. There are 81 states.
+The initial state enters a closed set of 80 after one step. From each
+of these 80 states every one of the 80 can be reached in exactly nine steps.
+Assign each state of the closed set weight 1 if \(r\ge2\) and \(d_1\) is
+odd, and 2 otherwise. Counting both edges, the total incoming weight at
+each state is twice its weight. Each pair \((r,z\bmod2)\) has weight 16
+out of 128.
+
+\lead{B. The linear maps on differences.}
+In the precision lemma use coordinates
+\((v,a,\ell,c_1,d_1,Z)\) in that order. Encode a binary column by
+the sum of \(2^i\) over its nonzero coordinates numbered from zero.
+The maps for the even and odd child at types \(0,1,2,3\) are respectively
+\((A,B),(B,A),(C,D),(D,C)\), with columns
+\[
+\begin{array}{c|rrrrrr}
+  & v & a & \ell & c_1 & d_1 & Z\\ \hline
+ A&0&3&4&4&4&32\\
+ B&58&58&5&4&4&32\\
+ C&27&31&4&4&0&32\\
+ D&0&47&5&4&0&32
+\end{array}
+\]
+Inputs \(c_j,d_j\) with \(j\ge2\) enter (8) with a factor 2 in degrees
+at least two. They do not affect the halved coordinates \(v',\ell'\)
+or the scalar. Output pairs of index at least two have an extra factor 2.
+Thus all omitted columns and rows vanish. The check increments one
+coordinate at a time at each of the 81 reachable base residues, including
+the initial one. Compute edges first on representatives. The precision
+lemma at those representatives then proves inductively that every actual
+transition has the computed residue.
+
+Starting at type 0, each of
+\(
+ P=100,\ Q=01100
+\)
+returns to type 0. Both products of the indicated maps have columns
+\((0,0,31,31,31,32)\). This product is idempotent, and its last
+coordinate is independent of the base increment.
+
+\lead{C. Two complementary translations.}
+The base alone modulo 8 has 502 reachable states, 115 of type 0.
+At each type-0 start, apply \(P\) twice, then \(Q\) twice.
+After the two copies of each word the base is fixed modulo 8 by
+that word. At its fixed residue the word's scalar matrix has determinant
+1 modulo 4 and even lower-left entry. It acts as a translation modulo 4.
+The translations for \(P,Q\) are \((0,2)\) in 59 cases and \((2,0)\)
+in 56. Base precision 8 supplies scalar precision 4.
+
+
+\fresh{Lifting the two translations}{lifting}
+Use a repeated word \(F\), either \(P\) starting at a type-0 input,
+or \(Q\) starting after at least two copies of that \(P\). In Check C,
+let \(2e_F\) denote the translation for \(F\), with \(e_F=0\) or \(1\).
+The pair has \(e_P+e_Q=1\). The \(Q\) case allows any longer initial
+run of \(P\)'s because its starting residue is already fixed modulo 8.
+
+Write \((G_i,z_i)\) for the successive states under iteration of \(F\),
+starting at \(i=0\), and \(\Delta_k T_i=T_{i+2^k}-T_i\).
+
+\lead{Lemma 2.}
+For all \(k\ge0,\ i\ge k+2\) one has
+\[
+ \Delta_k G_i\equiv0\pmod{2^{k+3}},\qquad
+ \Delta_k z_i\equiv 2^{k+1}e_F\pmod{2^{k+2}}.
+ \tag{9}
+\]
+
+\lead{Proof.}
+The initial case is exactly Check C. Suppose (9) holds at \(k\).
+Since the base evolves independently, Check B shows that the residues
+of \(\Delta_k G_i/2^{k+3}\) modulo two evolve by the same idempotent
+linear map at every step. Hence they are constant from \(i=k+3\)
+onwards. For these indices
+\[
+ \Delta_{k+1}G_i=\Delta_k G_i+\Delta_k G_{i+2^k}\equiv0\pmod{2^{k+4}}.
+\]
+
+For the scalar compare the two outputs after one more \(F\).
+Change only the base first. For the whole word, the differential
+from the base to \(Z=2z\) is zero modulo two. Consequently this
+change contributes zero modulo \(2^{k+4}\) to \(Z\), or zero modulo
+\(2^{k+3}\) to \(z\).
+
+At fixed base, the exact multiplier of the difference of scalar inputs
+is
+\[
+ \frac{AD-BC}{(Cz_i+D)(Cz_{i+2^k}+D)}\equiv1\pmod4,
+\]
+where the matrix belongs to the full word. Its determinant is 1 modulo
+4 by Check C. Since the input difference is even and \(C\) is even, the
+two odd denominators agree modulo 4, and their product is 1 modulo 4.
+By the induction hypothesis the input difference is divisible by
+\(2^{k+1}\). We have proved
+\[
+ \Delta_k z_{i+1}\equiv\Delta_k z_i\pmod{2^{k+3}} .
+\]
+Summing the increments at \(i\) and \(i+2^k\) now gives the second
+congruence at level \(k+1\). \hfill\(\square\)
+
+
+\fresh{Changing a single bit at a fixed length}{switch}
+For level \(k\ge0\), let \(j=k+2\). Read strings from left to right.
+Consider two words of equal length,
+\[
+ A_k=00\,P^{\,j+5\cdot2^k}Q^j,\qquad
+ B_k=00\,P^j Q^{\,j+3\cdot2^k}.
+\]
+The common length is \(l_k=2+8j+15\cdot2^k\). The two leading zeros
+send all inputs to type~0.
+
+\begin{center}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}llcll@{}}
+\toprule
+\multicolumn{2}{l}{\tabhead Common start} &\tabhead Extra \(P\)'s &
+ \tabhead Common run &\tabhead Extra \(Q\)'s\\
+\midrule
+\(A_k\)&\(00\,P^j\)&\(\color{sea}P^{5\cdot2^k}\)&\(Q^j\)&\(\text{---}\)\\
+\(B_k\)&\(00\,P^j\)&\(\text{---}\)&\(Q^j\)&\(\color{sea}Q^{3\cdot2^k}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Lemma 3.}
+After either word, from the same reachable input, the types agree and
+\[
+ G_A-G_B\equiv0\pmod{2^{k+3}},\qquad
+ z_A-z_B\equiv2^{k+1}\pmod{2^{k+2}} .
+ \tag{10}
+\]
+The same congruences hold after any common continuation.
+
+\lead{Proof.}
+Compare both words with the shorter \(00P^j Q^j\). The extra
+\(P\)'s give five increments from (9), each after at least \(j\) repetitions.
+Their combined scalar contribution is \(2^{k+1}e_P\) modulo
+\(2^{k+2}\). The base still agrees modulo \(2^{k+3}\).
+
+At every subsequent common digit, the base agreement persists by the
+precision lemma. The change in \(Z\) from the base alone vanishes
+modulo \(2^{k+3}\). Thus it has no effect modulo \(2^{k+2}\) on \(z\).
+The fixed-base scalar map preserves the valuation of a difference,
+so it preserves either of the residues \(0,2^{k+1}\) modulo \(2^{k+2}\).
+This accounts for the remaining \(Q^j\) in the first comparison.
+
+In the second comparison the extra \(Q\)'s give three increments,
+with scalar contribution \(2^{k+1}e_Q\). The two starting residues
+for the \(Q\) runs agree modulo 8. Since the translations are
+complementary, subtraction gives (10). The argument for common
+digits also proves the last assertion. \hfill\(\square\)
+
+\lead{Interpretation.}
+The replacement changes bit \(k+1\) of the scalar, numbering bits
+from zero. It leaves its parity and every lower bit unchanged.
+Higher bits need not be preserved.
+
+
+\fresh{From binary words to natural densities}{frequency}
+Fix a binary prefix of \(n-1\) beginning with 1, followed by \(L\)
+independent fair bits. The corresponding labels are again independent
+fair bits. Check A implies that each pair \((r,z\bmod2)\) has limiting
+probability \(1/8\), uniformly over the prefix. Indeed the ninth power of
+the transition matrix on the closed class has every entry at least
+\(2^{-9}\). Removing the mass common to every row gives a contraction
+factor at most \(1-80/512\) in total variation. Its stationary weights
+are those of Check A.
+
+\lead{Higher bits.}
+Fix \(K\ge1\). Give each \(k=0,\ldots,K-1\) a disjoint region of
+\(\lfloor L/K\rfloor\) free labels. Divide each region into disjoint
+slots of length \(l_k\), discarding incomplete slots. At level \(k\)
+a slot equals \(A_k\) or \(B_k\) with probability \(2^{1-l_k}\).
+With probability tending to one, every region contains such a slot.
+
+In that event select the first successful slot per region. Condition on
+the selected locations and all labels outside the selected slots.
+The choices inside are independent and fair, since switching a selected
+word preserves the selection rule. Conditional on success, the complement
+of any one selected slot therefore contains no information about which
+of its two permitted strings was chosen. Every switch preserves the final type
+and parity. Two choices first differing at the smallest level \(k\)
+give different residues modulo \(2^{k+2}\) by (10), since changes at
+higher levels leave these bits alone. Thus the \(2^K\) possibilities
+run through all residues of the fixed parity modulo \(2^{K+1}\) once.
+
+It follows that \(z\) is uniform modulo each fixed power of two
+conditional on the type, in the limit. For ordinary initial intervals,
+partition \(0\le n-1<N\) using the set bits of \(N\) into aligned binary
+blocks of distinct sizes \(2^L\). Every positive starting point fixes
+a prefix. Split the block starting at zero by the position of the leading
+one, treating zero separately. The total size of all blocks with bounded
+\(L\) is bounded. Uniformity in every longer prefix proves the same limit.
+
+By (7) the event \(E(n)=j\) for \(j\ge1\) is one residue modulo \(2^j\)
+in each exceptional type. Its relative density is \(2^{-j}\).
+An actual zero must hit a prescribed residue at every precision, so its
+upper relative density is at most \(2^{-K}\) for every \(K\).
+This proves Theorem B. \hfill\(\square\)
+
+\reason{A zero requires equality in the 2-adic integers. Membership in a single finite congruence class only gives a necessary test. The next page bounds the number of orders that can pass such a test.}
+
+
+\fresh{A quantitative bound on possible zeros}{rate}
+The same replacements give an explicit asymptotic saving. This argument
+does not require a mixing estimate with a state space that grows with
+the precision.
+
+\lead{Corollary.}
+As \(N\) tends to infinity,
+\[
+ \#\{1\le n\le N:D_n=0\}=O\!\left(\frac{N}{\log\log N}\right).
+\]
+
+\lead{Proof.}
+Use the free-bit model of \pg{frequency}. For \(L\) sufficiently large take
+\[
+ K=\lfloor\log_2\log_2 L\rfloor-6 .
+\]
+Then \(2^K\) is comparable to \(\log L\) and
+\[
+ l_{K-1}=2+8(K+1)+15\cdot2^{K-1}
+ \le \tfrac12\log_2 L
+\]
+for all sufficiently large \(L\). Each level has at least
+\(c L/(K\log L)\) disjoint slots for some absolute constant \(c>0\).
+Their individual success probabilities are at least \(L^{-1/2}\).
+By independence within a region and a union bound, the probability
+of failure at any level is at most
+\[
+ K\exp\!\left(-\frac{c\sqrt L}{K\log L}\right)
+ =o(1/\log L).
+\]
+For each successful assignment of the outside labels and selected
+locations, at most one of the \(2^K\) choices can be a zero. Indeed,
+the type is fixed, and (7) prescribes either a single target residue
+modulo \(2^{K+1}\) or no possible zero. The conditional probability
+is at most \(2^{-K}\), even without knowing the parity distribution.
+The total probability is \(O(1/\log L)\), uniformly over fixed prefixes.
+
+In the binary partition of \(0\le n-1<N\) the blocks with
+\(L<\tfrac12\log_2 N\) have combined size \(O(\sqrt N)\), because each
+block size occurs at most twice. For every remaining block
+\(\log L\) is comparable to \(\log\log N\). Summing proves the bound.
+\hfill\(\square\)
+
+\lead{What remains.}
+For an individual order in type 0 one still has to exclude the exact value
+\(z_n=0\) except at 4. In type 1 the forbidden value is \(z_n=-1\).
+Theorem A covers some orders in both types uniformly in the exponent.
+Theorem B allows arbitrarily high finite valuations. Neither argument
+decides whether an uncovered order hits its target exactly.
+
+
+\fresh{Reproduction and sources}{checks}
+The two arguments use different finite computations. Each can be replayed
+with integer and rational arithmetic in the accompanying \fn{code/} directory.
+The tested interpreter is CPython 3.13.17 with assertions enabled.
+
+\lead{Theorem A.}
+Run \fn{python -I -B rays.py}. The independent order-16 example uses
+elimination modulo 37. The larger verification uses (4) in the integers
+with exact division, evaluates (3) and checks that all 2,048 odd parts
+reach a certified order. Its largest starting multiplier is 16.
+
+\lead{Theorem B.}
+Run \fn{python -I -B word\_checks.py}. For a check at base precision
+\(2^m\), store the pair of coefficients at each degree through \(m+1\).
+Reduce \(x^2\) to \(2u-1-x\) in products. For a unit \(c+dx\) at \(u=0\),
+the inverse pair is \((c-d,-d)/(c^2-cd+d^2)\). Higher coefficients
+are found by equating the product to 1 in increasing degree. Use extra
+bits before any halving as on \pg{precision}.
+
+Starting at \(n=2\), add both children of each previously unseen state
+until no new state appears. The parity check also verifies stationary
+balance and the nine-step reachability relation. For the differential
+check compute each increment by 4 at precision at least 8, including
+the factor 2 on the scalar. Iterate both strings at the 115 specified
+bases to check the translations. The separate \fn{direct.py} compares
+the coordinates to rational moment systems at orders 2 through 48.
+That comparison is diagnostic. The finite premises are Checks A--C.
+
+\lead{Sources and credit.}
+Guo-Niu Han, \href{https://arxiv.org/abs/2612.26228v3}{\emph{Nonvanishing of the Hankel determinants of Stern's diatomic sequence}},
+v3, Theorem 1.1 and Section 5.1, supplies (5) and states the conjecture.
+The shifted input is cited there from his
+\href{https://arxiv.org/abs/1406.1593}{\emph{Hankel continued fraction and its applications}},
+\emph{Advances in Mathematics} 303 (2016), 295--321, Proposition 1.4.
+
+The \href{\reglink}{Left to Solve statement} credits \texttt{@cenyejinxi}.
+We use the prior parity work of Harry-Jing and IvanTrendafilov.
+Related AFTD results include a \href{https://rainwangphy.github.io/aftd-platform/d/stern_diatomic_shift_one_density/}{density bound},
+\href{https://rainwangphy.github.io/aftd-platform/d/stern_diatomic_power_successor_all_shifts/}{successors of powers of two}
+and \href{https://rainwangphy.github.io/aftd-platform/d/stern_diatomic_dyadic_lifted_edges/}{selected powers}.
+See \fn{SOURCES.md} for the scope and collaborators.
+
+\reason{Produced by OpenAI Codex using GPT-6.3 Astra. Internally reviewed written mathematics with exact finite computations. No Lean verification, outside peer review or official acceptance is claimed.}
+\end{document}

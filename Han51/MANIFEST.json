@@ -1,0 +1,48 @@
+{
+  "problem": "Han51",
+  "edition": "Shifted Hankel determinants of Stern's sequence, December 2026",
+  "entry": "README.md",
+  "scope": "Infinite families, a valuation distribution and an upper bound on the number of zeros. The universal claim remains open.",
+  "files": {
+    ".gitattributes": {
+      "bytes": 21,
+      "sha256": "a04c1ecee5f831666e805f64d7ab9b1f22cbb8550d7ca83bdad379e5f9a7439c"
+    },
+    "code/direct.py": {
+      "bytes": 4162,
+      "sha256": "ea115ecc73f926569452840da4d24f491fd114b08e3d4e598543afc2025aef43"
+    },
+    "code/dynamics.py": {
+      "bytes": 5728,
+      "sha256": "fff4713ed3fc2b5560a724b7d1f9c3a7894f597411ceb3ffbdfd05cba225be37"
+    },
+    "code/rays.py": {
+      "bytes": 4486,
+      "sha256": "520730bb5f895b22ce234cb5d40eb6cbf69763802003f7c83f47c19c772f7ec9"
+    },
+    "code/word_checks.py": {
+      "bytes": 4827,
+      "sha256": "1ade0e36dcc509b99213021165c634562404c07a9731c29c6d69b1cb01b41c16"
+    },
+    "Han51.pdf": {
+      "bytes": 282394,
+      "sha256": "5fb7ef1893be45782577dbdace1cc0a84504f82883c1939c9962c5876b9c812a"
+    },
+    "paper/Han51.tex": {
+      "bytes": 36173,
+      "sha256": "794e767b8d90ba8bee3cd3bd9eee79031f91c59ce69b792d56f67abb3a710a53"
+    },
+    "README.md": {
+      "bytes": 1780,
+      "sha256": "4487c9a1c034dcae5e91970a93271dd2390c427588aa4fa52104abd2590cdcda"
+    },
+    "SOURCES.md": {
+      "bytes": 4182,
+      "sha256": "5a8f04d1c831b2202599fa4771a352f2a897bbb45dc49871f7005e5cb39fdd9a"
+    },
+    "VERIFICATION.md": {
+      "bytes": 2867,
+      "sha256": "af98f62383da69b7c3ef0a5035e62684fb2124c05f46571cca373fe2b89627ae"
+    }
+  }
+}
