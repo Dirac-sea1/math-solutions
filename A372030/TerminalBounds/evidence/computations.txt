@@ -1,0 +1,91 @@
+check_transfer.py
+constants PASS z2 4291069/12500000000 z1 78483041/1000000
+direct PASS n 4000000 p 67300224107 q 4253220660014 h 586803 max_e 6426779
+label array sha256 (native uint32, unused zeroth word included) 727e5b88f93530a9bbce8b9cdc74d5c8d701278f752fb0321310c2856daedf71
+independent blocked-start certificate PASS n 4000000 h 586803
+check_single_hypothesis.py
+constants PASS z2 4291069/12500000000 z1 78483041/1000000
+tail margins PASS retained 4457/2205 v0 1905314279/4900000000000 a 1773143039/16180000000
+gains PASS induction 4136009/784000000000 H3 324867/61000000000
+direct PASS n 4000000 p 67300224107 q 4253220660014 h 586803 max_e 6426779
+label array sha256 (native uint32, unused zeroth word included) 727e5b88f93530a9bbce8b9cdc74d5c8d701278f752fb0321310c2856daedf71
+rational direct 1247642799441 minimum slacks for nonempty prefixes (11176464036, 6) (734867430616900000, 300000)
+strong base PASS range 300000 4000000 minimum cleared slack, index (365992208823700000, 300000)
+check_queue.py
+rational queue 1247642799441 minimum slacks for nonempty prefixes (11176464036, 6) (734867430616900000, 300000)
+selected rows 2302296 label and index totals 7126093896915 4435246053981
+all prefixes 0 through 4000000 passed
+positive 61/98, positive 100000/160669, skips 67300224107 4253220660014 586803
+stronger induction base since 300000, min scaled slack and index (365992208823700000, 300000)
+skip bound above 1150, min scaled slack and index (1463473, 1151)
+max skips per row 7 maximum even label 6426779
+SHA-256 of little-endian label words with zero at offset 0 727e5b88f93530a9bbce8b9cdc74d5c8d701278f752fb0321310c2856daedf71
+positive rank displacement with horizon 4000000 is 580403
+check_shift.py
+PASS 1200 rows, 4799 shift identities, 358801 matched cutoffs
+Inversions at last prefix 158
+check_prefixes.py
+unique verified prefix 4000000 trace 727e5b88f93530a9bbce8b9cdc74d5c8d701278f752fb0321310c2856daedf71
+K H W T distinct inverted targets 586803 586803 580403 565410 512273
+actual occupied lower interval 6426779 missing 0
+maximum lag (label, first, fill) 9 (1096519, 682466, 682475)
+maximum concurrent vacancies and first row 7 487470
+maximum open crossings and first row 11 2579660
+width frequencies [(0, 3421259), (1, 505016), (2, 66225), (3, 6900), (4, 565), (5, 31), (6, 3), (7, 1)]
+lag frequencies [(1, 467063), (2, 81737), (3, 33910), (4, 2933), (5, 1066), (6, 70), (7, 19), (8, 2), (9, 3)] maximum 9
+inversions by blocker [('chain', 21393), ('direct', 565410)]
+target multiplicities [(1, 449499), (2, 52272), (3, 9432), (4, 915), (5, 133), (6, 17), (7, 3), (8, 2)] maximum 8
+positive terminal targets by (incoming, direct) [((1, 1), 449499), ((2, 1), 14304), ((2, 2), 37968), ((3, 1), 116), ((3, 2), 5858), ((3, 3), 3458), ((4, 2), 139), ((4, 3), 537), ((4, 4), 239), ((5, 3), 29), ((5, 4), 90), ((5, 5), 14), ((6, 3), 1), ((6, 4), 7), ((6, 5), 9), ((7, 4), 1), ((7, 5), 1), ((7, 6), 1), ((8, 6), 2)]
+source depths of direct terminals [(0, 450779), (1, 87089), (2, 20635), (3, 5218), (4, 1258), (5, 320), (6, 84), (7, 22), (8, 5)]
+rank shifts [(-8, 2), (-7, 3), (-6, 17), (-5, 133), (-4, 915), (-3, 9427), (-2, 52135), (-1, 443388), (0, 2987346), (1, 440368), (2, 59363), (3, 6338), (4, 534), (5, 28), (6, 2), (7, 1)] max 7
+minimum integer slack for T > 0 and index (37681, 7)
+checkpoints i K H W T
+1 0 0 0 0
+2 0 0 0 0
+4 0 0 0 0
+8 1 1 1 1
+16 3 4 4 3
+32 4 4 4 4
+64 8 8 8 8
+128 17 17 17 16
+256 35 35 34 33
+512 75 75 73 72
+1024 141 142 140 138
+1150 157 157 155 154
+2048 271 271 269 264
+4096 555 555 552 540
+8192 1121 1121 1115 1078
+16384 2336 2336 2320 2232
+32768 4770 4770 4728 4588
+65536 9559 9560 9466 9204
+131072 19062 19062 18869 18363
+262144 38254 38254 37846 36876
+300000 43805 43805 43326 42250
+524288 77093 77093 76248 74324
+1048576 153964 153965 152245 148365
+2097152 308030 308030 304665 296839
+4000000 586803 586803 580403 565410
+PASS for these finite data only. No holes below the deep cutoff in any tested prefix.
+check_inverse.py
+K W T targets 586803 580403 565410 512273
+type [('direct odd', 565410), ('odd link', 21393)]
+lags [(1, 467063), (2, 81737), (3, 33910), (4, 2933), (5, 1066), (6, 70), (7, 19), (8, 2), (9, 3)] first longest 9 (1096519, 682466, 682475)
+source depth [(0, 450779), (1, 87089), (2, 20635), (3, 5218), (4, 1258), (5, 320), (6, 84), (7, 22), (8, 5)]
+multiplicity [((1, 1), 449499), ((2, 1), 14304), ((2, 2), 37968), ((3, 1), 116), ((3, 2), 5858), ((3, 3), 3458), ((4, 2), 139), ((4, 3), 537), ((4, 4), 239), ((5, 3), 29), ((5, 4), 90), ((5, 5), 14), ((6, 3), 1), ((6, 4), 7), ((6, 5), 9), ((7, 4), 1), ((7, 5), 1), ((7, 6), 1), ((8, 6), 2)]
+active 11 2579660 vacancies 7 487470 [(0, 3421259), (1, 505016), (2, 66225), (3, 6900), (4, 565), (5, 31), (6, 3), (7, 1)]
+PASS finite inversion enumeration by prefix maxima
+check_feedback.py
+coefficient 4/5 lower density 26497/118755 above 2/9 by 107/118755
+coefficient 7/9 lower density 16783208/74535275 above 9/40 by 102169/596282200
+exact feedback coefficients and induction margins PASS
+through 4097 H K T 555 555 540 forced later losses 264 classes [2048, 1025, 512, 512]
+PASS finite recurrence including base m=0 and both parities
+check_windows.py
+trace 4000000 K 586803 H 586803 B 767 P 95938 prefix probes 32
+finite rank cost 580403 positive finite permutation displacement 580403
+all vacancies below largest even label 0 holes under rank cutoff 0
+largest M_b 3
+distinct ancestor incidences across exact-depth classes 5999993
+large dyadic scales checked 4
+PASS finite bookkeeping, not an asymptotic estimate on K
+PASS finite checks. The all-length rank bound remains open.

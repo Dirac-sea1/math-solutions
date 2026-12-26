@@ -1,0 +1,180 @@
+{
+  "sequence": "A372030",
+  "edition": "Direct blockers and inversion counts, December 2026",
+  "entry": "README.md",
+  "scope": "Written counting and quadratic estimates, conditional Lean transfer, finite computation. No full proof of the conjecture.",
+  "files": {
+    ".gitattributes": {
+      "bytes": 21,
+      "sha256": "a04c1ecee5f831666e805f64d7ab9b1f22cbb8550d7ca83bdad379e5f9a7439c"
+    },
+    "DirectBlockers.pdf": {
+      "bytes": 243494,
+      "sha256": "ad2ea1552f291f5fb91f4cde4d4e40138431b99b0918bb4cf916022e910b76f4"
+    },
+    "LICENSE": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "NOTICE": {
+      "bytes": 1914,
+      "sha256": "138a1d7917ce7c1a1502fa7df352ca21a28a60e68d0159730684025a5be2bf2e"
+    },
+    "README.md": {
+      "bytes": 3084,
+      "sha256": "d70def7586a424dbc0c707d6a180df981f57dfea7bcde7b0e8ee1fbeac9dd034"
+    },
+    "SOURCES.md": {
+      "bytes": 5929,
+      "sha256": "b39f3244adcfc52919bd621e4b9ebc1b9b9d79f906ba1cb8644d6e77829c320b"
+    },
+    "VERIFICATION.md": {
+      "bytes": 8511,
+      "sha256": "ea785be9566bcf552b1fc72a0d22a090c91fb92d6c42ce9ad162dbd6e8508ce4"
+    },
+    "evidence/computations.txt": {
+      "bytes": 5589,
+      "sha256": "ae4613cd63577ede9252811c854b046ba7c2afb553ff47ba6097ae29cf8847c3"
+    },
+    "evidence/lean-1.json": {
+      "bytes": 23589,
+      "sha256": "f412bad95ec4ecdab0071646485595f2127ec21e8b05366e24c77fd398db63a0"
+    },
+    "evidence/lean-2.json": {
+      "bytes": 23589,
+      "sha256": "e38d4253bdbee9ca764b15faaed094e037ce15c6946d5e889c6362466868329d"
+    },
+    "lean-files.json": {
+      "bytes": 7746,
+      "sha256": "02447ba1088ca101241e876dc9552f99ba798e8eb5663397bbc49fe9133aad32"
+    },
+    "paper/DirectBlockers.tex": {
+      "bytes": 32916,
+      "sha256": "bb29f637f13ebb1471540b579fa995bb282d72e830a0b3904fa9c032719b9743"
+    },
+    "proof/Audit.lean": {
+      "bytes": 6804,
+      "sha256": "577792209aca895d14178e732b36c4705704d8931a8d44e5c3b109696cf76abb"
+    },
+    "proof/EndpointBound.lean": {
+      "bytes": 4579,
+      "sha256": "77af195153d099c5976c066a6e8ca1bff602f3f3144c999c6193542c22a4d46e"
+    },
+    "proof/IdealCount.lean": {
+      "bytes": 5604,
+      "sha256": "cda51afc084ccac73dd996049da489b7a3bb0a03c327978a84800d6cb950cba7"
+    },
+    "proof/IntegerInputs.lean": {
+      "bytes": 2599,
+      "sha256": "0eb738f8fe3562bc91cfe311250873579161bb8a90ea9a6e9f4b14353dfe905c"
+    },
+    "proof/LateRanks.lean": {
+      "bytes": 5329,
+      "sha256": "c59da9d23e5d2c31e888a5d0ff2e0e6283ae88504bb3c7f9002cc40e1de6cff4"
+    },
+    "proof/OMAReductions/R_oeis_a372030_R2.lean": {
+      "bytes": 13695,
+      "sha256": "664fec8bcfe0a36c49622025e74c8e6d1bf6e30023f42301cf007ab04ef2558e"
+    },
+    "proof/OMAReductions/R_oeis_a372030_R2_H2_R1.lean": {
+      "bytes": 3506,
+      "sha256": "988a3cad7647275ce10301333e1b51b0a38ce85821396660c303ab678f0020f3"
+    },
+    "proof/OMAStatements/S_oeis_a372030.lean": {
+      "bytes": 2045,
+      "sha256": "1cba4b4fa45d613c011e94196d8de3dc1e92f38dde6019a6a4dc687ffe7bf1fc"
+    },
+    "proof/PathClosure.lean": {
+      "bytes": 1825,
+      "sha256": "24093c78c91ad8356cfb76e1df47917dcd79270e6b73052a87bba181a9d2dd77"
+    },
+    "proof/PathCost.lean": {
+      "bytes": 5063,
+      "sha256": "98d91288abba019cd43bdb90e80e07a768b10b5877bfe1fd5522102a31f10ee1"
+    },
+    "proof/PathDescent.lean": {
+      "bytes": 6498,
+      "sha256": "ea48c3af659c84c978323736eb530ba45e68f6c25f72d20852fc85b809ac896f"
+    },
+    "proof/PhysicalCount.lean": {
+      "bytes": 4731,
+      "sha256": "83694420b2bf4fd5e8b2efbf082c0ceef95ac97fd55c4c1cd315897ab470f824"
+    },
+    "proof/RankBudget.lean": {
+      "bytes": 4888,
+      "sha256": "b8e92bce64ac5e99e93eae441e7df7f072d15f53e968cebffaa69bdea05ce1af"
+    },
+    "proof/RankComparisons.lean": {
+      "bytes": 9122,
+      "sha256": "011e23cf3b287bbae1cb2469c140b8b82444ca96f24a0adcd69b26ececde2955"
+    },
+    "proof/RankLayers.lean": {
+      "bytes": 5220,
+      "sha256": "259f26b4aea9c52783e7650e9d53f50b6ad5b58a7302d717fcefb80e92936888"
+    },
+    "proof/RankOrder.lean": {
+      "bytes": 5033,
+      "sha256": "edb3928178107b40aee654bb3f5ff11541106d6d144109f8bf8e0cc1afc6b45a"
+    },
+    "proof/RankProfile.lean": {
+      "bytes": 4937,
+      "sha256": "436db03b917df0aa703796adf37682bc7d6795bdafb314fcb2ca07e633c27c74"
+    },
+    "proof/RankTail.lean": {
+      "bytes": 5930,
+      "sha256": "ce8d9ab29f176686431e6de07af5d332b4566fad62bff424234ad6331938ac7f"
+    },
+    "proof/RemoveDescent.lean": {
+      "bytes": 4187,
+      "sha256": "387ea9b09d158b7ddd6a9d4efe18dbc49c54681f37e47f812a2b61e4f674adab"
+    },
+    "proof/TwoPathTransfer.lean": {
+      "bytes": 5415,
+      "sha256": "a2e30dcf7e80b04b741475f3dbc123125113c52ef4fcfc332aa093ca6e8755c1"
+    },
+    "proof/TwoPathWeights.lean": {
+      "bytes": 5174,
+      "sha256": "8e499d790c9f6992187ba941fb4419ef51fb02c0035c9dd0e514933d399276cf"
+    },
+    "verification/check_feedback.py": {
+      "bytes": 3875,
+      "sha256": "6b94becf88ec15e1dff945a1cac7e2af0e7450c1788c0b69a72eb086562e2aa7"
+    },
+    "verification/check_inverse.py": {
+      "bytes": 3652,
+      "sha256": "6d88d5238d92e16d970c9dab2a175e1b8065151cb15ab3836b572d61fdb2e4ee"
+    },
+    "verification/check_prefixes.py": {
+      "bytes": 6194,
+      "sha256": "e926e3219ea89ca20b0c6e23f60d512314486b4bdaf52c9f0a7807467865ed7f"
+    },
+    "verification/check_queue.py": {
+      "bytes": 4344,
+      "sha256": "3ac13651564f583eb9abe72f33f9cee3338ac77bfa90373f7d6151f2276f4b01"
+    },
+    "verification/check_shift.py": {
+      "bytes": 2958,
+      "sha256": "889727793c41a1c46b679ea27fbb6d6e0a7f61ad8ee352273bd1bc4173ad45cd"
+    },
+    "verification/check_single_hypothesis.py": {
+      "bytes": 2556,
+      "sha256": "759f309df03e3ee21c903234b3ee7824fa2f252dfcd4c1c93875cfcda086ebca"
+    },
+    "verification/check_transfer.py": {
+      "bytes": 3583,
+      "sha256": "e2698f80f78bc4ae77941c421e5d800a780f59e8154f9591974c368d15823ff1"
+    },
+    "verification/check_windows.py": {
+      "bytes": 5352,
+      "sha256": "35a149b923446404192002d030c6127f8b2063397b229c3146c3f692726bec56"
+    },
+    "verify_computations.py": {
+      "bytes": 4653,
+      "sha256": "a4772fb2f133f7dd4160c7fc193f0aa7ea3c675dcc2dd56d63a4e1cb14e1b6ca"
+    },
+    "verify_lean.py": {
+      "bytes": 5940,
+      "sha256": "71a9f1139762e48356ea4b332f7007a726014833c337de5437615c7e0f7877f4"
+    }
+  }
+}

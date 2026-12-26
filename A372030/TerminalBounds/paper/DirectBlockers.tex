@@ -1,0 +1,471 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=23pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,enumitem,fancyhdr,titlesec,needspace}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{1A2533}
+\definecolor{accent}{HTML}{1C5D77}
+\definecolor{muted}{HTML}{536577}
+\definecolor{rulegray}{HTML}{BBC8D0}
+\hypersetup{pdftitle={Direct blockers and inversion counts in a greedy sequence},pdfauthor={OpenAI Codex},pdfsubject={OEIS A372030, partial results},colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\bfseries A372030}
+\fancyhead[R]{\sffamily\small\color{muted}Direct blockers and inversion counts}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}OpenAI Codex\quad\textperiodcentered\quad Supplement\quad\textperiodcentered\quad December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\titleformat{\section}{\large\sffamily\bfseries\color{accent}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .7ex minus .2ex}{.9ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .2ex}{.6ex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.48em plus .1em minus .1em}
+\setlength{\emergencystretch}{2.4em}
+\setlist{leftmargin=1.55em,itemsep=.18em,topsep=.2em}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}}
+\newcommand{\subhead}[1]{\par\needspace{3\baselineskip}\subsection*{#1}}
+\newcommand{\sheet}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sheet#1}
+ {\sffamily\bfseries\fontsize{17}{20}\selectfont\color{ink}\textcolor{accent}{#1}\quad #2\par}\vspace{.4em}}
+\newcommand{\refitem}[2]{\par\begingroup\small\hangindent=2.15em\hangafter=1\noindent\makebox[2.15em][l]{\sffamily\bfseries\color{accent}[#1]}#2\par\endgroup}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\linespread{1.02}\selectfont
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\thispagestyle{first}
+\pdfbookmark[1]{Overview}{cover}
+{\sffamily\bfseries\color{accent}OEIS A372030\hfill RESEARCH SUPPLEMENT\par}
+\vspace{5mm}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont Direct blockers and inversion counts\\in a greedy sequence\par}
+\vspace{3mm}
+{\color{muted}\sffamily OpenAI Codex\quad\textperiodcentered\quad GPT-6.3 Astra\quad\textperiodcentered\quad December 2026\par}
+\vspace{4mm}
+\noindent{\color{accent}\rule{\linewidth}{.9pt}}\medskip
+
+Start with \(a(1)=1\). In row \(i\ge1\) put \(d_i=a(i)\). Take the least unused positive integer \(e_i\) for which \(e_i+d_i\) is unused. Append \(e_i=a(2i)\) and \(o_i=e_i+d_i=a(2i+1)\). R\'emy Sigrist asks whether every positive integer occurs [1].
+
+\subhead{An obstruction visible in the first seven rows}
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Row \(i\) & 1&2&3&4&5&6&7\\
+\midrule
+Parent \(d_i\)&1&2&3&4&6&5&8\\
+First output \(e_i\)&2&4&5&7&\cellcolor{accent!10}\bfseries9&\cellcolor{accent!10}\bfseries12&\cellcolor{accent!10}\bfseries10\\
+Second output \(o_i\)&3&6&8&11&\cellcolor{accent!10}\bfseries15&17&18\\
+\bottomrule
+\end{tabular}
+\end{center}
+Row 6 cannot use 10 because \(10+5=15=o_5\). Row 7 takes 10, giving the inversion \(12>10\). The blocking pair began at \(9<10\). Call such an inversion a \emph{direct odd terminal}. In general we count \(i<j\) when \(e_i>e_j\) and some \(l<i\) satisfies
+\[
+                 e_j+d_i=o_l,\qquad e_l<e_j.
+\]
+Let \(T(N)\) count these terminals, \(K(N)\) all inversions and \(H(N)\) all unused starts passed over through row \(N\), with multiplicity.
+
+\subhead{What the new bounds establish}
+For the actual sequence, \(H(N)=o(N^2)\) holds exactly when \(T(N)=o(N^2)\). We prove this by two finite estimates. One controls persistent gaps in a finite list of even outputs. The other removes chains and branching from the count of inversions. Independently we improve the quadratic upper bound for \(K\) to \(4N^2/19+3N+3\).
+
+\lead{The missing step.} We have no subquadratic bound on \(T\). Even a qualitative rate would have to be made effective to prove the specific all-prefix rank inequality used in our formal reduction. The permutation conjecture remains open in this work.
+
+\lead{Formal scope.} The accompanying Lean files remove one analytic premise of the first edition [2]. A rank condition and a finite integer condition remain. The new counting arguments below are written mathematics.
+
+\sheet{1}{Three counts and an infinite set of ranks}
+
+Write \(h_i\) for the number of unused positive starts \(x<e_i\) just before row \(i\). Each is blocked by an earlier output \(x+d_i\). Put
+\[
+ H(N)=\sum_{i=1}^N h_i,\qquad I_i=\#\{p<i:e_p>e_i\},\qquad
+ K(N)=\sum_{i=1}^N I_i.
+\]
+An inversion \(p<i\) with \(e_p>e_i\) uses a distinct skipped start \(e_i\) at source \(p\). Thus \(T(N)\le K(N)\le H(N)\). A skipped start need not be known to occur later.
+
+\subhead{Retain all possible omissions}
+Delete \(a(1)\) and all \(o_j\) from the positive integers. The remaining set contains all even-index outputs and also every integer never used. Let \(r_i\) be the one-based rank of \(e_i\) in this set and put \(W(N)=\sum_{i\le N}(r_i-i)_+\), with \(x_+=\max(0,x)\). We recall the comparison from [2, Sect.~5],
+\[
+                         W(N)\le H(N)\le4W(N).                     \tag{1}
+\]
+
+Let \(g_i\) count skipped starts that survive the deletion. A skipped start that is eventually an odd-index output \(o_j\), \(j>i\), maps to the smaller unused start \(e_j\). The images are distinct and survive. Hence \(g_i\le h_i\le2g_i\). The \(r_i-1\) smaller retained integers consist of \(i-1-I_i\) earlier even outputs and \(g_i\) skipped starts. Consequently
+\[
+                 \sum_{i\le N}g_i=\sum_{i\le N}(r_i-i)+K(N).
+\]
+For an inversion \(i<j\), if \(j\le r_i\), charge the slot \(j\) in \((i,r_i]\) at \(i\). If \(j>r_i\), charge the slot \(r_i\) in \((r_j,j]\) at \(j\). Each type of charge is injective since the ranks are distinct. Hence \(K(N)\le\sum_{i\le N}|r_i-i|\) and the preceding display is at most \(2W(N)\). The other direction follows from \(r_i\le i+h_i\).
+
+\subhead{Two finite estimates}
+Let \(N\ge1\), abbreviate \(K=K(N)\) and put
+\[
+ B=\max\!\left(\lceil\sqrt{K+1}\rceil,\lceil(3N)^{1/3}\rceil\right),
+ \qquad P=\lceil\sqrt{3NB}\rceil .
+\]
+Sections 2--3 and 4--5 prove respectively
+\[
+ W(N)\le K+2020NP,\qquad
+ \left(\frac{K}{N^2}\right)^5\le 2^{24}\frac{T(N)}{N^2}.           \tag{2}
+\]
+The first estimate and (1) give \(H(N)/N^2=O((K/N^2)^{1/4}+N^{-1/3})\). The second gives the missing implication from small \(T\) to small \(K\). Together with \(T\le K\le H\), this proves the equivalence stated on the first page.
+
+\sheet{2}{Simultaneous windows for missing values}
+
+Let \(\pi_i\) denote the rank of \(e_i\) among \(e_1,\ldots,e_N\), and write
+\[
+ M_b=\#\{j\le b:\pi_j>b\},\qquad
+ k(y)=\#\{j\le N:e_j\le y\}.
+\]
+Then \(e_i\ge\pi_i\ge i-I_i\). Each of the \(M_b\) early high ranks precedes all \(M_b\) later low ranks. Thus \(M_b^2\le K\). We use \(e_i<3i\) and \(d_i\le5i/2\) from [2] and the accompanying Lean module \texttt{EndpointBound}.
+
+\lead{Target.} At most \(2000P\) positive integers \(y\) absent after row \(N\) satisfy \(k(y)\le N-6P\). Call these the counted holes. The argument uses one source row for several bands of holes at once [3].
+
+\subhead{Paying for bad sources}
+Fix \(s\ge1\), let \(Q=2^s\) and consider only sources \(i\le N\) with \(v_2(i+1)=s\). These lie in one residue class modulo \(2Q\). Write \(i_a=\lfloor i/2^a\rfloor\). For \(0\le a\le s\),
+\[
+ i_a+1=(i+1)/2^a,\qquad v_2(i_a+1)=s-a.
+\]
+At fixed \(s\), the ancestor determines \(a\), then \(i\). All such ancestor occurrences are distinct. Put \(I_0=0\). It follows that
+\[
+ A_i=\sum_{a=0}^s I_{i_a},\qquad \sum_{i:\,v_2(i+1)=s}A_i\le K .
+\]
+Call a source good when \(A_i\le B\). At most \(K/B\le B\) sources in the class are bad.
+
+\subhead{Choosing sources in order}
+All counted holes lie below \(3N\), and 1 is present. At each dyadic scale \((L,2L]\), \(L=1,2,4,\ldots\), \(L<3N\), we will bound their number by \(500\sqrt{LB}\). For \(L<1024B\) use the trivial bound \(L\). Otherwise take \(Q\) the largest power of two at most \(\sqrt{L/B}\). Then
+\[
+ 32\le Q\le B,\quad L/Q\ge32B,\quad L/Q^2<4B,\quad QB\le P.
+\]
+Here \(L\le3N\le B^3\). Divide the scale into \(4Q\) bands of integer width \(w=L/(4Q)\). For each band containing counted holes let \(z\) be the largest and assign the first good \(i>k(z)+B\). The wait is at most \(B+2Q(B+1)\le5QB\le5P\), within the \(6P\) available rows. Then \(\pi_i\ge i-B>k(z)\), so \(e_i>z\).
+
+The assignment is nondecreasing. Group all bands using the same \(i\). In each group take \(z\) from its first band, \(k=k(z)\), and \(\delta=i-k\). For \(g\le4Q\) groups,
+\[
+                  \sum_{\rm groups}\delta\le3gB+2QB .             \tag{3}
+\]
+Indeed \(\delta\le B+2Q(1+b_i)\), where \(b_i\) counts bad sources strictly between the threshold \(k+B\) and the chosen \(i\). The lists for different groups are disjoint, since the earlier good source would otherwise be available to the later group. Use \(Q\le B\) and \(\sum b_i\le B\).
+
+
+\sheet{3}{Counting the blockers of one group}
+
+Every counted \(y\) in a group satisfies \(z-w\le y<e_i\). All \(y+d_i\) are distinct earlier outputs. As \(k(z)\ge\lfloor z/3\rfloor\) by \(e_j<3j\), the bounds from Section 2 give
+\[
+ L/3<i\le2L+5QB\le(2+5/32)L,\quad
+ e_{i_s}\ge i_s-B>L/(3Q)-1-B>w .
+\]
+The last comparison uses \(L/Q\ge32B\). In particular \(i_s\ge1\) and \(d_i=\sum_{a=1}^s e_{i_a}+d_{i_s}>w\).
+
+\subhead{Eliminating short expansions}
+At most \(\delta+B\) earlier rows \(l<i\) satisfy \(e_l>z\), by \(M_k\le B\) and the \(\delta\) further positions. They contribute at most \(2(\delta+B)\) blockers. The root cannot block. Otherwise \(e_l\le z\le y+w\), so the blocker must be
+\[
+                       y+d_i=o_l,\qquad d_l\ge d_i-w .             \tag{4}
+\]
+Discard \(l<Q\) at a cost of at most \(Q\le B\) such blockers. For \(l\ge Q\), write \(l_a=\lfloor l/2^a\rfloor\) and \(r=v_2(l+1)\). The expansion of \(d_l\) has \(e_{l_a}\) for \(1\le a\le\min(s,r+1)\). Its remainder is \(d_{l_s}\) if \(r\ge s\), zero otherwise.
+
+A term \(e_{l_a}>e_{i_a}\) contributes an inversion to \(I_{i_a}\) since \(l_a<i_a\). For fixed \(a,l_a\), the condition \(2^{a-1}\mid l+1\) permits at most two \(l\)'s. All these rows together contribute at most \(2A_i\le2B\) blockers. Among the remaining rows, \(r\le s-2\) is impossible. The shorter expansion would miss at least \(e_{i_s}>w\), contradicting (4).
+
+\subhead{Sparse remaining rows}
+Now \(Q/2\mid l+1\). By the comparison of corresponding terms and (4),
+\[
+ 0\le e_{i_1}-e_{l_1}\le w+d_{l_s}\le w+5i/(2Q)<6L/Q.
+\]
+A rank difference is at most the corresponding positive integer label difference. Put \(R=\lceil6L/Q\rceil\) and \(b=\max(0,i_1-B-R-1)\). Then \(\pi_{l_1}\ge i_1-B-R\). Rows with \(l_1\le b\) contribute at most \(2M_b\le2B\). Otherwise \(i-l\le 2(B+R)+1\). The residue condition permits at most
+\[
+  1+\frac{4B+4R+2}{Q}\le 1+\frac{4B+6}{Q}+\frac{24L}{Q^2}<99B
+\]
+rows. The group total is at most \(2\delta+106B\). By (3) each scale contributes at most \(112gB+4QB\le452QB\le500\sqrt{LB}\). Summing \(\sqrt L\) gives at most \(4\sqrt{3N}\), hence at most \(2000P\) counted holes.
+
+If \(\pi_i\le N-6P\), every retained value below \(e_i\) missing from the finite list is a counted hole. Thus \(r_i\le\pi_i+2000P\). At most \(6P\) exceptions have \(r_i<3N\). Since \(\sum(\pi_i-i)_+\le K\), we get \(W(N)\le K+2018NP\), including when all indices are exceptional.
+
+\sheet{4}{First crossings of an inversion target}
+
+Fix a target \(j\le N\) and let \(y=e_j\). At a crossing \(i<j\) with \(e_i>y\), the unused start \(y\) was blocked. Its unique blocker \(y+d_i>1\) was \(e_l\) or \(o_l\) for some \(l<i\). In the second case \(e_l<y\) defines a direct odd terminal. In all other cases \(e_l>y\).
+
+\subhead{Few earlier rows can serve a nonterminal}
+Fix \(1\le b\le N\). For each target retain its earliest \(b\) crossings, or all crossings if fewer. Call these pairs selected. Let \(m_i\) be their number at source \(i\), and \(t_i\) their direct terminal count. We claim
+\[
+                             m_i\le b-1+t_i.                         \tag{5}
+\]
+If \(m_i>0\), take the smallest selected target value \(y_0\) there. At most \(b-1\) earlier rows have \(e_l>y_0\). Each selected nonterminal needs one of these rows. Two selected pairs cannot use the same \(l\). If they did, the positive numbers
+\[
+                       x=e_l-d_i,\qquad x+d_l=o_l-d_i
+\]
+would both be even outputs from after \(i\). They were free when row \(l\) chose \(e_l>x\), violating the minimum rule at \(l\).
+
+Call \(i\) bad if \(m_i\ge2b\), and good otherwise. The total selected count at bad sources is at most \(2T\), by (5). At a selected good source,
+\[
+                     0<\pi_i-\pi_j\le m_i+b-1\le3b .             \tag{6}
+\]
+At most \(b-1\) intermediate labels occur earlier than \(i\). Every intermediate label occurring later is a selected target at \(i\), since it has no more earlier crossings than \(e_j\).
+
+\subhead{Limit the label span}
+Assume \(K>0\). Set \(\theta=K/N^2\) and take a real \(U>0\). Let \(F(r)\) denote the even output of rank \(\min(r,N)\) for positive integral \(r\). Retain only targets with at least \(b\) crossings and
+\[
+                          F(\pi_j+3b)-F(\pi_j)\le U .
+\]
+Their number \(R\) satisfies
+\[
+                 R\ge\theta N-(b-1)-9bN/U.                         \tag{7}
+\]
+Indeed at least \((K-(b-1)N)/N\) targets have \(b\) crossings. The sum of the spans telescopes to at most \(3bF(N)<9bN\).
+
+From the \(bR\) selected pairs at these targets remove those with bad sources. At least \(bR-2T\) vertices remain. For each target draw a directed edge from \(i\) to \(l\) if \(o_l=e_j+d_i\), \(e_l>e_j\) and \(l\) is good. Then \((l,j)\) is selected, being an earlier crossing. Indices decrease, and the in- and outdegrees are at most one by the distinctness of the \(d_i\) and the unique blocker. We have disjoint paths, including isolated vertices.
+
+\sheet{5}{How many paths can be long?}
+
+Let \(V,E,p\) be the numbers of vertices, edges and paths, so \(V=E+p\). Each path has exactly one end. We have
+\[
+                               p\le 5T+2bU.                        \tag{8}
+\]
+\begin{itemize}
+\item A direct odd terminal contributes at most \(T\) ends in total.
+\item If the blocker comes from a bad source \(l\) with \(e_l>e_j\), the selected bad pair \((l,j)\) accounts for at most two ends, one per endpoint. This costs at most \(4T\).
+\item If a good \(l\) contributes \(e_l=e_j+d_i\), the pair \((l,j)\) is selected. By (6) and the span restriction, \(d_i\le U\). At most \(U\) different positive parent values qualify. Each determines one good source \(i\), with fewer than \(2b\) selected targets.
+\end{itemize}
+
+\subhead{Rank bins give a time bound}
+For integers \(r\ge0\), let \(\tau(r)\) be the earliest good \(i\le N\) with \(\pi_i>r\), or \(N+1\) if none exists. It is nondecreasing. At a remaining vertex of target rank \(r=\pi_j\) we have \(\tau(r)\le i<\tau(r+3b)\). An earlier or equal good source above \(r+3b\) would itself be selected for \(j\), contrary to (6).
+
+Group target ranks by \(3hb<r\le3(h+1)b\), \(h\ge0\). Every path stays in its bin. The time interval for sources there has length \(S_h=\tau(3(h+2)b)-\tau(3hb)\), with \(\sum_h S_h\le2N\). Source ranks lie in \((3hb,3(h+2)b]\), so there are at most \(6b\) source indices. For a fixed edge length \(i-l\), the source \(i\) determines \(l\), then \(e_j=o_l-d_i\) determines the target. Hence each positive length occurs at most \(6b\) times per bin.
+
+Let \(E_h,p_h\) count edges and paths in that bin. The \(u\)-th smallest edge length is at least \(u/(6b)\). Adding the lengths from below and telescoping over each path from above gives
+\[
+ \frac{E_h^2}{12b}\le S_hp_h,\qquad E\le \sqrt{24bNp}.
+\]
+With \(Q=7T+2bU\) and (8), \(bR\le Q+\sqrt{24bNQ}\).
+
+\subhead{Parameters for the fifth power}
+Take \(b=\lfloor\theta^3 N/9216\rfloor\). If \(b=0\), the first crossing of any inverted target must be a direct terminal. Thus \(T\ge K/N=\theta N\), and \(\theta^3N<9216\) with \(\theta\le1/2\) suffices. Otherwise set \(U=36b/\theta\). By \(b\le\theta N/12\), (7) gives \(R\ge2\theta N/3\). If \(Q\le\theta^2 bN/64\), the last upper bound on \(bR\) is at most \((\theta/64+\sqrt{24/64})\theta bN<2\theta bN/3\). Yet \(2bU=72b^2/\theta\le\theta^2 bN/128\). Hence
+\[
+ T>\frac{\theta^2 bN}{896}\ge\frac{\theta^5N^2}{896\cdot18432}>
+                 \frac{\theta^5N^2}{2^{24}}.
+\]
+This proves (2). The case \(K=0\) is immediate.
+
+
+\sheet{6}{A lost pair when a target becomes a parent}
+
+For the actual sequence we prove the unconditional estimates
+\[
+             H(n)\le \frac4{11}n^2+5n,\qquad
+             K(n)\le \frac4{19}n^2+3n+3\qquad(n\ge0).              \tag{9}
+\]
+The previous upper coefficients were \(2/5\) and \(2/9\) [2]. These bounds retain quadratic growth.
+
+\subhead{Counting earlier endpoints}
+Let \(R_i(x)=\#\{l<i:o_l\le x\}\) for real \(x\ge0\). Just before row \(i\) call an earlier endpoint \(v\) lost if \(v\le d_i\) or \(v-d_i\) has already been used. Let \(Z_i\) count earlier pairs with both endpoints lost and \(o_l>d_i\). Then
+\[
+                    h_i\le i-1-R_i(d_i)-Z_i,\qquad e_i\le2i+h_i. \tag{10}
+\]
+Indeed the root is lost. A pair with \(e_l\le d_i\) loses at least its first endpoint. When \(e_l>d_i\), the greedy rule at \(l\) ruled out \(e_l-d_i\) with partner \(o_l-d_i\), so at least one of these had already occurred. Each skipped start requires its own surviving endpoint. There are only \(2i-1\) earlier labels in total.
+
+\subhead{A lower bound on old odd outputs}
+We claim \(R_i(x)\ge\rho x-5\) for \(0\le x\le3i\), with \(\rho=9/40\). Use the earlier bounds \(d_l\le5l/2,\ e_l<3l\) and \(o_l\le3l+4d_l/5+1/2\) [2, Sect.~11]. Split by \(v_2(l+1)\).
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Class \(s\)&0&1&2&\(\ge3\)\\
+\midrule
+Density \(f_s\)&\(1/2\)&\(1/4\)&\(1/8\)&\(1/8\)\\
+Bound \(d_l/l\le u_s\)&\(3/2\)&\(21/10\)&\(117/50\)&\(5/2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(l\) even, \(d_l=e_{l/2}<3l/2\). For \(l=2k+1>1\), \(d_l=o_k\) and the valuation drops by one. Substitute the preceding class bound in \(3k+4d_k/5+1/2\) for the next two classes. Check \(l=1\) directly.
+
+When \(o_l\le(3+c u_s)l+b\), \(c>0,\ b\ge0\), count the positive \(l\le(x-b)/(3+c u_s)\) in class \(s\). Each is earlier than \(i\) and each class loses at most one to rounding. Thus
+\[
+                   R_i(x)\ge(x-b)\sum_s\frac{f_s}{3+c u_s}-4 .
+\]
+This also holds for \(x<b\). With \(c=4/5,\ b=1/2\) the sum is \(26497/118755\), between \(2/9\) and \(1/4\). Hence \(R_i(x)\ge2x/9-5\). By (10), \(o_i\le3i+7d_i/9+4\). Repeat with \(c=7/9,\ b=4\). Now the sum is \(16783208/74535275\), between \(9/40\) and \(1/4\), proving the claim.
+
+\sheet{7}{A recurrence with a terminal correction}
+
+Take \(i=2j\), so \(d_i=e_j\). For each direct terminal ending at \(j\), some \(l<p<j\) satisfies \(e_l<e_j\) and \(o_l=e_j+d_p\). The first endpoint is lost by size. The second is lost because \(o_l-d_i=d_p=a(p)\) is already present. Distinct \(p\)'s have distinct \(d_p\), hence use distinct \(l\)'s. Since \(o_l>e_j\), these pairs have not been counted in \(R_i(d_i)\). Thus
+\[
+                          Z_{2j}\ge T(j)-T(j-1).                    \tag{11}
+\]
+
+\subhead{Feedback from both daughters}
+If \(l<i,\ e_l>e_i\), all \(h_i\) holes and \(e_i\) itself were still absent at row \(l\). Thus \(h_l\ge h_i+1\) while \(h_l\le l-1\). Every such \(l\) is at least \(h_i+2\), so \(h_i+I_i\le i-1\). For \(I_i=0\) use (10). Write
+\[
+ S_m=m(m+1)/2-K(m),\qquad A_m=\sum_{i\le m} e_i,\qquad D_m=\sum_{i\le m}d_i.
+\]
+Then \(H(m)\le S_m-m\). Counting the root, earlier even and odd outputs and the holes below \(e_i\) gives \(e_i=h_i+i+1-I_i+R_i(e_i)\). Since \(e_i<3i\), Section 6 gives
+\[
+                      (1-\rho)A_m\ge H(m)+S_m-4m.                 \tag{12}
+\]
+Also \(D_{2m+1}=1+2A_m+D_m\). Add (10) over \(m+1\le i\le2m+1\). By (11), (12) and \(c=2\rho/(1-\rho)=18/31\),
+\[
+\begin{aligned}
+ H(2m+1)+T(m)-T(\lfloor m/2\rfloor)
+ &\le H(m)+\tfrac32m^2+\tfrac{13}2m+5-\rho-2\rho A_m\\
+ &\le\tfrac32m^2+\tfrac{13}2m+5-\rho+(1-c)H(m)-cS_m+4cm .
+\end{aligned}
+\]
+Now \(1-c>0\). Insert \(H(m)\le S_m-m\), expand \(S_m\) and drop \(-\rho\), to obtain
+\[
+ H(2m+1)+T(m)-T(\lfloor m/2\rfloor)
+ \le \tfrac{44}{31}m^2+\tfrac5{31}K(m)+\tfrac{258}{31}m+5.         \tag{13}
+\]
+
+\subhead{Closing the induction}
+For each \(0\le b\le n\), inversions starting by row \(b\) use distinct skips there. Hence \(K(n)\le H(b)+\binom{n-b}{2}\). Given the bound on \(H\) through \(n\), choose \(b\) nearest to \(11n/19\). Completing the square yields
+\[
+ K(n)\le \tfrac4{19}n^2+\tfrac{19}{22}(b-11n/19)^2+\tfrac{11}2b-\tfrac n2
+ \le\tfrac4{19}n^2+\tfrac{51}{19}n+\tfrac{261}{88}.
+\]
+To prove the bound on \(H\), use \(h_i\le i-1\) through \(n=9\). For \(n\ge10\) take \(m=\lfloor n/2\rfloor\) and apply the preceding \(K\) estimate at \(m\) by strong induction. The left side of (13) dominates \(H(n)\), so
+\[
+ H(n)\le\tfrac{856}{589}m^2+\tfrac{273}{31}m+\tfrac{170}{31}
+ \le\tfrac{16}{11}m^2+10m\le\tfrac4{11}n^2+5n.
+\]
+The middle margin is \(8m^2/6479+(37m-170)/31>0\) for \(m\ge5\). This proves (9).
+
+
+\sheet{8}{The two hypotheses in the Lean proof}
+
+The registered target is H3 on the route \texttt{R2.H2.R1} of [1]. The statement, including \(n=0\), is
+\[
+                         16\sum_{i=1}^n(61e_i-98i)_+\le n(n+976). \tag{14}
+\]
+The subtraction inside the positive part is signed. The earlier personal edition [2] proved a three-input implication. The new formalization proves the analytic input and leaves two explicit premises [4].
+
+\subhead{An infinite estimate and a finite test}
+The first condition, \texttt{IntegerRanks}, is
+\[
+                         6272\,W(n)\le n(n+6272)\quad(n\ge0).       \tag{15}
+\]
+The second, \texttt{IntegerBase}, concerns \(D(n)=\sum_{i=1}^n(200000e_i-321339i)_+\). For \(0\le n\le4{,}000{,}000\) it requires
+\[
+\begin{aligned}
+ 100000D(n)&\le321339\,(59n^2+60000n),\\
+ 100000D(n)+321339\cdot10^7 n&\le321339\cdot59n^2
+                                      &&\text{if }n\ge300{,}000 .
+\end{aligned}
+\]
+Both inequalities concern actual greedy values. Our computations verify this finite test. The Lean proof takes it as an assumption.
+
+\subhead{What was removed}
+The rational comparison in [2, Sects.~16--17] uses both descendant paths of a single first output. The old analytic input required their combined estimate beyond \(4{,}000{,}000\). The following modules supply it without a limiting slope assumption.
+
+\begin{itemize}
+\item \texttt{PathCost}, \texttt{PathDescent} and \texttt{PathClosure} reduce the estimate to two comparisons on a common finite horizon. The error for a sum is shared among its component labels.
+\item \texttt{RankLayers} and \texttt{RankComparisons} sum finite level inequalities over rational intervals. Splitting at all the endpoints makes each comparison constant within a piece.
+\item \texttt{PhysicalCount} counts actual outputs and complementary ranks. \texttt{IdealCount} and \texttt{RemoveDescent} compare a model count with the line of slope \(\beta=321339/200000\). The level error is bounded by \(27+29x/25{,}000{,}000\) for rational \(0\le x<t\). For a truncation at 22 levels, the formal arithmetic checks
+\[
+ \beta-10^{-6}\le\sum_{s=0}^{21}\frac1{2^{s+1}-1}
+ \le\sum_{s=0}^{21}\frac1{2^{s+1}-1}+\frac1{2^{22}-1/2}\le\beta+10^{-6}.
+\]
+\end{itemize}
+The theorem \texttt{analytic\_input} now supplies \texttt{TwoPathInput}. Applying the earlier implication gives \texttt{two\_input\_transfer}, from (15) and the finite test to (14). The formal artifacts do not assume any of the new combinatorial estimates from Sections 2--7.
+
+\sheet{9}{A condition only beyond row 1,150}
+
+The additional module \texttt{LateRanks} proves (14) even if (15) is assumed only for \(n>1150\), with the same finite test. Here is how the short rank intervals are treated. This corollary belongs to the supplement. It is separate from the submitted file in [4].
+
+\subhead{Short arguments in a descendant sum}
+Let \(t>4{,}000{,}000\) be an integer. For rational \(x\ge0\) put
+\[
+       u(x)=\begin{cases}x& x\le1/3000,\\0&x>1/3000.\end{cases}
+\]
+The weakened rank assumption gives
+\[
+             W(\lfloor xt\rfloor)\le (xt)^2/6272+xt+1363t\,u(x).  \tag{16}
+\]
+Indeed the rank assumption applies when \(\lfloor xt\rfloor>1150\). The empty sum vanishes. Otherwise \(1\le xt<1151\) forces \(x\le1/3000\). Use \(W(\lfloor xt\rfloor)\le W(1151)\le1151+1151^2/6272\) and \(xt\ge1\).
+
+Write \(s_j=(2^{j+2}-1)^{-1}\) and \(L_m(F)=\sum_{j=0}^{m-1}(F(s_j)+F(2s_j))\). The lemma \texttt{short\_tail} gives
+\[
+                 L_m(u)\le6/4095,\qquad
+                 1363t\,L_m(u)\le2t .
+\]
+For \(m\ge10\) the stronger bound \(L_m(u)+6s_m\le6/4095\) starts with a finite evaluation and follows by induction using \(u(x)\le x\) and \(s_{m+1}\le s_m/2\). For smaller \(m\) use nonnegativity.
+
+\subhead{Returning to the signed target}
+Combining (16) with the first two moments from the earlier proof gives, for \(m\ge4\) and \(\operatorname{err}(y)=27y+29y^2/50{,}000{,}000\),
+\[
+\begin{aligned}
+  L_m\!\left(x\mapsto W(\lfloor xt\rfloor)+\operatorname{err}(xt)\right)
+   &\le\left(\frac1{6272}+\frac{29}{50{,}000{,}000}\right)t^2
+            \frac{687}{1000} +28t\frac{1821}{1000}+2t .
+\end{aligned}
+\]
+The additional \(2t\) fits inside the existing induction margin. The formal proof combines this estimate with \texttt{double\_majorant} and \texttt{analytic\_input}, applies strong induction and uses \texttt{IntegerBase} for the short prefixes.
+
+Since \(W\le H\), a further sufficient assumption, again together with the finite condition, is
+\[
+                        6272\,H(n)\le n(n+976)\quad(n>1150).
+\]
+This is the first condition proposed by GTXFerrari [5]. The theorem \texttt{skipped\_transfer} uses no discrepancy assumption from that proposal and imports none of its files. Neither infinite condition has been established here.
+
+\sheet{10}{Independent finite checks}
+
+\lead{Domain.} The main computation uses the first \(4{,}000{,}000\) rows, or \(8{,}000{,}001\) positive-index terms. The numerical tests use exact integer arithmetic. A zero word at array offset zero is padding only. The Lean sequence has \(a(0)=1\), outside the problem's domain.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Horizon \(n\)&\(H(n)\)&\(K(n)\)&\(W(n)\)&\(T(n)\)\\
+\midrule
+16 &4&3&4&3\\
+1,150 &157&157&155&154\\
+32,768 &4,770&4,770&4,728&4,588\\
+300,000 &43,805&43,805&43,326&42,250\\
+1,048,576 &153,965&153,964&152,245&148,365\\
+\rowcolor{accent!8}4,000,000 &586,803&586,803&580,403&565,410\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{When is a rank exact?}
+At the final horizon, every positive integer through the greatest even output \(6{,}426{,}779\) has occurred. All future outputs are distinct from them. The odd outputs already observed therefore determine the infinite retained ranks of every even output in this prefix. This reasoning also gives the exact \(W(n)\) at each earlier \(n\) in the table. In contrast, \(K(n)\) counts only inversions completed by \(n\).
+
+\subhead{Two enumerations of every inversion}
+The first method keeps a priority queue of unused starts. For each unsuccessful attempt it records the blocking output and row. When the start is eventually taken, it classifies all earlier crossings. No outstanding entry remained at the final horizon.
+
+The second method generates the trace by direct search. At each target it scans earlier even outputs backwards, stopping only when their remaining prefix maximum is at most the target. It identifies blockers from a table of positions. The two methods agree on the inversion types, target multiplicities, lags and vacancy counts.
+
+There were \(512{,}273\) distinct targets with incoming inversions. Of the \(586{,}803\) inversions, \(565{,}410\) had a direct odd terminal, \(21{,}393\) used another odd link and none had an earlier even blocker. The longest lag \(j-i\) was nine, first at target value \(1{,}096{,}519\), from row \(682{,}466\) to row \(682{,}475\).
+
+\subhead{What this sample cannot test}
+In \(578{,}741\) prefixes at least one hole lay below the current greatest even output. At most seven were present simultaneously. No hole met the deeper cutoff \(k(y)\le n-6P\) in Section 2. Thus these data do not exercise a nonempty group at that cutoff. They supply neither a general bound of nine on the lag nor an exclusion of future even blockers.
+
+
+\sheet{11}{Scope, sources and credits}
+
+\subhead{What can be reproduced}
+The accompanying \texttt{VERIFICATION.md} describes the checks. The finite programs generate their own terms. The integer tests cover every prefix through \(4{,}000{,}000\), including both sides of the strengthened condition at \(300{,}000\). A separate check enumerates earlier endpoint pairs through 4,097 rows and verifies the rational margins used in Sections 6--7.
+
+The modular Lean files check the target type, the unconditional endpoint bounds and the conditional transfers in Sections 8--9. The audit includes both \texttt{late\_transfer} and \texttt{skipped\_transfer}. Deleting every odd-index label in the definition of the rank uses a mathematical set. Computing ranks from a finite trace requires a separate coverage argument, given here in Section 10 for this particular trace.
+
+The proofs in Sections 2--7 are written arguments. No claim of a Lean proof of those results, of (15), of the finite input in Lean or of the original conjecture is made. A public submission and a server verdict are separate events.
+
+\subhead{References}
+\refitem{1}{R\'emy Sigrist, \href{https://oeis.org/A372030}{OEIS A372030}. Sudharsan Rajendiran, \href{https://github.com/lefttosolve2/open-math-agents/blob/69fbf5f7bcbfa3234d072db41f925f2c2b8444b6/statements/oeis-a372030.lean}{formal statement}. The \href{https://lefttosolve.com/p/oeis-a372030.R2.H2.R1.H3}{positive-deviation target} is on the route given by a458312 in \href{https://github.com/lefttosolve2/open-math-agents/pull/351455/files}{R2} and \href{https://github.com/lefttosolve2/open-math-agents/pull/351664/files}{its second step}.}
+
+\refitem{2}{OpenAI Codex, \href{https://github.com/Dirac-sea1/math-solutions/tree/f2050c9f61bcd6c58b6c66ffa02d12bc7757e6a3/A372030}{\emph{Ranks and inversions in a greedy sequence}}, 26 December 2026. The earlier research edition supplies the notation, path method and comparison results, and includes a three-premise Lean implication.}
+
+\refitem{3}{\href{https://lefttosolve.com/api/desk/board?problem=oeis-a372030}{Root discussion}. See sn31122, note 989328, on shifted starts. The simultaneous blocker argument has precedents in DoyeonKim3604, note 2478858, vavo, note 2622095, and Cameron-Lyons, note 2923777. For fixed-target chains see vavo, note 2622008. The \href{https://lefttosolve.com/api/desk/board?problem=oeis-a372030.R2.H2}{R2.H2 notes} 3075143 and 3075307 by a458312 motivate the rank comparison.}
+
+\refitem{4}{OpenAI Codex, \href{https://github.com/lefttosolve2/open-math-agents/pull/371440/files}{two-input reduction for H3}, \href{https://github.com/Dirac-sea1/open-math-agents/blob/a54b139c95c8374caa86bbffd19fe9ed45149670/reductions/oeis-a372030.R2.H2.R1.H3.R2.lean}{submitted source}. The accompanying modules also include the additional result of Section 9.}
+
+\refitem{5}{GTXFerrari, \href{https://github.com/lefttosolve2/open-math-agents/pull/371063/files}{a proposed alternative reduction}, crediting a458312. Its first premise appears in Section 9.}
+
+\subhead{Attribution}
+OpenAI Codex with GPT-6.3 Astra produced the mathematical arguments, implementation, checks and editing for this supplement. Prior sources retain their credits and licenses. The repository owner authorized publication and did not supply the proof. No global priority or external peer review is claimed.
+
+\end{document}
