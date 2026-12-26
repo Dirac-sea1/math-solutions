@@ -1,0 +1,151 @@
+{
+  "sequence": "A335898",
+  "edition": "Scaled rises, December 2026",
+  "entry": "README.md",
+  "scope": "Odd scaled lifts at every power of two in the registered domain. The general conjecture remains open.",
+  "formal_scope": "The local pattern equivalences, joint criterion and a sufficient condition.",
+  "upstream": "bd7006bd43ea0ea2b91746ac81e5ab1e77da307b",
+  "inventory": "This file is excluded from its own file list. Paths are relative to the supplement.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 21,
+      "sha256": "a04c1ecee5f831666e805f64d7ab9b1f22cbb8550d7ca83bdad379e5f9a7439c"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 1914,
+      "sha256": "138a1d7917ce7c1a1502fa7df352ca21a28a60e68d0159730684025a5be2bf2e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2806,
+      "sha256": "d012b760b9f58b785727df05d6c8e417c541eba0852d3891cd898bfb70f8335b"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 4084,
+      "sha256": "85b0743615194199fcf5daca414a2b616435664c95383eeaef1505c1d894c0aa"
+    },
+    {
+      "path": "ScaledRises.pdf",
+      "bytes": 249678,
+      "sha256": "35e6b38b6f76ddad69945e601e9edfbd7e0dabdd16875f6d0ebe31663f574fd4"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "bytes": 4600,
+      "sha256": "e9733d87ee0f1076de5215aaea772d14854d3ec315ef19beeb004df86183d1e3"
+    },
+    {
+      "path": "evidence/computations.txt",
+      "bytes": 1721,
+      "sha256": "dc1ab0685b37f2352c29916c05a9a164897881b162153fd55bfa0f126ad85db3"
+    },
+    {
+      "path": "evidence/lean-1.json",
+      "bytes": 2054,
+      "sha256": "9e36afd791029365ca06ab20a2d73ee19c24d34c269d16dd013a97190c8a1515"
+    },
+    {
+      "path": "evidence/lean-2.json",
+      "bytes": 2054,
+      "sha256": "e5a3194ced1e26657269db9c9380ad8b2832c5f53f1bd291a38f16b73c23e774"
+    },
+    {
+      "path": "lean-files.json",
+      "bytes": 883,
+      "sha256": "fb52321a7e10d2368e0f09e91fc8b24ad7d6ca08f82f76b828167af94cf0b02c"
+    },
+    {
+      "path": "paper/ScaledRises.tex",
+      "bytes": 45911,
+      "sha256": "4c1b30eb16e552cadbe94c98085e0c06370b7c0618778fce0f8eba1b01eee226"
+    },
+    {
+      "path": "proof/Audit.lean",
+      "bytes": 536,
+      "sha256": "4607a75474968d180be25a0424cff5072544fb430732b7f1bb550c97e296ec32"
+    },
+    {
+      "path": "proof/OMAReductions/R_oeis_a335898_R1.lean",
+      "bytes": 17022,
+      "sha256": "76b6aeac664d0f3b0ec49e3d6a4156b856a1ac8d9448de9cd41eab95c4ea9861"
+    },
+    {
+      "path": "proof/OMAReductions/R_oeis_a335898_R1_H1_R1.lean",
+      "bytes": 27404,
+      "sha256": "07067e76981658ad5fa84022fff328b718ae922aa47e35d0d10fb956592aaf87"
+    },
+    {
+      "path": "proof/OMAStatements/S_oeis_a335898.lean",
+      "bytes": 1557,
+      "sha256": "68e8046eb2bd26504e1b3d8764ca4ae0fdc2c538c19534c23c089a6f9bdb7433"
+    },
+    {
+      "path": "proof/RiseBoundary.lean",
+      "bytes": 7299,
+      "sha256": "46512c857fd84ad2327b8290221f42e807efd839a0fc88ca781cc1b4bb661cbc"
+    },
+    {
+      "path": "verification/check_independent.py",
+      "bytes": 2856,
+      "sha256": "0de3ecaef1a565bc1b6a28b6cf64565eb4dc9cdd382671021df2195588ddc491"
+    },
+    {
+      "path": "verification/check_witnesses.py",
+      "bytes": 4643,
+      "sha256": "c0e7f7cc711c3ef765c538a68cf796ee41cb445ffcc7a3676ba4f1cec0441fbd"
+    },
+    {
+      "path": "verification/independent_terms.py",
+      "bytes": 2665,
+      "sha256": "ea48ac3bc644762702a5a8f199b9980b1e571ef90f1e66155e604b34ad377501"
+    },
+    {
+      "path": "verification/late-witnesses.txt",
+      "bytes": 679966,
+      "sha256": "d114246d7d5173d528833deb71e22f17321beb2e2327edfe44b6f8f88886f18d"
+    },
+    {
+      "path": "verification/late_check.py",
+      "bytes": 4596,
+      "sha256": "aaf8affa81da8a3efdda4c7b23ffde05f50c878f34852dc73acde91224fc7e52"
+    },
+    {
+      "path": "verification/late_cycle.py",
+      "bytes": 1408,
+      "sha256": "8bf1108762ce99f970f0042c2440b3fc34aaf61fec1e68721454e1dc7536acd8"
+    },
+    {
+      "path": "verification/late_inputs.py",
+      "bytes": 2258,
+      "sha256": "8e424455fc28905c44cd622ca98dee43a42e41cb8759f73a0f27fac1d77808cf"
+    },
+    {
+      "path": "verification/late_widths.py",
+      "bytes": 2841,
+      "sha256": "065bdb4c8e617e619d817c1b6e0d8bd82e3fc2121a3e78cf0830bd6b9c0bef62"
+    },
+    {
+      "path": "verification/serial_lifts.py",
+      "bytes": 3710,
+      "sha256": "a1ddad6c1f8f123c1a1066ed5f089fbe5821091783c763e50f4841020bb76fd0"
+    },
+    {
+      "path": "verify_computations.py",
+      "bytes": 2743,
+      "sha256": "58a90044beba65f771c887a7f601bb8853a6194c8440d7dfe145480ec37a602f"
+    },
+    {
+      "path": "verify_lean.py",
+      "bytes": 5416,
+      "sha256": "5a0575057cd5458153e8c2c36af6d1f9759b0afb0fb37b66cc4a07951dbc25ab"
+    }
+  ]
+}

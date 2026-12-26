@@ -1,0 +1,28 @@
+{
+  "OMAStatements/S_oeis_a335898.lean": {
+    "sha256": "68e8046eb2bd26504e1b3d8764ca4ae0fdc2c538c19534c23c089a6f9bdb7433",
+    "reports": []
+  },
+  "OMAReductions/R_oeis_a335898_R1.lean": {
+    "sha256": "76b6aeac664d0f3b0ec49e3d6a4156b856a1ac8d9448de9cd41eab95c4ea9861",
+    "reports": []
+  },
+  "OMAReductions/R_oeis_a335898_R1_H1_R1.lean": {
+    "sha256": "07067e76981658ad5fa84022fff328b718ae922aa47e35d0d10fb956592aaf87",
+    "reports": []
+  },
+  "RiseBoundary.lean": {
+    "sha256": "46512c857fd84ad2327b8290221f42e807efd839a0fc88ca781cc1b4bb661cbc",
+    "reports": []
+  },
+  "Audit.lean": {
+    "sha256": "4607a75474968d180be25a0424cff5072544fb430732b7f1bb550c97e296ec32",
+    "reports": [
+      "RiseBoundary.odd_iff",
+      "RiseBoundary.even_iff",
+      "RiseBoundary.even_triple_suffices",
+      "RiseBoundary.both_iff",
+      "RiseBoundary.triples_suffice"
+    ]
+  }
+}

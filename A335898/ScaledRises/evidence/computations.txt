@@ -1,0 +1,44 @@
+serial_lifts.py
+r=10 outside range 18 r=32 early rises 312 valid later q 122880
+successful even pair without preceding equal term (13, 1265, 32915)
+unbalanced even pair end (13, 1121, 29171, 14, 13)
+certified early witness 6 7639009 985432290
+certified early witness 7 977667961 251260666234
+certified early witness 8 250253051327 128379815331264
+independent_terms.py
+exhausted 312 of 121163 candidate starts at k=5
+4 3779 124740 [16, 17, 33, 33] early
+5 122880 7987265 [32, 33, 65, 65] late
+6 7639009 985432290 [64, 65, 129, 129] early
+7 977667961 251260666234 [128, 129, 257, 257] early
+8 250253051327 128379815331264 [256, 257, 513, 513] early
+PASS CacheInfo(hits=15874, misses=67, maxsize=None, currsize=67)
+late_cycle.py
+-11 [(0, 0), (0, 1), (1, 0), (1, 1)]
+-10 [(0, 0), (0, 1), (1, 0)]
+-9 [(1, 0), (2, 1)]
+-8 [(0, 0), (1, 0)]
+-7 [(0, 0), (0, 1)]
+-6 [(0, 2)]
+-5 [(0, 1)]
+-4 [(1, 0)]
+-3 [(2, 1)]
+-2 [(1, 0)]
+-1 [(0, 0)]
+0 [(0, 2)]
+Late cycle PASS
+check_independent.py
+PASS 12 lower triples, 36 map identities, 131 paired replays, 28 further large parameter checks
+late_inputs.py
+matched 99 witnesses, SHA-256 d114246d7d5173d528833deb71e22f17321beb2e2327edfe44b6f8f88886f18d
+late_check.py
+late lift PASS 99 cases 9 401 3762 quotient blocks
+input SHA-256 d114246d7d5173d528833deb71e22f17321beb2e2327edfe44b6f8f88886f18d
+check_witnesses.py
+Second replay PASS 99 witnesses 4059 runs
+Input SHA-256 d114246d7d5173d528833deb71e22f17321beb2e2327edfe44b6f8f88886f18d
+late_widths.py
+widths PASS 1099 cases 2780971 levels 2748998 assigned auxiliaries
+minimum margin and first K (6, 466) digest c4ad9ab45c069e996eabf4cad779b2ddc194c46d237bc9aec50d4afd09cd3a60
+maximal threshold from the 19 sums 4712
+PASS all eight finite checks

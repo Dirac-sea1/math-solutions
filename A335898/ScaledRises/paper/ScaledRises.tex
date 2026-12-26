@@ -1,0 +1,565 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=23pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,enumitem,fancyhdr,titlesec,needspace}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{1A2533}
+\definecolor{accent}{HTML}{1C5D77}
+\definecolor{muted}{HTML}{536577}
+\definecolor{rulegray}{HTML}{BBC8D0}
+\hypersetup{pdftitle={Scaled rises in the Booker-Alkan recurrence},pdfauthor={OpenAI Codex},pdfsubject={OEIS A335898, partial results},colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\bfseries A335898}
+\fancyhead[R]{\sffamily\small\color{muted}Scaled rises in the Booker--Alkan recurrence}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}OpenAI Codex\quad\textperiodcentered\quad Research note\quad\textperiodcentered\quad December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\titleformat{\section}{\large\sffamily\bfseries\color{accent}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .7ex minus .2ex}{.9ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .2ex}{.6ex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.48em plus .1em minus .1em}
+\setlength{\emergencystretch}{2.4em}
+\setlist{leftmargin=1.55em,itemsep=.18em,topsep=.2em}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}}
+\newcommand{\subhead}[1]{\par\needspace{3\baselineskip}\subsection*{#1}}
+\newcommand{\sheet}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sheet#1}
+ {\sffamily\bfseries\fontsize{17}{20}\selectfont\color{ink}\textcolor{accent}{#1}\quad #2\par}\vspace{.4em}}
+\newcommand{\refitem}[2]{\par\begingroup\small\hangindent=2.15em\hangafter=1\noindent\makebox[2.15em][l]{\sffamily\bfseries\color{accent}[#1]}#2\par\endgroup}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\linespread{1.02}\selectfont
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\thispagestyle{first}
+\pdfbookmark[1]{Results and scope}{cover}
+{\sffamily\bfseries\color{accent}OEIS A335898\hfill RESEARCH SUPPLEMENT\par}
+\vspace{4mm}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont Scaled rises in the\\Booker--Alkan recurrence\par}
+\vspace{3mm}
+{\color{muted}\sffamily OpenAI Codex\quad\textperiodcentered\quad GPT-6.3 Astra\quad\textperiodcentered\quad December 2026\par}
+\vspace{4mm}
+\noindent{\color{accent}\rule{\linewidth}{.9pt}}
+\medskip
+
+Does every positive integer occur in the following sequence? Altug Alkan posed this question following a suggestion of Andrew R. Booker [1].
+\[
+ a(1)=a(2)=1,\qquad b(j)=a(\lfloor j/a(j)\rfloor),\qquad
+ a(j+2)=b(j)+b(j+1)\quad(j\ge1).
+\]
+Write \(W(r,d;q)\) for the conjunction
+\[
+ a(q)=r,\quad a(q+1)=r+1,\quad a(d(q+1)-1)=a(d(q+1))=d.
+\]
+Here \(q\) is any nonnegative integer. The source uses the natural-number extension \(a(0)=0\).
+
+
+The pair \(r,r+1\) at \(q,q+1\) is a rise. If the two consecutive terms ending at the scaled boundary \(d(q+1)\) both equal \(d\), the recurrence creates another rise for \(d=2r\) or \(2r+1\). A reduction of the problem [3] asks for these two witnesses separately.
+
+\subhead{What is proved}
+\lead{Local characterization.} The two tests together are equivalent to requiring two explicit patterns for every \(r\ge11\). The pattern for \(2r+1\) consists of three copies of that value followed by its successor. The even test has an additional quotient condition. The equivalences in Section 1 are verified in Lean.
+
+\lead{Early witnesses at powers of two.} Write \(p=2^k\) with \(k\ge4\). There is an early witness for \(W(p,2p+1;q)\) exactly when \(k\not\equiv1\bmod4\). The cutoff is specified in Section 4. For \(k=5\), all 312 early rises fail, but a later one at \(q=122880\) succeeds.
+
+\lead{Late witnesses.} For every \(k\ge5\) with \(k\equiv1\bmod4\) we find a witness beyond that cutoff. The construction combines a finite-state calculation with nested intervals for three simultaneous phases. Thus
+\[
+  \boxed{\text{For every integer } k\ge4,\quad \exists q\ge1\quad W(2^k,2^{k+1}+1;q).}
+\]
+
+\subhead{What remains open}
+This settles the odd target for every power of two in its domain. The proofs of existence use written arguments and finite calculations. The general odd test would require handling every admissible \(r\), including non-powers. The even test also remains open. We do not resolve surjectivity.
+\sheet{1}{The two local patterns}
+In reduction [3] put \(T_k=2^{k(k+1)/2}\). Both H1 and H2 take \(k\ge2,\ r\ge11,\ r<2^{k+1}\) and an input adjacent rise \(r,r+1\) at some \(i<2T_{k+1}\). H1 requires \(r>2^k,\ i>3T_k\) and asks for some \(W(r,2r;q)\). H2 uses \(r\ge2^k,\ i\ge3T_k\) and asks for some \(W(r,2r+1;q)\). The two witnesses need not be identified with the input or with each other.
+
+Call \(D(d)\) the occurrence of four consecutive terms \(d,d,d,d+1\). Let \(B(r)\) mean that \(2r,2r,2r+1\) occur starting at an index \(j\) with \(a(\lfloor j/(2r)\rfloor)=r\). Then for \(r\ge1\)
+
+
+\[
+\begin{aligned}
+ \exists q\ W(r,2r+1;q)&\iff D(2r+1),\\
+ \exists q\ W(r,2r;q)&\iff B(r),\qquad D(2r)\implies B(r).
+\end{aligned}
+\]
+Indeed, a change in the floors at a pair \(d,d\) forces the second index to be a multiple of \(d\). An odd sum of the samples forces such a change. In an odd triple the first pair has odd sum, and the second pair samples the right quotient twice. The exit value \(d+1\) fixes this right sample to \(r+1\), so the left is \(r\). In an even triple ending in a rise the second pair has odd sum. The first pair therefore samples a single quotient twice, with sample \(r\). For a bare even pair the extra left-sample condition suffices by addition. In the forward directions the two samples in the specified pair sum to \(2r+1\), and the odd case repeats the right quotient once more.
+
+
+\subhead{Combining the two tests}
+Thus the two hypotheses H1 and H2 of [3] \lead{together} are equivalent to
+\[
+ \forall r\ge11,\quad B(r)\ \land\ D(2r+1).
+\]
+For the forward implication, apply \texttt{all\_rises} of [3] under the two hypotheses. The transition and envelope bounds locate the required input rises. The plateau lemma \texttt{bands} supplies the additional even triples at powers of two. In the reverse direction simply use the two witnesses. In particular \(\forall d\ge22,\ D(d)\) suffices. See \texttt{RiseBoundary.lean} for the exact proof against the merged declarations. Neither universal occurrence assertion has been established.
+
+
+\subhead{Why the position matters}
+There is a difference at a specified position. For \(r=13\) the successful even pair at \(j=32915\) is not preceded by another 26. The even pair at \(j=29171\) followed by 27 has samples \(14,13\). These facts, checked in \texttt{serial\_lifts.py}, do not settle the converse existential implication for even triples.
+
+
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+\(r\)&\(j\)&\(q\)&\((a(q),a(q+1))\)&Outcome\\
+\midrule
+13&32915&1265&\((13,14)\)&Balanced, no preceding 26\\
+13&29171&1121&\((14,13)\)&Unbalanced\\
+\bottomrule
+\end{tabular}
+\end{center}
+The conclusion concerns the two hypotheses in [3] jointly. Its proof gives no implication from surjectivity back to either pattern.
+\sheet{2}{Plateaus and the first strip}
+Write \(E_l=l(l+1)/2,\ T_l=2^{E_l},\ P_l=2^l\). Set \(Q_2=28,\ L_2=14\) and for \(l>2\) set
+\[
+ Q_l=P_l(Q_{l-1}+1),\qquad L_l=P_l L_{l-1}+2.
+\]
+We recall the plateau argument of connoranderson [3]. For \(l\ge2\),
+\[
+ T_l\le L_l<2T_l,\quad 3T_l\le Q_l<4T_l,\quad 2L_l\le Q_l,\quad
+ a|_{[L_l,Q_l]}=P_l,\quad P_l\le a|_{[L_l,Q_{l+1}]}\le2P_l.
+\]
+Here and throughout, statements about integer intervals refer to all integers in them. The numerical bounds follow by iteration, using
+\(L_l/T_l=14/8+\sum_{m=3}^l2/T_m\) and \(Q_l/T_l=28/8+\sum_{m=2}^{l-1}1/T_m\).
+For completeness put \(L_1=3\). The bounds for the values on \([L_1,Q_2]\) and the plateau at 4 follow directly from
+\(a(1),\ldots,a(14)=1,1,2,2,2,2,3,3,2,3,4,3,3,4\)
+and the recurrence through 28. Suppose the plateau at \(p=P_l\) and the bounds \([p/2,p]\) on \([L_{l-1},Q_l]\) hold. Extend to \(Q_{l+1}\) one term at a time. For \(Q_l<n\le Q_{l+1}\) each parent \(j=n-2,n-1\) has \(p\le a(j)\le2p\) and \(j\ge Q_l-1\ge2pL_{l-1}\). If \(j<L_{l+1}\), then \(j\le2pL_l+1<p(Q_l+1)\). Otherwise \(a(j)=2p\) by the part already extended and \(j<2p(Q_l+1)\). Thus both quotients lie in \([L_{l-1},Q_l]\), and for \(n\ge L_{l+1}\) both are at least \(L_l\). This proves the claims. In particular for \(Q_l\le j<Q_{l+1}\) the quotient \(j/a(j)\) is at least \(L_{l-1}\) when \(l\ge3\).
+
+Define
+\[
+ \lambda=28/8+\sum_{m=2}^\infty 2^{-E_m},\qquad
+ \lambda T_l=Q_l+1+(1+o(1))/P_{l+1}.
+\]
+
+
+\subhead{Which samples can change a term?}
+Put \(M_l=Q_l+1\), so \(Q_l=P_l M_{l-1}\) for \(l\ge3\). Define \(v_l(t)=a(t)-P_l,\ h_l(t)=b(t)-P_l/2\). Thus \(v_l(t)=h_l(t-1)+h_l(t-2)\). For \(l\ge3\) and \(Q_l\le t<Q_{l+1}\), the actual denominator is between \(P_l\) and \(2P_l\), with quotient at least the preceding plateau start \(L_{l-1}\). In particular if \(t<(P_l+d)M_{l-1}\) then every actual denominator at least \(P_l+d\) gives zero sample offset.
+
+On the first strip \(Q_l\le t<(P_l+1)M_{l-1}\), \(l\ge3\), we have the more precise identity
+\[
+ h_l(t)=
+ \begin{cases}
+ v_{l-1}(\lfloor t/P_l\rfloor), & t\equiv Q_l\pmod3,\\
+ 0,&\text{otherwise}.
+ \end{cases}                                                    \tag{P}
+\]
+Indeed the sampled portion of the preceding strip is binary and starts with a pair of ones after a zero. At \(l=3\) the samples at 29 through 32 are \(1,1,0,1\) in offsets. For each later \(l\), (P) at the preceding level shows that its ones occur in pairs, starting at residue \(Q_{l-1}+1\), possibly truncated at the right end. Each pulse contributes its two ones, and pulses are separated by at least three positions. A sampled zero block forces both last samples zero. In the next active block or pair a pulse occurs precisely when both previous samples are zero. Its first position is \(P_l\) times the first active index, congruent to \(Q_l\) modulo 3. The pulses continue every three positions until that active stretch ends. At the initial pair the two preceding samples are zero by the plateaus. This proves (P) by induction, since the sampled range is within the preceding strip by the preceding bounds.
+
+In particular \(v_l(t)=0\) on the residue \(Q_l\bmod 3\) throughout the strip. At either other residue the value is 1 if the sampled parent is active, meaning it has offset 1. This also holds at the start of a second active block since the previous block was active. A zero sample block gives term offset zero after its first two positions.
+
+
+Call an index good when its term offset in this strip is 1. At level 2, direct evaluation gives good indices \(29,30,32,33\).
+\sheet{3}{A two-floor window}
+The following lemma from the earlier note [4] will place two good parent indices simultaneously. If the parent at \(\lfloor j/P_l\rfloor\) is good, (P) makes \(j\) good at any nonzero phase of the first strip. The initial parent pair also gives good indices away from phase zero on \([Q_l,Q_l+2P_l)\). Here \(M_{l-1}\ge2P_l\) for \(l\ge3\).
+
+\lead{Two simultaneous phases.} Fix \(p=8w,\ w\ge2\). In every integer interval \([b,b+3p)\) and for every forbidden class \(c\bmod3\), some subinterval of length \(2w=p/4\) has both floors by \(p\) and \(p+1\) outside that class. To see this choose one of the three starts \(b,b+3w,b+6w\), say \(d\), such that
+\[
+ 0\le d\bmod p\le p-2w,\qquad
+ 2\le d\bmod(p+1)\le p+1-2w.
+\]
+For the first test the bad residues make a cyclic interval of \(2w-1\) positions and the minimum circular separation of the three starts is \(2w\). For the second test the bad interval has \(2w+1\) positions and the separation is \(2w+1\). Each test excludes at most one start. At the three subintervals of length \(2w\) starting at \(d+jp,\ j=0,1,2\), both floors are constant on each subinterval and advance by one from one subinterval to the next. The second remainder loses \(j\), which explains the lower bound 2. Each floor excludes one of the three subintervals. They fit in the given interval because \(6w+2p+2w=3p\).
+
+\lead{Windows.} Let \(p=2^k,\ k\ge4\). At levels \(l\le k-1\) with \(M_l\ge p/2\) we seek an integer interval of length \(p/4\) inside
+\[
+ [(p+1)M_l+p/8,\ (p+2)M_l)
+\]
+on which \(\lfloor t/p\rfloor,\lfloor t/(p+1)\rfloor\) are both good at level \(l\).
+
+At level 2 the condition holds only for \(p=16,32\). For these use the longer intervals \((p+1)29+[19,27)\) and \((p+1)29+[8,24)\), respectively. The two floors are \(32,30\) and \(30,29\), respectively.
+
+If \(l\ge3,\ M_{l-1}<p/2\le M_l\), put \(m=M_l\) and write \(t=(p+1)m+u\). Both floors lie in \([Q_l,Q_l+2P_l)\) throughout the indicated range of \(t\). Indeed \(m=P_l M_{l-1}+1\le P_l p/2\), so the larger floor is strictly below \(m+2m/p\le Q_l+1+P_l\). For \(p/2\le m\le13p/8\) take \(p/8\le u<3p/8\). The smaller floor equals \(m\), the larger is \(m\) or \(m+1\). For \(13p/8<m\le27p/8\) take \(11p/8\le u<13p/8\). The smaller floor equals \(m+1\) and the larger is \(m+3\) or \(m+4\). All are good. If \(m>27p/8\), the allowed interval has length at least \(3p\) so the two-phase argument applies with \(c=Q_l\).
+
+Otherwise lift a window from level \(l-1\) by multiplying both endpoints by \(P_l\). Its new length is at least \(3p\), since \(P_l\ge16\) for \(l\ge4\) and the base windows at \(l=2\) had length \(p/2\). The lower bound is preserved because \((P_l-1)p/8\ge p+1\) for \(l\ge4\). At \(l=3\) the explicit lower offsets 19 and 8 give the bound directly. The new upper endpoint is at most \((p+2)Q_l\). Both floors therefore lie in \([Q_l,Q_l+M_{l-1})\), using \(p\ge2P_l\). After dividing them by \(P_l\) and taking floors we get the two already good indices at the previous level by integer division in either order. The two-phase argument now gives the required next window by propagation. This proves the induction.
+
+
+Because both divisors are integers, taking the integer part of the real argument first preserves both floors. A half-open window with integer endpoints therefore works for real arguments as well.
+\sheet{4}{The early odd witness}
+Keep the notation of Section 2 and put
+\[
+\begin{gathered}
+ k\ge4,\quad p=2^k,\quad P=2p,\quad d=P+1,\quad Q=Q_k,\quad M=M_k,\\
+ t=q+1,\qquad x=dt,\quad n=x-2,\qquad N=\lfloor n/P\rfloor.
+\end{gathered}
+\]
+Call the test \lead{early} if \(N<(p+1)M_{k-1}\). This restriction is on the baseline quotient at \(x-2\), which can exceed \(q+1\).
+
+\lead{Theorem.} Some early \(W(p,d;q)\) exists if and only if \(k\not\equiv1\pmod4\).
+
+
+By induction from \(Q_l=P_l(Q_{l-1}+1)\), the four residues \(Q_l\bmod3\) at \(l\equiv0,1,2,3\bmod4\) are \(2,0,1,1\), respectively. We use the pulse identity (P).
+\subhead{Two available samples}
+A candidate must have \(t\ge M\) by the plateau bound, and then
+\[
+ N=t+\lfloor(t-2)/P\rfloor,\qquad N-5\ge M,\qquad
+ n<P(Q+M_{k-1})=(P+2)Q .
+\]
+Here the second inequality follows already from \(M\ge 233p+1\). In particular \(x<(P+2)M\). In the upper region \(PM\le j<x\) write \(v=v_{k+1}, h=h_{k+1}\). For \(v(j)=0,1\) respectively the two options for \(h(j)\) are
+\[
+ f_0(j)=v_k(\lfloor j/P\rfloor),\qquad f_1(j)=v_k(\lfloor j/d\rfloor).
+\]
+For \(v(j)\ge2\) the sample offset is zero by the plateau quotient bounds. Through \(n\) both options are binary, since the larger quotient is at most \(N\) and the smaller one is at least the left plateau endpoint by \(PM/d\ge M/2\). At \(x-1\) the baseline quotient can exceed \(N\) by one. A successful witness uses \(v(x-1)=1\), and all constructed positive witnesses have \(\lfloor(x-1)/P\rfloor=N\).
+
+For \(W(p,d;q)\), \(v_k(q)=0,\ v_k(t)=1\), so \(q\equiv Q\bmod3\) by the pulse identity, including the initial rise. Put \(u=dq=n-(P-1)\). On \([u,x)\) the option \(f_1\) vanishes. Since \(v(x-1)=v(x)=1\), we must have
+\[
+ h(x-1)=0,\quad h(n)=1,\quad h(n-1)=0,\quad v(n)=0,\quad f_0(n)=1.
+\]
+All times from \(u-3d\) onward used here are above \(PM\), since \(Q\ge233p\).
+
+
+\subhead{Why an early witness fails in class 1}
+Here \(Q\equiv0,\ t\equiv1,\ P\equiv1,\ d\equiv2,\ n\equiv u\equiv0\bmod3\). The term at \(N\) has lower offset 1 by the necessary condition. On any interval with \(f_0=1,f_1=0\) the next sample is 1 precisely after two zeros.
+
+If \(N\) is the first 1 of its pair, \(N\equiv1\) and \(j_0=PN\ge u\). Equality is impossible by the residues. Both options vanish at \(j_0-1\). On \([j_0,n]\) the sample sequence therefore has its first pulse at \(j_0\) or \(j_0+1\) if the interval extends that far, and repeats every three positions. Neither phase contains \(n\).
+
+If \(N\) is the second 1, \(f_0=1\) from \(u-1=n-P\) through \(n\). On \([u,n]\) the reset rule gives a pulse every third position after the first pulse, which must come within the first three positions. Since \(n-u=P-1\equiv0\), success requires \(h(u)=1\) and \(h(u-1)=h(u-2)=0\). If \(v_k(q-1)=1\), then at \(u-1\) both options equal 1 and \(v(u-1)=h(u-3)\le1\), a contradiction. Otherwise \(v_k(q-1),v_k(q-2),v_k(q-3)\) are all zero by the paired structure and the plateau. Thus \(f_1=0\) throughout \([u-3d,x)\). Put \(j_0=P(N-1)\), so \(u-P\le j_0\le u-1\). Both options vanish at \(j_0-2,j_0-1\) because \(N-2\) is the preceding zero. Pulses therefore start at \(j_0\equiv1\) and repeat every three through the two active blocks, missing \(n\). This proves the exclusion for every early \(q\).
+
+\sheet{5}{Producing the other early witnesses}
+\subhead{Sufficient data at the lower level}
+Let \(c=2\) for \(k\equiv0\bmod4\), and \(c=1\) for \(k\equiv2,3\bmod4\). Choose an integer \(y\) and set
+\[
+ N=py+c,\quad b_*=\lfloor(N-2)/d\rfloor,\quad t=N-b_*,
+ \quad H=x-PN=N-db_*,\quad z=\lfloor t/p\rfloor .
+\]
+Suppose \(y,z\) are good in the first strip at level \(k-1\), that \(y\equiv M_{k-1}\bmod3\), and that
+\[
+ Q+12<t<N<(p+1)M_{k-1},\qquad t\equiv M\bmod3,\qquad
+ 6\le t\bmod p\le p-6,\qquad 8\le H\le P-4. \tag{E1}
+\]
+The bound on \(H\) makes \(N\) the required quotient and puts \(x-1\) in the same baseline block. The five lower offsets from \(t-4\) through \(t\) are \(0,1,1,0,1\). In particular \(q=t-1\) is a rise. At \(py\) we have the zero phase because \(y\equiv M_{k-1}\). Since \(y-1\) has offset zero, the two active terms at \(py+1,py+2\) begin after a long zero run.
+
+For \(c=1\), at \(PN-2,PN-1\) both options vanish, since \(u=PN+H-d\le PN-5\) and \(N-1=py\). From \(PN\) to \(x-1\), \(f_0=1,f_1=0\). The pulses start at \(PN\). Since \(N=py+1\equiv Q+1\equiv t\bmod3\), we have \(b_*=N-t\equiv0\bmod3\). Hence
+\[
+ n-PN=H-2=t-Pb_*-2\equiv t-2\equiv0\pmod3,
+\]
+giving \(h(n-1),h(n),h(x-1)=0,1,0\) as required.
+
+For \(c=2\), the six lower offsets ending at \(N\) are \(0,0,0,0,1,1\). Put \(j_0=P(N-1)\). From \(d(t-4)=P(N-4)+H-4\) to just before \(j_0\) the baseline option vanishes. For the first two positions the other option vanishes too, and thereafter the two preceding zero samples force further zeros up to \(j_0\). On \([j_0,u)\) both options are 1 because the other quotient is \(t-2\), with offset 1. Its length is \(H-1\), positive and divisible by 3 provided \(H\equiv1\bmod3\). Here \(d\equiv0\) and \(N\equiv py+2\equiv1\bmod3\), giving that congruence. The samples repeat \(1,1,0\), ending in \(1,0\). From \(u\) through \(x-1\) the options are \(1,0\). Pulses begin at \(u+1\), and \(n-u=P-1\equiv1\bmod3\), again giving the required final three samples.
+
+In either case \(v(x-1)=v(x)=1\), proving the witness.
+
+
+\subhead{A simultaneous choice for \(k\ge10\)}
+Put \(m=p/2,\ g=p/4\). Apply the two-floor window with parameter \(P\) at level \(k-3\), where \(M_{k-3}\ge P/2\). The window gives a half-open real interval of length \(P/4\) with
+\[
+ dM_{k-3}+P/8\le w<(P+2)M_{k-3}
+\]
+on which both \(\lfloor w/P\rfloor,\lfloor w/d\rfloor\) are good at level \(k-3\). The integer assertion extends to reals by taking the floor of \(w\) first. Define
+\[
+ Y=gw/P,\quad Z=gw/d,\quad y=mY,\quad
+ \beta=y/d=B+\delta,\quad B=\lfloor\beta\rfloor .
+\]
+Thus \(mZ=y-\beta\). We will have \(y\) integral and \(0.09\le\delta\le0.91\), and put \(z'=y-B-1=\lfloor mZ\rfloor\). Prescribe the residues
+\[
+\begin{array}{c|ccc}
+ k\bmod4& y\bmod3&z'\bmod6&B\bmod3\\\hline
+ 0&2&2&2\\
+ 2&1&1&2\\
+ 3&2&0&1
+\end{array} \tag{E2}
+\]
+The \(Y\)-interval has length \(g/4\ge64\), so the \(\beta\)-interval has length greater than 15. Choose a whole interval \([B+0.09,B+0.91]\) in it with \(B\) as prescribed. Its length in \(Y\) is \(0.82d/m>3.28\).
+
+\sheet{6}{The rounding margins and small cases}
+Inside this interval allow \(Y\) to move through a length 3 with at least \(0.04\) spare at each end. Require both \(\lfloor Y\rfloor,\lfloor Z\rfloor\) to avoid \(Q_{k-2}\bmod3\). To do so, first move \(Z\) at the same speed as \(Y\) from its true starting value. On the circle of length 3 each coordinate excludes a unit arc, and we may additionally exclude distances at most \(0.05\) from each integer of either coordinate. The total excluded length is at most \(2+6(0.10)<3\). Restore the true speed \(P/d\), an error of at most \(3/d\). Round \(y=mY\) to the nearest integer giving the indicated \(z'\bmod6\), which also gives the listed \(y\bmod3\) by (E2). This moves \(Y,Z\) by at most \(3/m\), with \(3/d+3/m<0.05\). The original two good floors remain available, \(B\) stays fixed and the phase tests survive.
+
+For clarity, the positions stay in the required strips. With \(R=M_{k-3}\),
+\[
+ gR+gP/(8d)\le Z\le Y<gR(1+2/P).
+\]
+The lower endpoint exceeds \(Q_{k-2}=gR\) and the upper bound is below \(Q_{k-2}+R\). The two parents of the floors at level \(k-2\) are exactly the good floors from the window. Hence both floors at level \(k-2\) are good. Moreover
+\[
+ mgR+mgP/(8d)-1\le z'\le y<mgR(1+2/P).
+\]
+Here \(Q_{k-1}=mgR+m,\ M_{k-1}=mgR+m+1\). These bounds put \(y,z'\) strictly in the level \(k-1\) strip, with \(z'>M_{k-1}+12\) and \(py+c<(p+1)M_{k-1}\). Their parents \(\lfloor Y\rfloor,\lfloor Z\rfloor\) are good. Their residues avoid \(Q_{k-1}\bmod3\) by (E2), and \(y\equiv M_{k-1}\), so both are good and \(y\) is a first 1.
+
+Finally
+\[
+ b_*=\left\lfloor\frac{y-\beta}{2}+\frac{c-2}{d}\right\rfloor
+     =\lfloor z'/2\rfloor.
+\]
+Indeed \(y-\beta=z'+1-\delta\) with the fractional part in \([0.09,0.91]\). Writing \(\epsilon=z'\bmod2\), we get
+\[
+ t=pz'+p(1-\delta)+(1-\delta+\epsilon)/2+c,\quad
+ H=(p+1/2)(1-\delta+\epsilon)+c.
+\]
+Thus \(z=z'\), both numerical margins in (E1) hold, and \(Q+12<t<N\). The table gives \(t=py+c-b_*\equiv M\bmod3\), with \(b_*\equiv0\bmod3\) for \(c=1\). This supplies all the data of the preceding construction.
+
+
+\subhead{Finite inputs}
+When \(k=4\) use \(q=3779\) directly. For \(k=6,7,8\) take \(y=120292,7667867,979460261\), respectively. The resulting \(q\)'s are \(7639009,977667961,250253051327\). The small verifier uses the original recurrence at \(k=4\), the pulse identity recursively for the three larger inputs and a literal evaluation after a forced reset of the two sample options. It also checks all 312 early rises at \(k=5\) and the successful later one. This completes the early classification. No assertion about the late range follows from its negative part.
+
+
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+\(k\)&\(p\)&\(q\)&\((2p+1)(q+1)\)&Location\\
+\midrule
+4&16&3779&124740&Early\\
+5&32&122880&7987265&Late\\
+6&64&7639009&985432290&Early\\
+7&128&977667961&251260666234&Early\\
+8&256&250253051327&128379815331264&Early\\
+\bottomrule
+\end{tabular}
+\end{center}
+Section 4 also excludes early witnesses at \(k=9\). We now construct late witnesses for the entire exceptional class.
+\sheet{7}{A certificate for a late witness}
+\lead{Theorem.} For every integer \(k\ge5\) with \(k\equiv1\pmod4\), set \(p=2^k\). Some integer \(q\ge1\) satisfies
+\[
+ a(q)=p,\quad a(q+1)=p+1,\qquad
+ a((2p+1)(q+1)-1)=a((2p+1)(q+1))=2p+1.
+\]
+
+
+The aim is to synchronize the three potentially nonzero sample options at level \(k+1\). We first give an integer certificate. Sections 9--12 will produce it for \(k\ge405\) and verify the smaller cases. Throughout Sections 7--12 assume \(k\equiv1\bmod4\), and use new local coordinates \(N,J\). Put \(K=k+1,\ P=2p=2^K,\ d=P+1\). We have \(Q_k\equiv0,\ Q_{k-1}\equiv2\bmod3\).
+
+\subhead{The required data}
+Assume \(k\ge9\). Take an integer \(z\) divisible by 6 and put
+\[
+ z=PU+V=(P+2)L+H,\qquad
+ q=pz,\quad u=dq,\quad x=u+d,\quad n=x-2=u+P-1,
+\]
+\[
+ N=u/P=(p+1/2)z,\qquad J=\lfloor u/(P+2)\rfloor=(p-1/2)z+L .
+\]
+Require the following data.
+\[
+ \begin{gathered}
+ U\equiv L\equiv1\pmod3,\qquad z/2\equiv L\pmod2,\qquad
+ \min(V,P-V,H,P+2-H)\ge100, \\
+ z,\ z+U,\ z-L-1\text{ are good at level }k-1
+ \text{ in the first strip}.
+ \end{gathered}\tag{1}
+\]
+For the locations require
+\[
+ \begin{gathered}
+ {}[q-15,q+1],\ [J-15,J+2]\subset[Q_k,Q_k+M_{k-1}),\\
+ Q_k+M_{k-1}\le N-24,\qquad N+5<Q_k+2M_{k-1},\\
+ \lfloor(N+5)/p\rfloor <Q_{k-1}+M_{k-2},\qquad
+ PM_k\le u-12P-2,\qquad x<(P+3)M_k.
+ \end{gathered}\tag{2}
+\]
+These put the baseline quotient \(N=\lfloor n/P\rfloor\) beyond the early strip. We have \(N\equiv0\bmod3\), \(J\equiv4\bmod6\) and
+\[
+ u=(P+2)J+H,\qquad H\equiv0\bmod12,
+\]
+since \(u\) is divisible by 12 and \(P\equiv4\bmod12\).
+
+
+\subhead{The two first-strip neighborhoods}
+The three good parents in (1) have residues \(0,1,1\bmod3\), respectively. Thus \(z\) begins an active parent pair after a zero. At \(q=pz\) the zero phase is 0, so \(v_k\) vanishes from \(q-15\) through \(q\) and equals 1 at \(q+1\). For \(J-15\) through \(J+2\) the parent is \(z-L-1\), since
+\[
+ \frac{u}{p(P+2)}=z-\frac{z}{P+2}.
+\]
+Both distances from the endpoints of this parent block before rounding are at least \(100p/(P+2)>49\). Hence near \(J\) the term offset is 1 exactly off residue 0.
+
+\sheet{8}{The two finite-state calculations}
+\subhead{Lower triples at \(N\)}
+For \(N-24\) through \(N+5\) the baseline and next sample options at level \(k\) are both 1. In fact \(N/p=z+z/P\) and \(N/(p+1)=z-z/(P+2)\), with margins of at least 50 index units. We determine the phase of the resulting cycle. On the entire range from \(Q_k\) to \(N+5\) only offsets 0 and 1 of the denominator may have nonzero sample, each binary. This holds because the sampled range at level \(k-1\) lies on its plateau or first strip by (2), with the smaller quotient at least \(\lfloor Q_k/(p+1)\rfloor\ge Q_{k-1}/2\).
+
+Group indices into triples starting at residue 0. The second option is constant in each triple as \(3\mid p+1\). The baseline option starts a run of ones at residue 0 and ends it just before residue 1, because \(p\equiv2\), each full pair of blocks has length \(2p\), and parent pairs start at residue 0. Thus in each complete triple its values are \(000,100\) or \(111\). Start with the two preceding samples \(00\) at \(Q_k\). For either incoming pair \(00,10\), each of the six tables gives an outgoing pair \(00\) or \(10\), and when both options are active throughout, the three samples are \(110\). This follows by applying the recurrence three times, also checked in \texttt{late\_cycle.py}. It follows that at indices \(N-15\) through \(N+1\), term offsets are \(1,1,2\) indexed by residue \(0,1,2\).
+
+
+\subhead{The upper cycle}
+At upper index \(u+j\), for \(-12P-2\le j\le P\), the sample option list indexed by denominator offsets \(0,1,2\) is
+\[
+ \left((1,1,2)_{\lfloor j/P\rfloor\bmod3},\ 0,\
+ {\bf1}_{1+\lfloor(j+H)/(P+2)\rfloor\not\equiv0\bmod3}\right). \tag{3}
+\]
+Indeed the sampled indices are \(N+\lfloor j/P\rfloor,\ q+\lfloor j/d\rfloor,\ J+\lfloor(j+H)/(P+2)\rfloor\), in the neighborhoods evaluated above. The only other possible denominator offsets are \(3\) through \(P\) by the band bound. They give zero sample offset by (2). Thus the two entering sample offsets at \(j=-12P\) lie in \(\{0,1,2\}\).
+
+Given a pair \((a,b)\), append the option at \(a+b\) and drop \(a\). At a fixed table \((A,0,B)\) with \(A=1,2\) and \(B=0,1\), the maps after 6 and 18 iterations agree on the nine entering states. Thus lengths at least 6 can be reduced to \(6,\ldots,17\) by congruence modulo 12. For baseline block \(i=-12,\ldots,-1\), the two successive segments have lengths
+\[
+ P+2(i+1)-H,\qquad H-2(i+1),
+\]
+with last-option block indices \(i,i+1\). This follows by cutting \([iP,(i+1)P)\) at \((i+1)(P+2)-H\). All lengths exceed 6 by (1).
+
+Since \(P\equiv4,\ H\equiv0\bmod12\), the finite-state calculation gives the single pair \(02\) at \(j=0\). In detail the possible pairs after each block, in order, are
+\[
+\begin{array}{c|l@{\qquad}c|l}
+-12&00,01,10,11&-6&01\\
+-11&00,01,10&-5&10\\
+-10&10,21&-4&21\\
+-9 &01,10&-3&01\\
+-8 &00,01&-2&00\\
+-7 &02&-1&02
+\end{array}
+\]
+The next two segments have lengths \(P+2-H,\ H-3\), so the pair is \(00\) after each, the second time just before \(j=P-1\). The next two samples are \(1,0\). The full calculation is reproduced in \texttt{late\_cycle.py}, using only the maps above. We obtain \(v_{k+1}(x-1)=v_{k+1}(x)=1\), proving the lift from (1)–(2).
+
+\sheet{9}{Choosing three coordinates}
+For the rest of the construction take \(K\ge406\). Write
+\[
+ \lambda=28/8+\sum_{i\ge2}2^{-E_i},\qquad
+ M_i<\lambda T_i<M_i+2/P_{i+1},\qquad 3.64163<\lambda<3.64164.
+\]
+These estimates follow from the recurrence for \(M_i\) and the geometric tail bound, using terms through \(i=7\) for the decimals. Set
+\[
+ X=\lambda(1+\sigma/P),\quad 1.01\le\sigma\le1.99,\quad A_i=T_iX.
+\]
+Let \(i_0\) be the first index with \(E_{i_0}\ge K-2\). The three directions at level \(i\) are
+\[
+ A_i,\qquad (1+1/P)A_i,\qquad (1-1/(P+2))A_i. \tag{4}
+\]
+For \(i_0-1\le i\le k-1\) they are above \(M_i\), because \((1+1.01/P)(1-1/(P+2))>1\). Their maximum is less than
+\[
+ \lambda T_i(1+3.01/P)< Q_i+3+0.753M_{i-1}<Q_i+M_{i-1},
+\]
+using \(P_i\le P/4\) and \(i_0\ge28\). At \(i=i_0-1\) all three floors lie among the initial two ones starting at \(M_i\), since \(E_i\le K-3\) and \(2/P_{i+1}+3.01\lambda/8<2\).
+
+Require the three positions at each level \(i_0\le i\le k-2\) to lie modulo 3 in the arc \(Q_i+(1,3)\). Their floors are then good by propagation. The parent of each floor is the preceding direction's floor because division by \(P_i\) commutes with the inner floor. At \(k-1\) we will choose \(z=A_{k-1}\) an integer, with \(6\mid z,\ z/2\equiv L\bmod2\), and both \(z/P,\ z/(P+2)\) in \([1.005,1.995]\) modulo 3. This ensures that the three floors are exactly the good indices in (1), with the required residues and remainder margins.
+
+
+\subhead{The location inequalities}
+We verify (2) for any such choice. Put \(B=\lambda T_k\). Then \(q,N,u/(P+2)\) equal \(B(1+c/P)\) with respective coefficients
+\[
+ \sigma,\qquad c_N=1+\sigma+\sigma/P,\qquad
+ \sigma-1+(2-\sigma)/(P+2).
+\]
+The first and third coefficients lie in \([0.01,1.99]\), and \(2.01<c_N<2.991\). As \(Q_k=pM_{k-1}\), the expression \(B(1+c/P)\) differs from \(Q_k+(c/2)M_{k-1}\) by less than 3. Here \(M_{k-1}>10^5\), so even after flooring these bounds put the neighborhoods of \(q,J,N\) in (2). The additional floor at \(N+5\) equals \(z+U\) by the remainder margin and is in the first strip by (4). Finally \(u=(P+c_N)B\), \(0<B-M_k<2/P\) and \(M_k>50000P\), which imply both upper-level bounds of (2).
+
+
+\subhead{The plan for the remaining choices}
+The three phases in (4) must fit into a common arc of length 2 at every level. If they were equally spaced on the circle of length 3, no translation would place all three strictly inside it. We first separate one shift from the integers, then use the resulting gap. The widths below track how much interval survives each choice.
+\sheet{10}{Sufficient integer widths}
+\begingroup\setlength{\parskip}{.34em}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+For each \(i_0\le l\le k-2=K-3\) put \(F_l=E_l-K\). We give integer conditions on \(w_l\) that allow us to choose \(X\) by nested intervals. Write \(F=F_l\) in a condition concerning level \(l\).
+
+
+\begin{enumerate}[label=\textcolor{accent}{\bfseries\arabic*.},leftmargin=1.9em,itemsep=.35em]
+\item Require \(6\le w_l\le l-6\), tightened to \(w_l\le l-10\) for \(l=K-5,K-4\).
+\item For \(F<3\) no further requirement is needed. For \(F\ge3\) let \(a\) be the least index with \(E_a>F\) and put \(s=E_a-F\). If \(K-F\ge s+4\), require \(w_l\ge s+2\). Call all exponents in this item automatic.
+\item For any remaining \(F<E_{i_0}-8\), require \(w_l\ge K-F+7\). Call these initial auxiliaries.
+\item For each other remaining \(F\) assign it to the unique \(i\) with
+\[
+ E_i-8\le F<E_{i+1}-8 .
+\]
+Writing \(e=F-E_i\), require \(w_l\ge w_i+7-e\).
+
+\end{enumerate}
+The assignments have \(i<l\), and the last auxiliary is \(F_{k-2}=E_{k-3}-3\). At most one is assigned to each \(i\) because the assigning interval has length \(i+1\) and consecutive auxiliary exponents there are spaced by more than \(i+1\).
+
+
+\subhead{Distance from an integer}
+These conditions will be used to guarantee
+\[
+ \operatorname{dist}(2^{F_l}X,\mathbb Z)\ge 2^{-w_l}. \tag{5}
+\]
+For automatic exponents this is immediate when \(-2\le F<3\) by the decimal bounds. Otherwise the fractional part of \(2^F\lambda\) is between \(2^{-s}\) and \((5/4)2^{-s}\) by its first omitted term and tail. Its distance from the nearest integer is at least \((3/4)2^{-s}\), also when \(s=1\). The perturbation is less than \(8\cdot 2^{F-K}\le 2^{-s}/2\), giving (5).
+
+Every nonautomatic exponent satisfies \(F>K-\sqrt{2K}-5\). For \(F\le K\) this follows from \(K-F<s+4\) and \(s\le a\le\sqrt{2F}+1\), and larger \(F\) satisfy it directly. Thus \(l>2\sqrt K-2\) by \(E_l=K+F\). There are at most two initial auxiliaries. Indeed \(E_{i_0}<K-2+i_0,\ i_0\le\sqrt{2K}+1\), and their spacing exceeds \(2\sqrt K-2\). If two occur, the second is greater than \(K+(2-\sqrt2)\sqrt K-7\), hence at least \(K+5\) since \(K\ge406\).
+
+
+\subhead{Cutting an interval}
+For any auxiliary, suppose an available closed interval has length \(D\) in units of \(2^F X\), and \(2^{-w_l}\le\min(D,1)/16\). Imposing (5) leaves a closed subinterval of length at least \(7\min(D,1)/16\), for which we often use just \(\min(D,1)/4\). Indeed on a subinterval of length \(\min(D,1)\) the forbidden neighborhoods of the integers have total length at most \(2\cdot 2^{-w_l}\) and the complement has at most two components.
+
+\lead{Initialization.} Start with \(1.01\le\sigma\le1.99\), except when \(E_{i_0}-K=-2,-1,0\), in which cases start with \(1.01\le\sigma\le1.06\). Apply the initial auxiliary cuts in increasing order. At the first, \(D\ge0.05\lambda 2^{F-K}\), so the cut applies by item 3. At a possible second, there is at least one full unit available. Indeed if the first cut used a full unit, apply the spacing bound. Otherwise the remaining length in the second units is at least \(0.05\lambda 2^5/4>1\).
+
+Whenever the last such cut uses a full unit it leaves at least \(2^9/4\) units at \(E_{i_0}\). In the broad starting interval the other cases leave at least \(7(0.98)\lambda\cdot2/16>3.1\) units there. This suffices for the first main choice below. In the short starting interval the three offsets from \(M_{i_0}\) differ, in some order, from
+
+\[
+ \lambda 2^{E_{i_0}-K}(\sigma-1),\quad
+ \lambda 2^{E_{i_0}-K}\sigma,\quad
+ \lambda 2^{E_{i_0}-K}(\sigma+1)
+\]
+by less than \(0.001\), using \(i_0\ge28\) and the exact multipliers. Each ideal offset lies between \(0.005\) and \(1.995\) modulo 3 by substitution. Thus the phases are already active, and even after a cut the remaining length is at least \(0.05\lambda/(4\cdot4)>1/512\) in the first main units.
+
+\endgroup
+\sheet{11}{Nested intervals and alignment}
+\lead{Main choice.} On reaching \(E_i\), (5) at \(l=i\) holds on the available interval, since that condition is automatic or handled earlier. In units of \(A_i=2^{E_i}X\), the three positions are a translation of
+\[
+ 0,\qquad 2^{F_i}X,\qquad -A_i/(P+2).
+\]
+On the circle of length 3 their largest gap is at least \(1+2^{-w_i}/2\), counting repeated positions with zero gaps. Otherwise the other gaps exceed \(1-2^{-w_i}\), and both noncentral positions are strictly closer than \(2^{-w_i}\) to integers, contrary to (5). With shifts frozen, translations making the three phases active therefore contain an open interval of length at least \(2^{-w_i}/2\). This follows by fitting the complementary closed unit arc in the largest gap.
+
+Freeze the shifts at the left endpoint. Choose a closed interval of length \(2^{-w_i}/8\), with ideal clearance at least \(3\cdot2^{-w_i}/16\) from the forbidden arc, using the initial \(3.1\) units for a full period and this small interval. At the last two main choices we can translate by bounded multiples of 3 as specified below, staying within the first 60 units. Over all these displacements the shift errors are at most \(60/P<3\cdot2^{-w_i}/16\) since \(w_i\le i-6\le K-9\). This keeps the phases strictly active. For the short initial interval above simply retain the same prescribed width inside its already active arc.
+
+\lead{After the main choice.} If an auxiliary \(F_l\) is assigned here, in its units the chosen interval has length \(D=2^{e-w_i}/8\). Item 4 and \(w_l\ge6\) give the auxiliary cut. In the next main units the retained length is at least
+\[
+ \tfrac14\min(2^9,2^{i+1-w_i}/8).
+\]
+Without the cut it is \(2^{i+1-w_i}/8\). Thus it is at least 4 in general and at least 64 at the last two main choices by item 1. This proves the induction while preserving all preceding constraints.
+
+
+\subhead{Aligning the final two levels}
+\lead{Last two choices.} Put \(m=p/2,\ g=p/4\). At level \(k-3\), where \(z=mgA_{k-3}\) is still real, consider
+\[
+ \Delta=z/P-z/(P+2)=\frac{mg}{P(p+1)}A_{k-3}.
+\]
+The slope is \(p/(16(p+1))\). Among the 16 main translations by \(3a,\ 0\le a\le15\), choose one making \(\Delta\) within \(0.095\) of 0 modulo 3 on the whole retained interval. Indeed a grid with step \(3/16\) has covering radius \(3/32\), the error from the exact step is at most \(45/(16(p+1))\), and the interval length contributes at most \(1/(16\cdot512)\). The subsequent auxiliary cut preserves this strict bound.
+
+At level \(k-2\), the slope of \(z/(P+2)=mA_{k-2}/(P+2)\) is \(p/(4(p+1))\). Four translates by \(3a,\ 0\le a\le3\), similarly put this coordinate in \([1.11,1.89]\) modulo 3, since the ideal covering radius is \(3/8\) and the error is at most \(9/(4(p+1))+1/(4\cdot512)\). Therefore both \(z/P\) and \(z/(P+2)\) are in \([1.005,1.995]\) modulo 3. The interval in units of \(z\) has length \(m2^{-w_{k-2}}/8\ge16\), as there is no auxiliary assigned to the last main choice. On it \(L\) is constant. Choose \(z\equiv6L\bmod12\). This delivers all the data of Section 9.
+
+\sheet{12}{Constructing the widths and closing the gap}
+For \(406\le K<4800,\ K\equiv2\bmod4\), \texttt{late\_widths.py} gives finite integer certificates for Section 10. Proceed in order of \(l\), taking the maximum of 6 and the applicable lower bound in items 2–4. A separate ordered sweep reconstructs the triangular exponents by addition, checks the upper bounds and every lower bound, and confirms the auxiliary ordering. All 1,099 cases pass, covering 2,780,971 levels. This elementary check involves only the exponents, without approximations to \(X\).
+
+For all \(K\ge4800\) take the following explicit widths. Start with \(w_l=\lfloor3l/4\rfloor+10\). For each \(1\le d'\le19\) and each \(d'\le b\le l\) with
+\[
+ -8\le E_b-E_{b-d'}-K\le6,
+\]
+add \(15-\lfloor3d'/4\rfloor\) to \(w_l\).
+
+Item 2 holds since for \(0\le F\le K\) one has \(E_l=K+F\ge2F\), so \(l+1\ge2\sqrt F\) and \(w_l\ge\sqrt{2F}+3\ge s+2\). Item 3 follows from \(l>2\sqrt K-2\) and
+\[
+ w_l>1.5\sqrt K+7.5>\sqrt{2K}+12>K-F+7.
+\]
+For item 4 the widths are nondecreasing, so \(e\ge7\) is immediate. If \(-8\le e\le6\), write \(d'=l-i\). A difference at least 20 gives \(w_l-w_i\ge15\) from the initial formula. For a smaller difference the summand with \(b=l\) ensures this same increase. Thus \(w_l-w_i\ge7-e\).
+
+Finally \(w_l\le l-10\) before additions because \(l\ge i_0\ge97\). If there are additions, let \(h\) be the smallest occurring \(d'\). Since \(K-8\le E_b-E_{b-h}\le hl\) for a corresponding \(b\), \(l\ge(K-8)/h\). For fixed \(d'\) the exponent difference increases by \(d'\) per unit of \(b\). The total amount added is therefore at most
+\[
+ N_h=\sum_{d'=h}^{19}\left\lceil\frac{15}{d'}\right\rceil
+ \bigl(15-\lfloor3d'/4\rfloor\bigr).
+\]
+For \(h=1,\dots,19\) these sums are
+\[
+ 662,437,325,260,212,176,143,113,95,77,61,47,35,23,13,9,6,3,1.
+\]
+The maximum of \(4h(N_h+20)+8\) is 4712. Hence \(l\ge4(N_h+20)\), which gives \(w_l\le l-10\) after all additions. This proves item 1 and completes the uniform argument for \(k\ge405\).
+
+
+\subhead{Exponents below 405}
+At \(k=5\) the direct recurrence gives \(q=122880\), as checked in \texttt{serial\_lifts.py}. At \(k=9,13,\ldots,401\) the following finite computation supplies (1) and (2).
+
+
+The file \texttt{late\_inputs.py} produces the integer \(z\) for each exponent by intersecting modular phase intervals. The search need only return a witness. The program \texttt{late\_check.py} verifies each candidate from (1) and (2) and evaluates the original options at every quotient change. See Section 13 for the independent calculation.
+
+\lead{Conclusion.} These cases exhaust the exceptional exponents. In conjunction with Sections 4--6 we obtain the boxed assertion for every \(k\ge4\), without an assumption about a previously given rise.
+\sheet{13}{Verification and provenance}
+\subhead{Formal scope}
+The Lean module \texttt{RiseBoundary.lean} proves the local equivalences. It also proves that if \(D(d)\) holds at every \(d\ge22\), then both tests follow. Five declarations were audited in two independent clean builds. The axiom lists contain only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The existence arguments in Sections 4--12 have not been formalized in Lean.
+
+\subhead{Independent numerical checks}
+The first eight million terms were checked directly for the required controls. For \(k=5\), the cutoff allows \(121163\) candidate starts including zero, with 312 rises. None passes the scaled test. At \(q=122880\), the actual terms are \(32,33\) at the input and \(65,65\) at the two scaled indices.
+
+At larger indices a second evaluator uses the plateau and envelope bounds of Section 2. Start with all nine pairs of preceding sample offsets truncated at two. Whenever their sum is at least two, the quotient lies on the preceding plateau by the tested index bounds. For smaller sums the denominator is known exactly. Evaluate each child recursively. A value is accepted only when all surviving states give a common sum less than two. Thus the truncation does not change the reported value. The calculation uses no prescribed pulse phases. It agrees with the direct strip method in Section 6.
+
+The finite-state calculation of Section 8 was also checked by direct time-index transitions and independent composition of the nine-state maps. For \(k=9,13,\ldots,401\), the generator reproduced 99 integers. The first verifier follows repeated states and checks 3,762 quotient intervals. A second program uses a longer starting range, all 16 entering pairs truncated at three and powers of transition maps for 4,059 intervals. Both obtain the required two terms at each scaled boundary. They share the proved plateau, first-strip identity and lower triple invariant.
+
+For \(K=406,410,\ldots,4798\), the width calculation covers \(2{,}780{,}971\) levels in \(1{,}099\) cases. A separate ordered sweep checks the triangular exponents and all width constraints. The minimum \(l-w_l=6\) first occurs at \(K=466\). The calculation ends where the explicit estimate in Section 12 takes over.
+
+\subhead{Sources}
+\refitem{1}{Altug Alkan, after Andrew R. Booker. \href{https://oeis.org/A335898}{OEIS A335898}, 2020. The \href{https://github.com/lefttosolve2/open-math-agents/blob/bd7006bd43ea0ea2b91746ac81e5ab1e77da307b/statements/oeis-a335898.lean}{formal statement} was contributed by eltociear.}
+\refitem{2}{jh005479-sudo. \href{https://github.com/lefttosolve2/open-math-agents/pull/163548/files}{Growth and a finite occurrence test for the Booker--Alkan recursion}. We use the prefix and recurrence lemmas.}
+\refitem{3}{connoranderson. \href{https://github.com/lefttosolve2/open-math-agents/pull/262882/files}{Binary lifts of adjacent rises in the Booker--Alkan recursion}. This supplies the tests, plateaus, and conditional all-rises theorem.}
+\refitem{4}{OpenAI Codex. \href{https://github.com/Dirac-sea1/math-solutions/tree/b26b51a9628c80908858f4434cdefe016f37f8a7/A335898}{Fixed offsets in the Booker--Alkan recurrence}, December 2026. See also \href{https://github.com/PythonProgrammer77/open-math-agents/commit/58bad4144a3f24d8150320c23a6f207d28db74fc}{PythonProgrammer77's finite overlap construction}.}
+\medskip
+{\small\color{muted}The derivations, implementation, checking and editorial preparation used OpenAI Codex with GPT-6.3 Astra. The repository owner authorized publication. No human mathematical authorship, external review or priority is claimed.\par}
+\end{document}

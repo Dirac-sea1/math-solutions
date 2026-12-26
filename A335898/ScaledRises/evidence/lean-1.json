@@ -1,0 +1,73 @@
+{
+  "start": "2026-12-25T23:32:28+00:00",
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "manifest": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+  "plan": "fb52321a7e10d2368e0f09e91fc8b24ad7d6ca08f82f76b828167af94cf0b02c",
+  "flags": [
+    "-j2",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "modules": [
+    {
+      "name": "OMAStatements/S_oeis_a335898.lean",
+      "sha256": "68e8046eb2bd26504e1b3d8764ca4ae0fdc2c538c19534c23c089a6f9bdb7433",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "OMAReductions/R_oeis_a335898_R1.lean",
+      "sha256": "76b6aeac664d0f3b0ec49e3d6a4156b856a1ac8d9448de9cd41eab95c4ea9861",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "OMAReductions/R_oeis_a335898_R1_H1_R1.lean",
+      "sha256": "07067e76981658ad5fa84022fff328b718ae922aa47e35d0d10fb956592aaf87",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "RiseBoundary.lean",
+      "sha256": "46512c857fd84ad2327b8290221f42e807efd839a0fc88ca781cc1b4bb661cbc",
+      "axioms": {},
+      "exit": 0
+    },
+    {
+      "name": "Audit.lean",
+      "sha256": "4607a75474968d180be25a0424cff5072544fb430732b7f1bb550c97e296ec32",
+      "axioms": {
+        "RiseBoundary.odd_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RiseBoundary.even_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RiseBoundary.even_triple_suffices": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RiseBoundary.both_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "RiseBoundary.triples_suffice": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    }
+  ],
+  "end": "2026-12-25T23:33:31+00:00",
+  "status": "PASS",
+  "reports": 5
+}
