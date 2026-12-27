@@ -1,0 +1,45 @@
+{
+  "problem": "Han51",
+  "edition": "Smoothing and the exponent 257/256, December 2026",
+  "entry": "README.md",
+  "scope": "Uniform valuation-tail discrepancy and a bound for the zero count. Individual nonvanishing remains open.",
+  "parent": "96351d2ad133c71698899cdaa63bd43518da52a6",
+  "files": {
+    ".gitattributes": {
+      "bytes": 21,
+      "sha256": "a04c1ecee5f831666e805f64d7ab9b1f22cbb8550d7ca83bdad379e5f9a7439c"
+    },
+    "code/dynamics.py": {
+      "bytes": 5728,
+      "sha256": "fff4713ed3fc2b5560a724b7d1f9c3a7894f597411ceb3ffbdfd05cba225be37"
+    },
+    "code/five.py": {
+      "bytes": 9485,
+      "sha256": "c57df5f4cbf41f3d9a6d13f132ac2602b0fb9ae7c9060ff2a00d43c93faae371"
+    },
+    "code/word_checks.py": {
+      "bytes": 4827,
+      "sha256": "1ade0e36dcc509b99213021165c634562404c07a9731c29c6d69b1cb01b41c16"
+    },
+    "paper/Smoothing.tex": {
+      "bytes": 68358,
+      "sha256": "e3dd723b0580435633f0e41b64d2f34a9f2c44a4f4dd0e154708b85f153b2c99"
+    },
+    "README.md": {
+      "bytes": 1866,
+      "sha256": "ad926f9366b0e9603b4879738c36d24e47599a1bfc4c1790a3ed24ceb47291ec"
+    },
+    "Smoothing.pdf": {
+      "bytes": 349810,
+      "sha256": "9af8d23b3b8ec5c8dbb266e024d6fe9572cdae65f46f7d3d44ad7ccc5eb71e80"
+    },
+    "SOURCES.md": {
+      "bytes": 4443,
+      "sha256": "328f078afd7af9be1f15e2654d4b0e201c21488b699f6dc6bc4b4c7e6bb1be97"
+    },
+    "VERIFICATION.md": {
+      "bytes": 2795,
+      "sha256": "c5bb4f210716dd6010bc6675980ade924844cbdda65ff71b58ab262c10c1ef37"
+    }
+  }
+}

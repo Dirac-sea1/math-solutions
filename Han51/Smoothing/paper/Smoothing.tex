@@ -1,0 +1,1518 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage[left=26mm,right=26mm,top=28mm,bottom=24mm,headheight=25pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage{xcolor,booktabs,array,fancyhdr,titlesec,enumitem}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{172E3E}
+\definecolor{sea}{HTML}{006962}
+\definecolor{quiet}{HTML}{526877}
+\definecolor{fine}{HTML}{BDCECE}
+\definecolor{accent}{HTML}{A14624}
+\hypersetup{pdftitle={A logarithmic bound for zeros of shifted Stern determinants},pdfauthor={OpenAI Codex},pdfsubject={Counting zeros of shifted Stern Hankel determinants},colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,bookmarksnumbered=true}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\bfseries HAN 5.1}
+\fancyhead[R]{\sffamily\small\color{quiet}Uniform valuation bounds}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}OpenAI Codex\quad\textperiodcentered\quad Smoothing supplement\quad\textperiodcentered\quad December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{fine}\leaders\hrule height .45pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\sffamily\large\color{sea}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{9pt}
+
+\newcommand{\lead}[1]{\par\smallskip\noindent{\bfseries\color{sea}#1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\pg}[1]{\hyperref[#1]{p.\,\pageref*{#1}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\val}{\nu_2}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\one}[1]{[\,#1\,]}
+\newcommand{\reason}[1]{\par\medskip\noindent{\sffamily\footnotesize\color{quiet}#1}\par}
+\newcommand{\fresh}[2]{\clearpage\section{#1}\label{#2}}
+\newcommand{\eqtag}[1]{\tag{#1}}
+\newcommand{\fn}[1]{\texttt{\small #1}}
+\newcommand{\tabhead}{\sffamily\small\bfseries\color{sea}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\reglink}{https://lefttosolve.com/p/stern-shifted-hankel-determinants-nonvanishing}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.1pt plus 1pt minus 1pt}
+\setlist[itemize]{leftmargin=1.45em,itemsep=3pt,topsep=2pt}
+\setlength{\emergencystretch}{1.1em}
+\linespread{1.17}
+\raggedbottom
+\newcommand{\parenturl}{https://github.com/Dirac-sea1/math-solutions/tree/cd7f21d94d75092239cbb09129a13d6f0a20301b/Han51}
+\newcommand{\counturl}{https://github.com/Dirac-sea1/math-solutions/tree/96351d2ad133c71698899cdaa63bd43518da52a6/Han51/Counting}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{8pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\pdfbookmark[1]{Result and proof outline}{start}
+{\sffamily\small\bfseries\color{accent}NUMBER THEORY\quad / \quad STERN DETERMINANTS}\par
+\vspace{4pt}
+{\fontsize{26}{30}\selectfont\bfseries A logarithmic bound for zeros\\[2pt]of shifted Stern determinants\par}
+\vspace{4pt}
+{\large\sffamily\color{sea}Uniform estimates from binary words and affine maps\par}
+\vspace{7pt}
+
+Let \(s(0)=0,\ s(1)=1\) and, for \(i\ge1\), put \(s(2i)=s(i)\) and
+\(s(2i+1)=s(i)+s(i+1)\). Define the two Hankel determinants
+\[
+  H_n=\det(s(i+j))_{0\le i,j<n},\qquad
+  D_n=\det(s(i+j+1))_{0\le i,j<n}.
+\]
+Guo-Niu Han's \href{https://arxiv.org/abs/2612.26228v3}{Conjecture 5.1}
+asks whether \(D_n=0\) at a positive order only for \(n=4\).
+We bound the number of exceptions that could occur.
+
+\lead{Theorem and first estimate.} Put \(\val(0)=+\infty\) and \(E(n)=\val(D_n)-(n-2)\)
+for \(n\ge2\). As \(N\to\infty\),
+\[
+  \boxed{\displaystyle
+       \#\{1\le n\le N:D_n=0\}=O\!\left(\frac{N}{\log N}\right).} \tag{1}
+\]
+In fact, uniformly over all integers \(h\ge1\),
+\[
+ \frac{1}{N}\#\{2\le n\le N:E(n)\ge h\}
+       =2^{-h}+O\!\left(\frac{1}{\log N}\right).                   \tag{2}
+\]
+The argument on \pg{gain}--\pageref*{strong} further replaces
+the exponent of \(\log N\) in both bounds by \(\mathbf{257/256}\).
+Thus the number of zeros is \(O(N/(\log N)^{257/256})\), including
+the known zero at four. Neither estimate excludes another isolated zero.
+
+\lead{Method.} The \href{\counturl}{previous estimate} for (1) was
+\(O(N/\sqrt{\log N})\). A direct count of binary choices meets a
+central binomial coefficient at that scale. We also follow the
+derivatives of the binary maps. Five independent kinds of word
+replacement control the weights of triangular affine maps at high
+precision. Averaging these maps from both ends gives a stronger bound.
+
+\reason{The proof is self-contained apart from the two quoted determinant
+valuations, standard facts and the supplied finite checks. Pages
+\pageref*{fiber}--\pageref*{finite} recall the prerequisites from the
+earlier counting paper. The new argument begins on \pg{design}.
+Sources, program details and attribution are on \pg{refs}.}
+
+\fresh{A sharp bound on Boolean fibers}{fiber}
+For \(S\subseteq[m]=\{1,\ldots,m\}\) write \(x_S=\prod_{i\in S}x_i\).
+Every function \(f:\{0,1\}^m\to\Z_2\) has a unique expansion
+\(f=\sum_S c_Sx_S\) by inclusion--exclusion. Here \(\Z_2\) denotes the
+2-adic integers. Assume that
+\[
+ c_{\{i\}}\text{ is odd for each }i,\qquad
+ 2^{\val(c_S)}>|S|\quad\text{when }|S|\ge2.                   \tag{3}
+\]
+
+\lead{Fiber lemma.}
+Let \(q\) be a power of two, including 1, and put \(L=\lfloor m/2\rfloor\).
+For any \(\alpha\in\Z_2\),
+\[
+ \boxed{\displaystyle
+ \#\{x:f(x)\equiv\alpha\pmod q\}
+ \le\sum_{\substack{0\le r\le m\\r\equiv L\bmod q}}\binom mr .}       \tag{4}
+\]
+The sum \(f(x)=\sum_i x_i\) attains equality for \(\alpha=L\).
+Taking \(q>m\) bounds every exact fiber by \(\binom mL\).
+
+\lead{Why interactions matter.}
+Replacing the strict inequality in (3) by a weak one would allow
+the three-bit parity function
+\[
+       x_1+x_2+x_3-2(x_1x_2+x_1x_3+x_2x_3)+4x_1x_2x_3 .
+\]
+It takes the value zero on the empty set and the three sets of size
+two. These four inputs violate the exact bound \(\binom31=3\).
+The quadratic coefficients are divisible by two but not by four.
+
+\lead{Leading terms.}
+Work in the algebra of Boolean functions over \(\F_2\), so \(x_i^2=x_i\).
+For a 2-adic integer \(u\), define \((1+t)^u\) by multiplying
+\(1+t^{2^j}\) over its set bits \(j\). Truncation to degrees below
+\(2^k\) uses only \(u\bmod2^k\) and respects addition of exponents.
+The first nonconstant term for \(u\ne0\) has degree \(2^{\val(u)}\).
+Pointwise in the Boolean algebra,
+\[
+ (1+t)^{f-\alpha}=(1+t)^{c_\varnothing-\alpha}
+   \prod_{S\ne\varnothing}\left(1+x_S\big((1+t)^{c_S}-1\big)\right).
+\]
+Thus the coefficient of \(t^d\) has Boolean degree at most \(d\).
+Its top part is \(e_d=\sum_{|S|=d}x_S\), coming only from distinct
+singleton terms. On the fiber the exponent is a multiple of \(q\).
+Thus for \(0<d<q\) that coefficient vanishes there. This gives a family
+of polynomial identities with prescribed highest-degree terms, even
+when we know nothing else about the coefficients of \(f\).
+
+\fresh{A basis indexed by subsets}{subset}
+Filter the algebra of functions on the fiber by the degree of a polynomial
+representative. Every such function has a representative since point
+indicators do. The associated graded algebra is a quotient of
+\[
+  \mathcal A=\F_2[x_1,\ldots,x_m]/(x_1^2,\ldots,x_m^2).
+\]
+Indeed in the graded algebra the degree-two part of \(x_i^2-x_i\)
+vanishes. The dimension of the graded algebra equals the size of the
+fiber by summing the increments of the filtration. By \pg{fiber} the
+kernel contains \(e_d\) for every power of two \(d<q\). It suffices to
+bound the dimension after imposing just those relations.
+
+\lead{Subset layers.}
+Call \(T=\{t_1<\cdots<t_j\}\) admissible if \(t_i\ge2i\) for every \(i\).
+Subsets of admissible sets are admissible. For \(0\le r\le m\) a basis of
+the homogeneous part \(\mathcal A_r\) is given by
+\[
+ v(T,r)=\sum_{\substack{|R|=r\\T\subseteq R}}x_R,\qquad
+ T\text{ admissible},\quad |T|\le\min(r,m-r).
+\]
+This is the Bier basis in the lower layers. We give the argument over
+\(\F_2\) for both halves. See the attribution on \pg{refs}.
+
+For \(1\le r\le m/2\), use induction on \(m\), degree zero being
+immediate. Split rows \(R\) and columns \(T\) according as they contain
+\(m\) or not. Columns containing \(m\) vanish on rows omitting it.
+The diagonal blocks are the bases of degrees \(r\) and \(r-1\) on
+\(m-1\) points. When \(m=2r\), every admissible \(r\)-set contains
+\(m\), giving exactly the smaller column-size bound in the first block.
+For the other block adjoining \(m\) preserves admissibility since
+\(2r\le m\).
+
+For \(r>m/2\) take complements of the rows. The column for \(T\)
+becomes \(\sum_{U\subseteq T}(-1)^{|U|}v(U,m-r)\) by inclusion--exclusion.
+This is a triangular change of basis with diagonal 1 in \(\F_2\).
+
+Subtracting consecutive lower-layer dimensions now shows that the number
+of admissible sets of size \(j\le L\) is
+\[
+              a_j=\binom mj-\binom m{j-1},\qquad \binom m{-1}=0.
+\]
+
+\fresh{Counting the surviving basis vectors}{dimensions}
+Let \(I\) be the ideal generated by \(e_d\) for \(d=1,2,4,\ldots<q\).
+Keep \(L=\lfloor m/2\rfloor\) and let \(U=m-L\).
+
+\lead{Lower layers.}
+If \(r\le L\) and \(j=|T|\le r-d\), multiplication gives
+\[
+                 e_d v(T,r-d)=\binom{r-j}{d}v(T,r).
+\]
+For a fixed output set one chooses \(d\) new elements outside \(T\).
+When \(q\nmid r-j\), take \(d<q\) to be a set bit of \(r-j\), viewed
+as a power of two. The binomial coefficient is odd by the binary product
+on \pg{fiber}. The quotient dimension in this layer is at most
+\(\sum_{j\le r,\;r-j\equiv0\bmod q}a_j\).
+
+\lead{Upper layers.}
+If \(r>L\), put \(b=m-r<r\). Taking the coefficient of \(x_{[m]}\)
+in a product pairs \(\mathcal A_r\) perfectly with \(\mathcal A_b\).
+The annihilator of \(I_r\) in \(\mathcal A_b\) is the common kernel of
+multiplication by the indicated \(e_d\), since \(I_r=\sum_d e_d\mathcal
+A_{r-d}\) with negative layers zero.
+
+Process \(d\) in increasing order. Before the step \(d\), surviving
+columns have \(b-j\equiv d-1\bmod d\), vacuous at \(d=1\). Thus
+\[
+                       j\le b-d+1\le m-b-d .
+\]
+If no such \(j\) exists the kernel is zero. Otherwise the images in
+degree \(b+d\) are multiples of distinct basis vectors, even across the
+middle. Their multipliers \(\binom{b+d-j}{d}\) are odd precisely when
+the bit \(d\) of \(b-j\) is zero. The survivors satisfy
+\(b-j\equiv2d-1\bmod 2d\). The final dimension is
+\(\sum_{j\le b,\;b-j\equiv q-1\bmod q}a_j\).
+
+\lead{Summation.}
+For fixed \(j\), the total multiplicity in these bounds is
+\[
+ 1+\left\lfloor\frac{L-j}{q}\right\rfloor+
+ \left\lfloor\frac{U-j}{q}\right\rfloor .
+\]
+This counts \(r\in[j,m-j]\) congruent to \(L\bmod q\). Summing first
+over such \(r\) and using \(\sum_{j\le\min(r,m-r)}a_j=\binom mr\)
+proves (4), also for \(q=1\) and \(m=0\).
+
+\lead{A numerical example.}
+For \(m=8,\ q=4\), the contributing indices are \(0,4,8\), so at
+most \(1+70+1=72\) inputs share a residue. At most 70 share an exact
+value. The ordinary sum of eight bits realizes both bounds, using the
+residue of 4 in the first case and the value 4 in the second.
+
+\fresh{The rational functions behind the valuation law}{denoms}
+We derive the transfer used in the \href{\parenturl}{earlier paper}. Define the linear functional
+\(L(x^i)=s(i)\). The letter \(L\) here replaces the integer used in
+the proof of the fiber lemma.
+
+We use Han's unshifted theorem and the shifted valuation he cites
+in \href{https://arxiv.org/abs/2612.26228v3}{Section 5.1}. With brackets denoting indicators they give
+\[
+ \val(H_n)=n-2+\one{n\equiv1\bmod4}\quad(n\ge2),\qquad
+ \val(D_n)=n-2\quad(n\equiv2,3\bmod4).
+ \tag{5}
+\]
+Over \(\Q\), let \(Q_n\) be the monic polynomial of degree \(n\ge2\)
+satisfying \(L(x^iQ_n)=0\) for \(0\le i<n\). It exists uniquely since
+\(H_n\ne0\). Cramer's rule and a change of basis give
+\[
+ q_n=Q_n(0)=(-1)^nD_n/H_n,\qquad
+ h_n=L(Q_n^2)=H_{n+1}/H_n.
+\]
+The norm formula follows by replacing the last monomial by \(Q_n\)
+in the Gram matrix. For \(n\ge3\) the three-term relation is
+\[
+ Q_{n+1}=(x-a_n)Q_n-b_nQ_{n-1},\qquad b_n=h_n/h_{n-1}.
+\]
+Indeed \(xQ_n-Q_{n+1}\) is orthogonal through degree \(n-2\).
+The space of such polynomials of degree at most \(n\) has dimension two.
+Pairing with \(Q_{n-1}\) gives the indicated coefficient. Consecutive
+polynomials are coprime since \(b_n\ne0\) and
+\(Q_2=x^2-x-1,\ Q_3=x^3-2x+1\) are coprime.
+
+\lead{The transfer.}
+Define \(R_n=b_nQ_{n-1}/Q_n\) for \(n\ge3\), and
+\(R_2=2/(1+x-x^2)\) separately. With \(W(x)=1+x+x^2\), write
+\(R_n\bmod W=U+Vx\) and put
+\[
+ X=\frac{R_n(x^2)+V(1+x)-U}{W(x)} .
+\]
+In this part \(X\) denotes the displayed rational function. We claim
+\[
+ \boxed{\displaystyle R_{2n}=(1-V)\frac{X}{1-X},
+ \qquad R_{2n-1}=x+\frac UV-\frac VX.}
+ \tag{6}
+\]
+These identities hold in \(\Q(x)\). At \(x=0\) we evaluate fractions
+projectively, allowing a pole. At a root of \(W\) we cancel first or
+use the regular expansion constructed on \pg{series}.
+
+\reason{The derivation uses the parity decomposition recorded by Harry-Jing and IvanTrendafilov in the public discussion of the problem. The following page gives the algebra including the initial case.}
+
+
+\fresh{Proof of the two branches}{split}
+Put \(B(x)=1-x+x^2\), so \(W(x^2)=W(x)B(x)\).
+The Stern identities give \(L(B f(x^2))=0\) and
+\(L(B^2 f(x^2))=-L(W f)\). The basis
+\[
+ x^{2i}\ (0\le i<n),\qquad Bx^{2j}\ (0\le j<n-1)
+\]
+spans the polynomials through degree \(2n-2\) since the odd coefficients
+of the second group are independent. Its Gram matrix splits into the
+order-\(n\) matrix for \(L\) and the negative order-\((n-1)\) matrix
+for \(L(W\cdot)\). Both are nonsingular by (5).
+
+Thus \(W\) cannot divide \(Q_n\), since \(Q_n/W\) would be a nonzero
+kernel vector of the second block. As \(W\) is irreducible over \(\Q\),
+we can write \(Q_{n-1}/Q_n\bmod W=p+tx\) for \(n\ge3\). If \(t=0\),
+the same contradiction results from \((Q_{n-1}-pQ_n)/W\). In particular
+\(V=b_nt\ne0\). Form the monic degree-\((n-1)\) polynomial
+\[
+ P(y)=\frac{(y+p/t)Q_n(y)-Q_{n-1}(y)/t}{W(y)}.
+\]
+It is orthogonal through degree \(n-2\) for \(L(W\cdot)\), with squared
+norm \(h_n-h_{n-1}/t\) by pairing its numerator with \(y^{n-1}\).
+In the split basis the leading even powers cancel, giving
+\[
+ Q_{2n-1}=Q_n(x^2)-B(x)P(x^2)=Q_n(x^2)X/V,\qquad h_{2n-1}=h_n/V .
+\]
+This polynomial is monic and orthogonal to the entire basis. Subtracting
+the component along it from \(Q_n(x^2)\) gives
+\[
+ Q_{2n}=Q_n(x^2)-VQ_{2n-1}=Q_n(x^2)(1-X),\qquad
+ h_{2n}=(1-V)h_n.
+\]
+Thus \(V\ne1\). The norm ratio proves the even branch of (6).
+The next-to-leading coefficients of \(Q_{2n-1}\) and \(Q_{2n}\) are
+\(-U/V\) and \(-V\), respectively. Hence \(a_{2n-1}=V-U/V\).
+Substitution in the three-term relation proves the odd branch.
+At \(n=2\) direct substitution uses \(U=0,V=-1\),
+\(Q_4=x^4+x^3-x^2-2x\) and \(h_2=-2,h_3=2,h_4=-4\).
+
+Writing \(r=n\bmod4\), the norm formulas and (5) give
+\[
+\begin{array}{c|cccc}
+ r&0&1&2&3\\ \hline
+ \val(V)&1&0&0&1\\
+ \val(1-V)&0&1&1&0
+\end{array}
+\qquad
+ V=\epsilon+2v,\quad
+ \epsilon=\one{r\in\{1,2\}},\quad v\in\Z_2^\times.
+\]
+
+
+\fresh{The integral power series}{series}
+Work in the ring \(\Q_2[[u]][x]/(x^2+x+1-2u)\). Every element has a
+unique expression \(f(u)+xg(u)\). An integral series is a unit if its
+constant pair is nonzero modulo 2, since \(x^2+x+1\) is irreducible
+over \(\F_2\). In particular \(x^2=2u-1-x\) in all coefficient calculations.
+
+Put \(\rho=2^{\one{r<2}}\) and \(\tau=\one{r\ge2}\). Expand
+\[
+ R_n=U+Vx+\rho u h,\qquad
+ h=a+bx+\sum_{j\ge1}(a_j+b_jx)u^j .
+\]
+We will show that \(h\) has integral coefficients, \(a\) is odd and
+\(b\equiv\tau\pmod2\). No integrality assumption on \(U\) is needed.
+Write
+\[
+ H=(u-x)h\bigl(2u(u-x),x^2\bigr).
+\]
+The substitution is valid since \(W(x^2)/2=2u(u-x)\) is divisible by
+\(u\). Then \(X=V+\rho H\). The symbol \(H\) without an index here
+denotes only this substituted series.
+
+Use \(Y=v+H\) in rows 0 and 1, \(Y=2v+H\) in rows 2 and 3. The
+even and odd output series \(\mathcal E,\mathcal O\) are
+\[
+\renewcommand{\arraystretch}{1.38}
+\begin{array}{c|cc}
+ r&\mathcal E&\mathcal O\\ \hline
+ 0 &(1-2v)Y/(1-2Y)&x-v/Y\\
+ 1 &2v+v/Y&H/(1+2Y)\\
+ 2 &v+v/Y&x-(1+2v)/(1+Y)\\
+ 3 &(1-2v)Y/(1-Y)&-v/Y
+\end{array}
+\]
+By (6), \(R_{2n}=2^{\one{r\ {\rm even}}}\mathcal E\), and \(R_{2n-1}-U/V\)
+is \(\mathcal O\) in even rows, \(x-1+2\mathcal O\) in row 1 and
+\(x+2\mathcal O\) in row 3. The child's \(h\) is obtained by dropping
+the constant pair of the output and dividing the remainder by \(u\).
+Its \(v\) follows from the coefficient of \(x\) at \(u=0\) in \(R\).
+
+For \(n=2\) one has \(R_2=(-u-x)/(1-3u+u^2)\), giving
+\(v=-1,\ a=-1,\ b=-3\). Inductively \(H\bmod2\) is \(x+u\)
+if \(r<2\), and \(1+x+ux\) otherwise. All denominators above are units.
+The outputs modulo \((2,u^2)\) are
+\[
+\begin{array}{c|cc}
+r&\mathcal E&\mathcal O\\ \hline
+0,2 &1+x+u&\one{r=2}+(1+x)u\\
+1,3 &x+(1+x)u&x+u
+\end{array}
+\]
+as required for the child type. The parity of \(v\) follows from (5).
+
+
+\fresh{A scalar that detects singularity}{scalar}
+Let \(\eta(T)\) be the coefficient of \(x\) minus the constant coefficient
+in \(T\) at \(u=0\). Write \(e=\eta(\mathcal E)\), \(c=\eta(\mathcal O)\).
+Define \(S=R_n(0)+V-U\), using the original rational function at \(x=0\),
+a different evaluation from the residue at \(u=0\). Put
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{c|cccc}
+r&0&1&2&3\\\hline
+z_n &1/S&S/(1-S)&(S-1)/2&S/2
+\end{array}
+\]
+on the projective line. In particular \(z_2=0\). Let \(z=z_n\). The scalar
+maps obtained from (6) and \pg{series} are given below. The auxiliary
+letter \(t\) is local to its row.
+\[
+\renewcommand{\arraystretch}{1.72}
+\begin{array}{c|cc}
+r &z_{2n}&z_{2n-1}\\ \hline
+0 &\dfrac{z-1}{1-2v+2e(z-1)}&c/2-vz\\[3pt]
+1 &-vz+(e-1)/2&\dfrac{tz-1-2v}{(1-t)z+1+2v}\\[3pt]
+2 &\dfrac{z}{v+2(v+e)z}&\dfrac{c-1-2v}{2}+\dfrac{(1+2v)z}{1+2z}\\[4pt]
+3 &\dfrac{(1-2v)z}{1-2z}+\dfrac{e-1}{2}&\dfrac{tz-v}{(1-t)z+v}
+\end{array}
+\]
+Here \(t=1+2c-2v\) in row 1, \(t=1+2c\) in row 3. For example,
+\(X(0)=S\) gives the even child's value of \(S\) as
+\((1-V)S/(1-S)+2^{\one{r\ {\rm even}}}e\).
+The odd child's value is \(c-V/S\) in even rows, \(2+2c-V/S\)
+in row 1 and \(1+2c-V/S\) in row 3. Substitution gives the table.
+
+Every halving is integral by the low-degree table on \pg{series}.
+After combining fractions, each map has a matrix
+\(\left(\begin{smallmatrix}A&B\\ C&D\end{smallmatrix}\right)\)
+with odd diagonal, even \(C\) and odd determinant. The determinant pairs
+in row order are \((1-2v,-v),(-v,1+2v),(v,1+2v),(1-2v,v)\).
+Consequently every map is a bijective isometry of \(\Z_2\) by subtraction
+of fractions, and all \(z_n\) are integral.
+
+\lead{Readout.} The polynomial identities on \pg{split} give
+\(z_n=q_n/(Vq_{2n-1})\) for \(r=0\), and
+\(1+z_n=q_n/q_{2n}\) for \(r=1\).
+The two child \(q\)'s in the denominators are units by (5).
+These identities still hold when \(q_n=0\). Therefore
+\[
+ E(n)=
+ \begin{cases}
+ 1+\val(z_n)&r=0,\\
+ 1+\val(1+z_n)&r=1,\\
+ 0&r=2,3 .
+ \end{cases}\tag{7}
+\]
+
+
+\fresh{Which finite calculations suffice?}{precision}
+Starting at \(n=2\), read label \(0\) for \(n\mapsto2n\) and \(1\)
+for \(n\mapsto2n-1\). These maps append the complementary digit to
+\(n-1\) in binary. For the proof of uniform distribution we keep the type
+\(r\), the even coordinate \(Z=2z\) and a base independent of \(z\),
+\[
+ G=(v,a,\ell,c_1,d_1,c_2,d_2,\ldots),\qquad
+ \ell=(b+\tau a)/2,\qquad (c_j,d_j)=2^{j-1}(a_j,b_j).
+\]
+The scaling makes the base finite at every fixed precision. In these
+coordinates the substituted series on \pg{series} is
+\[
+ (u-x)\left(a+(2\ell-\tau a)x^2+
+ 2\sum_{j\ge1}(c_j+d_jx^2)\bigl(u(u-x)\bigr)^j\right).
+ \tag{8}
+\]
+Modulo \(2^m\), all actual input pairs beyond \(j=m\) vanish. To obtain
+the next base, keep the series through \(u^{m+1}\) and use the table on
+\pg{series}. Only the constant and linear terms can require an extra bit
+before a final halving, and these use only \(v,a,\ell,c_1,d_1\).
+
+\lead{Precision lemma.}
+At a fixed type, take two inputs lifting the same \emph{reachable}
+base residue modulo 4 from Check A on \pg{finite}. Take \(Z\) even.
+If their difference is \(2^m\xi\) for \(m\ge2\), the outputs agree
+modulo \(2^m\). Their difference divided by \(2^m\), reduced modulo two,
+is the linear map in Check B. No claim about other residues is needed.
+
+\lead{Why the finite test proves the lemma.}
+Before a possible final halving, every coefficient at bounded degree is
+an integral rational expression in finitely many coordinates with unit
+denominator. Inversion starts by dividing by the norm of the constant
+pair and then proceeds in ascending degree. For the scalar use the expression
+\[
+ Z'=\frac{AZ+2B}{(C/2)Z+D}.
+\]
+The formulas on \pg{scalar} make \(C/2\) and \(2B\) integral expressions
+and the denominator is odd. For an integral rational expression \(f\)
+of this kind, expanding at \(2^m\xi\) gives a linear term \(2^m df(\xi)\)
+and an error divisible by \(2^{2m}\), by multiplication and inversion of
+units. Even after one halving the error is divisible by \(2^{m+1}\).
+
+Thus one-coordinate increments by 4 checked modulo 8 prove integrality
+of the divided derivative and determine it modulo two. The undivided
+derivative modulo four depends only on the input modulo four. For
+\(Z'\) no final halving occurs, so only the parity of \(Z\) is needed.
+
+
+\fresh{Two finite checks for the transfer}{finite}
+\lead{A. Reachability and parity.}
+Start at type 2 with the expansion of \(R_2\) and \(z=0\).
+Propagate the base modulo 4 and \(z\) modulo two. There are 81 states.
+The initial state enters a closed set of 80 after one step. From each
+of these 80 states every one of the 80 can be reached in exactly nine steps.
+Assign each state of the closed set weight 1 if \(r\ge2\) and \(d_1\) is
+odd, and 2 otherwise. Counting both edges, the total incoming weight at
+each state is twice its weight. Each pair \((r,z\bmod2)\) has weight 16
+out of 128.
+
+\lead{B. The linear maps on differences.}
+In the precision lemma use coordinates
+\((v,a,\ell,c_1,d_1,Z)\) in that order. Encode a binary column by
+the sum of \(2^i\) over its nonzero coordinates numbered from zero.
+The maps for the even and odd child at types \(0,1,2,3\) are respectively
+\((A,B),(B,A),(C,D),(D,C)\), with columns
+\[
+\begin{array}{c|rrrrrr}
+  & v & a & \ell & c_1 & d_1 & Z\\ \hline
+ A&0&3&4&4&4&32\\
+ B&58&58&5&4&4&32\\
+ C&27&31&4&4&0&32\\
+ D&0&47&5&4&0&32
+\end{array}
+\]
+Inputs \(c_j,d_j\) with \(j\ge2\) enter (8) with a factor 2 in degrees
+at least two. They do not affect the halved coordinates \(v',\ell'\)
+or the scalar. Output pairs of index at least two have an extra factor 2.
+Thus all omitted columns and rows vanish. The check increments one
+coordinate at a time at each of the 81 reachable base residues, including
+the initial one. Compute edges first on representatives. The precision
+lemma at those representatives then proves inductively that every actual
+transition has the computed residue.
+
+\lead{Mixing.}
+The ninth power of the fair-label transition matrix on the closed
+class has every entry at least \(2^{-9}\). Every two rows have common
+mass at least \(80/512\). Splitting off this common uniform part contracts
+total variation by at most \(27/32\) in nine steps. Thus after \(u\)
+random labels, uniformly in the starting state, the two pairs
+\((r,z\bmod 2)=(0,0),(1,1)\) together have probability
+\(1/4+O(\theta^u)\) for some \(\theta<1\). The first, possibly transient
+step changes only the implicit constant.
+
+\reason{Checks A and B carry over from the earlier edition. The new finite calculations begin with the steering graph on \pg{words}.}
+
+\fresh{Five quantities to track}{design}
+Fix a positive binary prefix of \(n-1\) and let its final \(L\) bits be
+independent fair bits. The labels in the transfer are their complements.
+We will prove, uniformly for all types \(r_0\), even \(t\) and \(h\ge1\),
+\[
+ \Pr(r=r_0,\ Z\equiv t\bmod 2^h)=2^{-h-1}+O(L^{-1}).           \tag{9}
+\]
+The factor \(2^{-h-1}\) is one quarter times the uniform mass of one
+even residue. By (7), two tests suffice for (2). Use \(t=0\) at type 0
+and \(t=-2\) at type 1.
+
+\lead{State and derivatives.}
+From now on write \(X=(G,Z)\), carrying the type separately.
+For a label or word let \(X'=(F(G),f(G,Z))\) denote its output. If \(V\)
+is a base tangent, propagate it and two scalar tangents \(W,J\) by
+\[
+ V'=DF\,V,\qquad W'=D_G f\,V+D_Z f\,W,\qquad J'=D_Z f\,J .
+\]
+Start with \(W=0,\ J=1\). Here \(V\) denotes a vector, distinct from
+the coefficient in the transfer. The five quantities we track are
+\[
+                \ell(G),\quad Z,\quad \ell(V),\quad W,\quad J .
+\]
+Here \(\ell\) also denotes projection onto the third base coordinate.
+The last three quantities describe how small changes in the first two
+affect the final answer.
+
+\lead{Neutral directions.}
+In the mask notation on \pg{finite} use
+\[
+   \mathcal D_0=\mathcal D_1=\{31,7\},\qquad
+   \mathcal D_2=\mathcal D_3=\{5\}.
+\]
+A base tangent is neutral when its reduction modulo two is in
+\(\mathcal D_r\). Higher coordinates reduce to zero. Each mask has
+\(\ell=1\). Check B takes a neutral tangent and an even \(W\) to a neutral
+tangent and an even \(W'\), and \(J\) stays odd.
+
+Let \(d\) have mask 31 with its first five coordinates one and all others
+zero. For \(P=100\) from type 0 the columns of Check B compose
+to \((0,0,31,31,31,32)\). In particular \(00P\), starting at any type,
+maps all base tangents modulo two into the span of \(d\), since \(00\)
+first reaches type 0. We call \(00P\) a reset.
+
+\fresh{Five explicit pairs of binary words}{words}
+\lead{Reaching a common state.}
+Use the graph of \((r,G\bmod8,Z\bmod8)\) reachable from order two.
+There are 1,002 vertices. Every vertex can reach
+\[
+       S=\big(0,(7,1,4,5,5,0,6,4,0),0\big)
+\]
+in exactly 13 steps. The coordinate list ends at \(d_3\).
+Starting with \(\{S\}\), taking exact one-step preimages 13 times
+gives successive set sizes
+\[
+      2,4,10,20,34,63,124,220,397,652,881,995,1002 .
+\]
+Fix the lexicographically first such word at each start. These are the
+steering bits. Append \(P\), then one of two words of the form
+\[
+                  F_w=P^3\,w\,00\,P^4 .
+\]
+Use the following five kinds of switch. The last column counts all
+digits including steering and the extra \(P\).
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccc}
+\toprule
+\tabhead Kind &\tabhead First \(w\)&\tabhead Second \(w\)&\tabhead Length\\
+\midrule
+\(\mathsf B\)&\texttt{0000100}&\texttt{0010000}&46\\
+\(\mathsf Z\)&\texttt{0000101}&\texttt{0001000}&46\\
+\(\mathsf R\)&\texttt{0010001}&\texttt{0011100}&46\\
+\(\mathsf A\)&\texttt{100100}&\texttt{111010}&45\\
+\(\mathsf J\)&\texttt{00001}&\texttt{01011}&44\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Computed differences.}
+Lift \(S\) by taking the displayed integers with missing coordinates
+zero. Let \(T=P(S)\) from this lift. Write \(\Delta\) for the difference
+of the first and second maps \(F_w\), and \(e\) for the scalar unit.
+In a full state write \(d=(d,0)\) by context. At both \(T\) and \(T+8d\)
+the following checks hold.
+\[
+\begin{array}{c|ccc}
+ &\Delta(G,Z)\bmod32&D\Delta[d]\bmod16&D_Z\Delta Z\bmod8\\ \hline
+ \mathsf B &(16d,0)&(0,0)&0\\
+ \mathsf Z &(0,16)&(8d,8)&4\\
+ \mathsf R &(0,0)&(8d,4)&0\\
+ \mathsf A &(0,0)&(8d,0)&0\\
+ \mathsf J &(0,0)&(8d,4)&4
+\end{array}                                                       \tag{10}
+\]
+Every column of \(D\Delta G\) vanishes modulo 8 and every column of
+\(D\Delta Z\) vanishes modulo 4. We next justify using these finite
+computations on all the required inputs.
+
+\fresh{Taylor bounds and the numerical tests}{taylor}
+All derivatives below are taken on a residue class where the current
+type and sequence of digits are fixed. The formulas on \pg{precision}
+show that the linear terms are integral. In the Taylor series of one
+digit about such an input, coefficients of degree \(j\ge2\) have
+valuation at least \(-1\) for a base output and at least zero for the
+scalar. This uses the possible single halving in the base.
+
+\lead{Composition.}
+For a fixed word, coefficients of degree \(j\ge1\) have valuation at
+least \(1-j\). Indeed, substituting terms of positive degrees
+\(j_1,\ldots,j_l\) in a term of degree \(l\) gives the lower bound
+\[
+              1-l+\sum_{i=1}^l(1-j_i)=1-\sum_i j_i .
+\]
+Quadratic coefficients involving \(Z\) remain integral. In the chain
+rule, an inner quadratic involving \(Z\) has integral coefficient, and
+an outer quadratic involving the inner scalar has integral coefficient.
+The base does not depend on the scalar. All series used on displacements
+divisible by four converge by these bounds.
+
+\lead{Reproducing (10).}
+The program \fn{five.py} uses series arithmetic in \(u\) with pairs
+\(A+Bx\) and \(x^2=2u-1-x\). It inverts via the conjugate
+\(A-B-Bx\) and the inverse of the scalar norm by coefficient recursion.
+It builds the graph by closure and iterates predecessor sets. At
+precision \(2^m\) it retains terms through \(u^{m+1}\), using an extra
+bit before halving. This suffices by \pg{precision}.
+
+For a direction \(\xi\), compute
+\[
+        \frac{\Delta(X+2^s\xi)-\Delta(X)}{2^s}\pmod {16},
+         \qquad (s,m)=(5,9),\ (7,11).
+\]
+Every term of degree \(j\ge2\) in this quotient has valuation at
+least \((s-1)(j-1)\ge4\). Thus the reported directional derivative
+is exact at the stated precision.
+
+Input pairs of index \(j\ge2\) enter (8) with a factor 2 starting
+at degree \(j\), so they influence only output pairs of index
+\(i\ge j-1\) with factor at least \(2^i\). Thus omitted columns
+vanish even modulo 16. Output pairs with index \(i\ge5\) have
+factor \(2^{i-1}\) in the derivative. The same bounds justify
+finite truncations at higher precisions by increasing the retained
+order. Increments used only for differentiation need not lie on the
+original orbit.
+
+\fresh{Passing from two inputs to all lifts}{lifts}
+Write the two words as \(H_1\circ P,H_2\circ P\), with \(H_i\)
+starting with \(P^2\). The state entering the displayed \(F_w\)
+after the common extra \(P\) has the form
+\[
+        X=T+8\lambda d+8\mu e+16\eta .
+\]
+This follows by applying Check B to an arbitrary lift of \(S\).
+The differential of \(P\) has image modulo two in
+\(\langle d,e\rangle\).
+
+\lead{An integral Hessian difference.}
+For a fixed word the Hessian has valuation at least \(-1\).
+On two equal directions it is integral, because both diagonal and
+cross terms have a factor two when evaluated this way. It is also
+integral whenever one direction is purely scalar, by \pg{taylor}.
+
+We claim that \(D^2\Delta\) is integral on \emph{all} directions.
+In the second derivative chain rule it equals
+\[
+       (D^2H_1-D^2H_2)[DP,DP]+(DH_1-DH_2)D^2P .
+\]
+The first term is integral since both input directions reduce into
+\(\langle d,e\rangle\). In the second, \(DH_1\equiv DH_2\bmod2\)
+as full state derivatives. Their initial \(P^2\) projects to that
+same span. Both maps preserve the scalar unit and carry the neutral
+direction with even scalar part to \(d\) with even scalar part, using
+the final \(P^4\). Thus the second term is also integral.
+
+\lead{A directional extra bit.}
+If \(8\mid h\), the degree bounds on \pg{taylor} imply
+\[
+\begin{split}
+ D\Delta(T+h)&\equiv D\Delta(T)+D^2\Delta(T)[h,\cdot]\pmod {16},\\
+ D^2\Delta(T+h)&\equiv D^2\Delta(T)\pmod 2 .
+\end{split}
+\]
+Indeed terms of degree \(j\ge3\) contribute at least \(2j-2\)
+and \(2j-5\) bits respectively. The comparison at \(T+8d\) now gives
+\[
+                        D^2\Delta(T)[d,d]\equiv0\pmod2.           \tag{11}
+\]
+In particular \(D\Delta G[d]\bmod16\) persists at every required
+lift since the base ignores \(Z\). All derivative columns persist
+modulo 8 by Hessian integrality. The constant differences persist
+modulo 32 by the common Jacobian modulo 4 and the Taylor bound.
+For the scalar entry of the middle column of (10) we need only
+its reduction modulo 8 at other lifts.
+
+\fresh{How the switches propagate}{masks}
+At common boundaries choose one sequence of orientations as reference.
+Scale the differences of the five vector or scalar variables as
+\[
+   g=\delta G/16,\quad z_*=\delta Z/16,\quad
+   v_*=\delta V/8,\quad w_*=\delta W/4,\quad j_*=\delta J/4 .
+\]
+Write \(b_*=\ell(g),\ a_*=\ell(v_*)\). All five differences are
+integral in these scales. We give the derivative details on the next
+page. Switching a single word with all others fixed gives the
+following reductions modulo two.
+\[
+\begin{array}{c|ccccc}
+ & b_* & z_* & a_* & w_* & j_*\\ \hline
+ \mathsf B&1&0&0&0&0\\
+ \mathsf Z&0&1&1&0&1\\
+ \mathsf R&0&0&1&1&0\\
+ \mathsf A&0&0&1&0&0\\
+ \mathsf J&0&0&1&1&1
+\end{array}                                                       \tag{12}
+\]
+
+\lead{At the slot.}
+Take any neutral initial \(V\), with \(W=0,J=1\). Immediately before
+a switch word \(F_w\), the extra \(P\) gives \(V\equiv d\bmod2\).
+Also \(W\) is even and \(J\) odd. Substituting in the tangent rule
+on \pg{design} gives (12) from (10). In detail,
+\(D\Delta G[V]\) agrees modulo 16 with \(D\Delta G[d]\) since
+the base columns vanish modulo 8. The scalar derivative on \((V,W)\)
+agrees modulo 8 with its value on \((d,0)\). The change of \(J\)
+is \(J D_Z\Delta Z\). The nonzero base and base tangent changes
+in their scaled coordinates both reduce to \(d\).
+
+\lead{Through a fixed suffix.}
+If \(g\) was nonzero modulo two, it and the reference tangent follow
+the very same neutral masks by Check B. Its effect on \(z_*\)
+is even. In \(v_*\), the extra linear term from varying the base
+is \(2D^2F[g,V]\). It is even since \(g\equiv0\) or \(g\equiv V\bmod2\)
+and the Hessian is integral on equal directions. Thus \(v_*\bmod2\)
+either stays zero or follows the neutral masks. Terms from state
+variations in \(w_*,j_*\) are even, as is the coupling from \(v_*\)
+to \(w_*\) by the factor \(8/4\). The scalar derivative is odd.
+All nonlinear terms are even by the bounds below. This proves (12)
+through every common suffix.
+
+\fresh{Mixed coefficients in five coordinates}{mixed}
+Give each switch an independent Boolean variable. At every common
+boundary the multilinear coefficients of the scaled differences on
+any support of size \(j\ge2\) are divisible by \(2^j\).
+We prove this by induction, treating a fixed digit or a whole switch
+word as a single step. Initially all differences vanish.
+
+\lead{Taylor estimates in the scaled variables.}
+All linear coefficients for a fixed digit are integral. The only
+borderline term is \(2D^2F[g,V]\), integral by the general Hessian
+bound. For degree \(l\ge2\), every coefficient has valuation at least
+\(2l-1\). Indeed for base and scalar outputs the bounds are
+\(4l-5\) and \(4l-4\). In \(v_*\) the bound is \(4l-4\)
+with only state factors, or \(4(l-1)-1\) with a tangent factor.
+For \(w_*,j_*\) these bounds are \(4l-2\) and \(4(l-1)\) since the
+single-digit scalar coefficients are integral. No term has two
+tangent factors. The estimate composes because in a term of degree
+\(l\) the sum of \((s-1)\) over the composing factors of arities
+\(s\) is \(l-1\), with at least one nonlinear factor.
+
+\lead{Linear terms in a switch difference.}
+For positive degrees expand both alternatives about the same input.
+Their scaled linear coefficients agree modulo four except possibly
+the map from \(g\) to \(v_*\). This follows from (10), with the
+integral full Hessian difference on \pg{lifts} for the state terms
+in \(w_*,j_*\). The exceptional map has difference
+\[
+                          2 D^2\Delta G[g,V].
+\]
+It gains one bit on arbitrary directions. It gains two bits on a
+previous singleton by (11), since at this input \(V\equiv d\)
+and the scaled singleton of \(G\) is \(0\) or \(d\bmod2\).
+
+\lead{Substitution of supports.}
+A Taylor term of degree \(l\ge2\) using old supports of total size
+\(J_0\) has valuation at least
+\[
+                   2l-1+(J_0-l)=J_0+l-1 .
+\]
+This covers the union of the supports even after adjoining the
+new switch bit. Linear terms preserve the old bounds, and their
+differences gain enough for that additional bit by the preceding
+paragraph. Constant differences create only singletons. Repeated
+variables reduce to one copy. This proves the claim and the
+integrality used on \pg{masks}.
+
+\fresh{A joint bound for the switching experiment}{joint}
+Use \(M\) labels in five successive regions of nearly equal lengths.
+In each region take disjoint slots of its prescribed kind. A success
+consists of the fixed steering word for that slot's starting residue,
+the extra \(P\) and either indicated \(F_w\). Record the unordered pair
+on success and the actual word otherwise. Record every unused label
+and the entire fixed suffix of \(M\) more labels. Call this a block.
+
+The chance of success in a slot of length \(l\) is \(2^{1-l}\)
+given every earlier choice. The count in its region has the binomial
+law. Except with probability \(O(e^{-cM})\), each group has at least
+\(cM\) switches for some fixed \(c>0\). Every orientation preserves
+the type and the state modulo 16 at its output. By nonexpansion this
+preserves later steering choices. Therefore for a fixed record the
+orientations have the product law of independent fair bits. This
+argument works across any number of blocks.
+
+\lead{Five disjoint sets of variables.} By (12) the combinations
+\[
+          b_*,\quad z_*,\quad a_*+w_*+z_*,\quad
+          w_*+j_*+z_*,\quad j_*+z_*
+\]
+have odd singleton coefficients exactly on the groups
+\(\mathsf B,\mathsf Z,\mathsf A,\mathsf R,\mathsf J\), respectively.
+By \pg{mixed} all the mixed coefficients satisfy (3). In the proof
+on \pg{fiber}, an even singleton contributes nothing to the top form.
+So for each function the leading forms are the elementary symmetric
+functions in its own group. For a joint fiber the graded quotient is
+bounded by the quotient by all five ideals. This last quotient is the
+tensor product of the individual quotients since their variable sets
+are disjoint. Thus the five bounds (4) multiply for different moduli.
+
+For \(m\) fair bits, the mass in (4) divided by \(2^m\) is at most
+\(1/q+O(m^{-1/2})\). Group each term except the central one with
+the \(q-1\) adjacent terms towards the center, each at least as large.
+The central term is \(O(m^{-1/2})\) by Stirling's formula.
+
+\lead{Consequence.} Write \(\eta_i=2^{-i}+M^{-1/2}\). For
+\(i,j\ge b,\ q=2^b\le\sqrt M\), every joint specification of
+\[
+     \ell(G)\bmod2^i,\quad Z\bmod2^j,\quad
+     (\ell(V),W,J)\bmod q
+\]
+has probability \(O(\eta_i\eta_j/q^3)\) on a good record, including
+the fixed suffix. The five combinations need only \(i-4,j-4,b-4,b-4,b-4\)
+bits, clipped at zero. This means the specification determines those
+bits, which suffice for the upper bound.
+
+\fresh{Permutations on two coordinates}{permutations}
+Fix the records of a sequence of blocks, each with at least \(H\)
+disjoint resets \(00P\) in its common suffix. We work at all precisions
+from 4 through \(H\). The relevant boundaries are the cuts before the
+first block and after each block. All real inputs at a given cut have
+the same type and residue modulo 16 for this record.
+
+\lead{Adding an initial slice.}
+For this argument allow all starting states
+\[
+           (G_0+16d_0 s,\ Z_0+16t),\qquad s,t\in\Z_2 ,
+\]
+where \(d_0\) lifts a neutral mask with \(\ell(d_0)=1\) and vanishing
+coordinates beyond the first five. The original input occurs at
+\(s=t=0\). The auxiliary inputs retain the tail divisibilities and
+shadow the original trajectory modulo 16 for any fixed labels.
+Thus they obey the same precision lemma, steering and switching
+estimates. They need not correspond to actual orders.
+
+At each cut take the union of these images under all earlier
+orientations. Project to \((\ell(G),Z)\bmod2^j\), \(4\le j\le H\).
+The image is the full product of the two fixed cosets modulo 16.
+In fact for any one fixed history, a first difference of the initial
+base in a bit below \(j\) stays neutral at that bit and retains its
+nonzero \(\ell\)-component. If the bases agree modulo \(2^j\),
+a scalar difference at this precision survives by scalar isometry
+and base nonexpansion. The fixed history therefore gives an injection
+of two cosets into two cosets of the same size, hence a bijection.
+
+\lead{The base is determined at the cut.}
+Even across histories, equal final \(\ell\) modulo \(2^j\) forces
+equal full bases at that precision. At the initial cut this follows
+from the slice. At a later cut the inputs to the common suffix agree
+modulo 16. Given agreement modulo \(2^l\), \(4\le l<j\), the next
+reset sends the difference divided by \(2^l\), reduced modulo two,
+to zero or a neutral direction. The latter would persist with an odd
+\(\ell\)-component up to the cut. Thus each reset gains one bit until
+precision \(j\) is reached.
+
+Consequently each block orientation acts on the projected pairs by
+a well-defined permutation between the two cut spaces. Surjectivity
+follows by fixing any one earlier history. Reduction to lower precision
+commutes with each permutation and therefore with its inverse.
+
+\fresh{Affine maps inside a residue class}{affine}
+Fix a level \(9\le k\le H\) and put
+\[
+      a=\lceil(k+1)/2\rceil,\quad b=k-a,\quad q=2^b .
+\]
+The letters \(a,b\) here and below denote precisions. At each cut
+partition projected pairs by their residues modulo \(2^a\).
+We call each such class a cell. For every cell \(C\) choose a
+representative \((G_C,Z_C)\) using a fixed preceding history, for
+instance the first orientation everywhere. These choices depend
+only on the record and never on the random orientations.
+
+\lead{A common tangent.}
+Each point of the cell has the form
+\[
+       (G,Z)\equiv(G_C,Z_C)+2^a(u_C x_1,x_2)\pmod{2^k},
+       \qquad x\in(\Z/q\Z)^2,                                  \tag{13}
+\]
+where \(\ell(u_C)=1\) and \(u_C\) is neutral. All \(q^2\) points occur.
+Indeed the chosen history alone realizes all projected pairs.
+By \pg{permutations} their full bases are unique modulo \(2^k\).
+Preimages in the initial slice within one cell agree modulo \(2^a\)
+by bijectivity at that level. Let \(F\) be the chosen history's
+base map, differentiated at the preimage of the representative. Take
+\[
+                  u_C=DF[d_0]/\ell(DF[d_0]).
+\]
+The denominator is odd by neutral persistence. The Taylor remainder
+on a \(2^a\)-increment vanishes modulo \(2^k\) since \(2a-1\ge k\).
+Taking the \(\ell\)-coordinate of its linear term proves (13).
+This includes the identity history at the initial cut.
+
+\lead{One block.}
+Each orientation takes a source cell \(C\) into a single destination
+\(D\). On the high coordinates the map is
+\[
+        (x_1,x_2)\longmapsto(B+A x_1,\ E+W x_1+J x_2)\pmod q.     \tag{14}
+\]
+The translations are the representative's output relative to the
+destination representative. Apply the derivative at the source
+representative with initial \(V=u_C,\ W=0,\ J=1\). Then \(A=\ell(V')\),
+and \(W,J\) in (14) are the final scalar tangents. Both \(A,J\)
+are odd. This again uses \(2a-1\ge k\). The scalar translation \(E\)
+is unrelated to the valuation \(E(n)\).
+
+\fresh{The cost of a new frequency}{frequency}
+Apply the operator averaging pullbacks by (14) on a good block record.
+Within a cell use counting measure and the orthonormal characters
+\[
+               q^{-1}\exp(2\pi i(t x_1+u x_2)/q).
+\]
+The pullback of \((t,u)\) has frequency \((tA+uW,uJ)\).
+Functions depending only on level \(k-1\) have both frequencies
+even. Their orthogonal complement splits into invariant orthogonal
+subspaces indexed by the additive order \(q'\) of \(u\bmod q\).
+
+\lead{Counting linear parts for two specified frequencies.}
+When \(u\) is odd, \(q'=q\). Then \(J\) is forced and each \(A\)
+forces \(W\). Otherwise \(t\) is odd and remains odd after pullback.
+Write \(u=(q/q')u'\) where \(u'\) is odd for \(q'>1\).
+Now \(J\bmod q'\) is forced and every \(W\bmod q'\) forces \(A\bmod q\).
+For \(u=0\) set \(q'=1\), with both scalar parameters trivial.
+There are at most \(q'\) choices in every case.
+
+Fix \(C,D\). Let \(w\) be the weights of maps specified by
+\(A,B\bmod q\) and \(W,J,E\bmod q'\), before conditioning on
+the destination. Write \(\lambda_{CD}=\sum w\), and
+\(j=a+\log_2 q'\). The destination and translations specify the
+representative's output at precisions \(k,j\). On \pg{joint} sum
+over the \((q/q')^2\) completions of \(W,J\). For \(q\le\sqrt M\),
+\[
+                    \max w\ll\eta_k\eta_j/(q(q')^2).
+\]
+
+For the operator from destination functions to source functions,
+each matrix coefficient is a sum over the admissible linear parts
+of Fourier sums in \(B,E\). Cauchy--Schwarz over those parts and
+unnormalized Parseval for the two translations give
+\[
+        \|T_{CD}\|_{\rm HS}^2
+        \le q'\cdot qq'\sum w^2\ll\lambda_{CD}\eta_k\eta_j .
+\]
+Indeed for a fixed output frequency each linear part determines
+one input frequency. Summing the squared translation sums then uses
+a subset of the characters \((t,u')\) of the translation group of order
+\(qq'\). The squared Hilbert--Schmidt norm is the sum of the squared
+matrix entries in these orthonormal bases.
+
+\fresh{Smoothing from either end}{norms}
+For each frequency subspace sum the squared block norms on
+\pg{frequency} over cells. There are at most \(2^{2a}\) sources and
+\(\sum_D\lambda_{CD}=1\). Since \(j\ge a\), the squared operator norm
+is bounded by the squared Hilbert--Schmidt norm, hence by
+\[
+    \epsilon_k^2=C\,2^{2a}\eta_k\eta_a
+     \ll 2^{-k/2}+(2^k/M)^{1/2}+2^k/M.                         \tag{15}
+\]
+Here \(2a-k\) is one or two. The subspaces are orthogonal and
+invariant, so we take the maximum over \(q'\), with no factor
+for the number of orders. The bound holds under adjunction.
+We may switch to uniform probability measures since the two cut
+spaces have equal sizes.
+
+\lead{A sequence of increasing precisions.}
+Use one block for each \(k=9,\ldots,H\), in this order, with
+\[
+                  M_k=\left\lceil2^{(H+k)/2}+\sqrt L\right\rceil.
+\]
+Assume the labels fit and all records are good. We have \(q\le\sqrt{M_k}\).
+The three terms of (15) are bounded by constants times
+\(2^{-k/2},\,2^{(k-H)/4},\,2^{(k-H)/2}\). Thus
+\(\sum_{k=9}^H\epsilon_k^2\) is bounded by an absolute constant.
+
+Starting at any point, take densities relative to the uniform
+measures. Before the block of level \(k\), the squared norm of
+the level \(k\) density is at most four times the squared norm of
+its level \(k-1\) projection. Indeed each coarse point has four
+children with nonnegative masses. The sum of their squares cannot
+exceed the square of their sum. Hence the squared norm of the new
+orthogonal component is at most three times the coarse squared norm.
+
+Each block averages compatible permutations. It preserves the
+orthogonal splitting and cannot increase the coarse norm. On the
+new component use (15), by adjunction for forward densities.
+Thus the final squared norm at level \(H\) is bounded by
+\[
+        4^{8-4}\prod_{k=9}^H(1+3\epsilon_k^2)=O(1).
+\]
+The first factor is the size at level 8. The same calculation applies
+to inverse permutations when blocks in decreasing order are read
+backwards from a specified final point.
+
+\fresh{The scalar at fixed precision}{fixed}
+First prove (9) with exponentially small error for each fixed \(h\).
+For \(h=1,2\) use Check A on \pg{finite}. It gives limiting mass
+\(1/8\) for each type and each parity of \(z=Z/2\), with exponential
+convergence uniform over all initial reachable states.
+
+\lead{Two additional bits.}
+For \(j=2,3\) use the same 13 steering labels to \(S\)
+as on \pg{words}. Then take either of the following words,
+using \(Q=01100\).
+\[
+  P^{j+5\cdot2^{j-2}}Q^j,\qquad
+  P^j Q^{j+3\cdot2^{j-2}} .
+\]
+These are equal-length replacements from the earlier transfer
+argument. The words after steering have lengths 31 and 54 for the
+respective \(j\). Starting at the displayed lift of \(S\), each pair
+returns to type zero, with equal bases modulo 16. The two scalar
+values modulo 16 are \(12,8\) for \(j=2\) and \(0,8\) for \(j=3\).
+The differential of \(Q\) at type 0 is the same modulo two as
+that of \(P\), by Check B. This common map is idempotent. Hence
+the pair differences persist modulo 16 at every lift of \(S\).
+
+The two scalar outputs differ by \(2^j\bmod 2^{j+1}\). This property
+survives any common suffix by scalar isometry and nonexpansion in
+the base. Use disjoint slots of the appropriate length. The chance
+that none succeeds is exponentially small in \(L\). Flip the first
+successful slot and keep all following raw labels fixed. This
+involution reverses bit \(j\), preserving lower bits and the terminal
+type, even if later steering choices would change. Applying this for
+\(j=2\) and then \(j=3\) proves (9) through precision four.
+
+\lead{All fixed higher precisions.}
+Use one block with \(M=\lfloor L/2\rfloor\), placing a possible spare
+label first. On a good record fix all orientations except
+\(\mathsf Z\). By (12) and \pg{mixed} the variable part of \(Z/16\)
+satisfies (3). For fixed \(h>4\), (4) bounds each mass modulo
+\(d=2^{h-4}\) by \(1/d+O_d(e^{-c_d L})\). Indeed the binomial mass in
+one residue is an average of powers of \((1+\zeta)/2\) over \(d\)-th
+roots of unity, with phase factors of modulus one. Only \(\zeta=1\)
+survives in the limit. Summing the other \(d-1\) upper bounds gives
+the lower bound. The type and \(Z\bmod16\) are fixed by the record.
+Average using the precision-four estimate.
+
+\fresh{The estimate at growing precision}{blocks}
+Use three successive regions of labels. Fix sufficiently large
+constants \(h_0,C_0,C_1\), in this order, and set
+\[
+             h_0<h\le K=\lfloor\log_2(L/C_1)\rfloor .
+\]
+Use the following blocks, each of length \(2M\).
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{lll}
+\toprule
+\tabhead Region & \tabhead Levels & \tabhead Size parameter \(M\)\\
+\midrule
+Forward & \(9,10,\ldots,h\) & \(\lceil2^{(h+k)/2}+\sqrt L\rceil\) at level \(k\)\\
+Middle & \(h\) repeated & \(\lceil C_0(2^h+\sqrt L)\rceil\)\\
+Backward & \(h,\ldots,10,9\) & As for the forward region\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two outer regions together cost at most
+\[
+       \frac{4\cdot2^h}{1-2^{-1/2}}+O(\sqrt L\log L).
+\]
+This leaves at least half the labels for large \(L\). Fit as many
+whole middle blocks as possible, at least a constant times
+\(\min(L/2^h,\sqrt L)\). Fix unused labels at the start. Each block
+needs \(h\) disjoint resets and enough switches as on \pg{joint}.
+A fixed five-label slot in a reset suffix succeeds with probability
+\(1/32\). Binomial tails and a union bound give total failure
+probability \(O(e^{-c\sqrt L})\). Fix a good record.
+
+By (15) each middle operator has norm at most \(1/2\) on the new
+level-\(h\) component, taking \(h_0,C_0\) large enough. The two outer
+regions give bounded density norms by \pg{norms}. Define
+\[
+               p_j=\Pr(r=r_0,\ Z\equiv t\bmod2^j).
+\]
+Conditionally the test for \(p_h-p_{h-1}/2\) vanishes at another type.
+At the prescribed type it is half the difference of the two
+indicators for scalar residues \(t,t+2^{h-1}\) modulo \(2^h\).
+It has mean zero over every four children at level \(h-1\).
+
+After the backward region this test has norm \(O(2^{-h})\). Indeed
+it involves at most \(2^{h-3}\) point indicators. Each smoothed
+indicator has norm \(O(4^{4-h})\) since its associated density is
+\(4^{h-4}\) times the indicator before smoothing. The test stays in
+the new component by compatibility with projection.
+
+\fresh{A uniform tail bound}{finish}
+Conditional independence of the orientations permits composing the
+averaging operators. Pair the forward density with the backward test
+through all the middle blocks. Cauchy--Schwarz, the bound on the
+new component and restoration of the exceptional records give
+\[
+ \left|p_h-\tfrac12 p_{h-1}\right|
+   \ll 2^{-h}\exp\big(-c\min(L/2^h,\sqrt L)\big)
+                +\exp(-c\sqrt L).
+\]
+The constants are independent of the prefix, the target type and the
+even residue. For every \(h_0<h\le K\) expand this recurrence from
+the fixed precision \(h_0\). A term from level \(j\) enters with weight
+\(2^{j-h}\). The terms with \(L/2^j\ge\sqrt L\) have exponentially
+small total in \(\sqrt L\), after decreasing \(c\) if necessary.
+The remaining exponential factors sum over successively doubled
+arguments beginning at \(L/2^h\ge C_1\). Thus for some \(c'>0\),
+\[
+  \left|p_h-2^{-h-1}\right|
+     \ll e^{-c'\sqrt L}+2^{-h}e^{-c' L/2^h}\ll L^{-1}.
+\]
+For \(h>K\), bound the event by the one at precision \(K\).
+Since \(2^{-K}=O(1/L)\), this proves (9) uniformly in all \(h\).
+
+\lead{From blocks to an arbitrary cutoff.}
+For \(N\) sufficiently large take
+\[
+          L=\lfloor\log_2 N\rfloor-\lceil2\log_2\log_2 N\rceil .
+\]
+Partition the range \(0\le n-1<N\) into aligned blocks of size
+\(2^L\). The first block and a possible incomplete final block
+together contain \(O(N/(\log N)^2)\) terms. Each remaining block has
+a fixed positive prefix and \(L\) free bits. By (7), the tail
+\(E(n)\ge h\) is the disjoint union of the two events in (9) with
+\((r_0,t)=(0,0),(1,-2)\). Their main terms sum to \(2^{-h}\).
+As \(L\sim\log_2N\), averaging gives (2). Order one is nonsingular,
+so (1) follows as well.
+
+\lead{What remains.}
+The error estimate controls the proportion of orders. Its constants
+reflect, among other things, the small probability of seeing all five
+switches. It gives no practical finite cutoff for Conjecture 5.1.
+A proof for an individual exceptional order would need further input.
+
+\fresh{A strict improvement of the exponent}{gain}
+We now improve the logarithmic exponent from 1 to \(257/256\).
+This last step uses the preceding estimate on sets at coarser
+precision. Its main extra input is a probability bound for the
+triangular affine maps within each cell.
+
+\lead{Finite lemma.}
+Let \(q=2^b\) be sufficiently large. Write \(\mathcal G\) for the group
+of maps \(g(x)=L_g x+b_g\) of \((\Z/q\Z)^2\) with \(L_g\) invertible
+and lower triangular. Suppose a probability law \(\mu\) on this group
+satisfies
+\[
+\begin{split}
+ \max_L \Pr_\mu(L_g=L)&\le q^{-3+\alpha},\\
+ \max_{x,y}\Pr_\mu(L_gx+2^v b_g=y)&\le q^{-\sigma}
+       \quad(0\le v\le rb,\ v\text{ integral}).
+\end{split}\tag{16}
+\]
+Here \(r\) denotes an exponent, unrelated to the type. Take
+\[
+  \alpha=0.02,\quad \beta=0.0004,\quad r=0.145,\quad \sigma=1.4.
+\]
+On the functions with only odd second frequencies, the averaged
+pullback satisfies
+\[
+                         \|T_\mu\|\le q^{-\beta/4}.                  \tag{17}
+\]
+The proof uses \(7\alpha+6\beta=0.1424<r\) and
+\(68(\alpha+\beta)=1.3872<\sigma\). Each scaled map in (16) defines
+a group action since scaling translations commutes with linear parts.
+
+\lead{Frequent quotients.}
+Set \(p_0=q^{-3+\alpha},\ d_0=q^{-(\alpha+\beta)},\ B_0=p_0/d_0\).
+Use convolution in group product order, and put
+\(\widetilde\mu(g)=\mu(g^{-1})\), \(\nu=\mu*\widetilde\mu\).
+Then \(T_\nu=T_\mu^*T_\mu\). The calculation on \pg{frequency}
+for \(q'=q\) gives
+\[
+                 \|T_\nu\|_{\rm HS}^2\le q^3\sum_g\nu(g)^2 .
+\]
+If (17) fails, \(\sum\nu^2>p_0d_0\). Every atom of \(\mu\) or \(\nu\)
+has mass at most \(p_0\), by (16). Thus
+\(S=\{g:\nu(g)\ge p_0d_0/2\}\) has \(\nu\)-mass at least \(d_0/2\)
+and size at most \(2/(p_0d_0)\). Indeed terms off \(S\) contribute
+at most \(p_0d_0/2\) to the sum of squares.
+
+\fresh{Extracting a set with few quotients}{short}
+Join two group elements \(x,y\) if \(xy^{-1}\in S\). For \(y\)
+chosen with law \(\mu\), let \(X_y\) be its neighbors and
+\(u_y=\mu(X_y)\). Call \(x,x'\) a bad pair if their common neighbors
+have mass less than \(d_0^2/512\). We have
+\[
+            \mathbb E u_y^2\ge(\mathbb E u_y)^2\ge d_0^2/4 .
+\]
+The part from \(u_y<d_0/4\) is at most \(d_0^2/16\). But the
+expected product mass of bad pairs in \(X_y^2\) is at most
+\(d_0^2/512\), by summing first over the pairs. Thus some
+\(X=X_y\) has mass at least \(d_0/4\) and conditional bad-pair
+probability at most \(1/16\).
+
+Remove from \(X\) the points with more than \(1/4\) conditional
+mass of bad partners in \(X\). The remaining set \(A\) has at least
+\(3/4\) of the mass of \(X\). Let \(D\) be the set of quotients
+of good pairs. Each such quotient has at least \(d_0^2/(512p_0)\)
+representations as \((xy^{-1})(x'y^{-1})^{-1}\) with both factors
+before inversion in \(S\). Distinct common neighbors give distinct
+first factors. Consequently
+\[
+       |D|\ll |S|^2 p_0/d_0^2\ll B_0^{-1}d_0^{-5},
+       \qquad |A|\le |S|\ll B_0^{-1}d_0^{-2}.
+\]
+Any \(x,x'\in A\) have common good partners \(z\in X\) of mass
+at least \(\mu(X)/2\). Therefore \(xx'^{-1}\) has
+\(\gg d_0/p_0\) representations as
+\((xz^{-1})(x'z^{-1})^{-1}\) from \(D D^{-1}\). This proves
+\[
+                  |AA^{-1}|\ll B_0|D|^2\ll B_0^{-1}d_0^{-10}.       \tag{18}
+\]
+
+\lead{A second product.}
+Normalize the restriction of \(\mu\) to \(A\) to a probability \(p\).
+At least \(8/9\) of \(p\times p\) consists of good pairs since the
+bad mass is at most \((1/16)/(3/4)^2\). Set \(\rho=\widetilde p*p\).
+Cycling a product in its coefficient at the identity gives
+\[
+            \sum\rho^2=\sum(p*\widetilde p)^2
+                         \gg |D|^{-1}\gg B_0 d_0^5 .
+\]
+The inequality follows by Cauchy--Schwarz on \(D\). The equality
+also follows by expanding both sums of squares.
+
+\fresh{Many maps with a scalar linear part}{translation}
+Choose a sufficiently small fixed \(c_0>0\) and put
+\[
+ U=\{g:\rho(g)\ge c_0 B_0 d_0^5\},\qquad
+ R=B_0^{-1}d_0^5=q^{3-7\alpha-6\beta}.
+\]
+The set \(U\) is symmetric. Under \(p\) and under \(\rho\), a linear
+part has mass \(O(B_0)\), and each scaled action event in (16)
+has mass \(O(q^{-\sigma}/d_0)\). For \(p\) this is restriction
+and normalization. For \(\rho\) fix the left multiplier, which
+permutes the possible outputs in each action.
+
+The contribution to \(\sum\rho^2\) from outside \(U\) is at most
+\(c_0 B_0d_0^5\). Thus \(\rho(U)\gg d_0^5\), giving \(\gg R\)
+different linear parts in \(U\). Each \(h\in U\) has \(\gg R\)
+representations \(a^{-1}b\) from \(A\), since each term in its mass
+is \(O(B_0^2)\). Fix one expression \(a_0h_1h_2h_3h_4\) per element
+of \(AU^4\). From representations \(h_i=a_i^{-1}b_i\), form
+\[
+         (a_0a_1^{-1},b_1a_2^{-1},b_2a_3^{-1},b_3a_4^{-1},b_4).
+\]
+The string determines the product, hence the fixed expression, then
+successively the \(a_i,b_i\). By (18),
+\[
+        |AU^4|\ll |A|\,|AA^{-1}|^4/R^4
+                    \ll B_0^{-1}d_0^{-62}.                       \tag{19}
+\]
+
+Normalize the top left matrix entry to one. At most \(q^2\) classes
+remain, so one contains \(\gg R/q^2\) linear parts from \(U\). A
+residue modulo \(2^{\lfloor rb\rfloor+1}\) accounts for at most
+\(q^{1-r}\) scalars. As \(1-7\alpha-6\beta>1-r\), taking a quotient
+gives \(\gamma(x)=cx+t\) in \(U^2\) with \(1-c=2^v u\), \(v\le rb\)
+and \(u\) odd.
+
+For \(g\in U\), the conjugate \(g\gamma g^{-1}\in U^4\) has linear
+part \(cI\) and translation \(u(L_g(u^{-1}t)+2^v b_g)\).
+The scaled action bound for \(\rho\) gives \(\gg d_0^6 q^\sigma\)
+distinct translations. Left multiply by a lift of each of the
+\(\gg B_0^{-1}\) linear parts in \(A\). This contradicts (19)
+because \(\sigma>68(\alpha+\beta)\), proving (17).
+
+\fresh{Averages over longer words}{long}
+Put \(l=\log_2 L\) and consider
+\[
+       m=\lfloor l-2\log_2 l\rfloor,\quad
+       H=\lfloor l\rfloor-16,\quad
+       K_*=\lfloor (257/256)l\rfloor.
+\]
+In the rest of the proof \(L\) is sufficiently large that \(m<H\).
+Use 202 regions of independent labels, one at each end and 200
+between them. In each region place the two sequences of blocks
+on \pg{norms} up to level \(H\), increasing then decreasing.
+In each middle region append a block with \(M=\lfloor L/2500\rfloor\).
+The budget suffices since
+\[
+       202\cdot\frac{4\cdot 2^H}{1-2^{-1/2}}
+          +400\lfloor L/2500\rfloor+O(\sqrt L\log L)<L.
+\]
+Fix spare initial labels. Require each block's reset suffix to
+contain \(K_*\) disjoint resets for the common charts. All bad records
+still have total probability \(O(e^{-c\sqrt L})\). Fix a good record.
+
+\lead{Coarser transition bound.}
+From any point to any other at level \(H\) the probability through
+one region is \(O(4^{-H})\). Indeed, on the uniform space of size
+\(4^{H-4}\) at the region's midpoint the two densities obtained from
+its ends have bounded norms by \pg{norms}. Their inner product divided
+by \(4^{H-4}\) is the transition probability. The extra final block
+preserves the bound as an average of permutations. At precision \(j\)
+the corresponding bound is \(O(4^{-\min(j,H)})\), by projection or
+containment. For projection, take any fixed lift of the starting
+point and sum over lifts of the destination.
+
+\lead{One middle region.}
+Take \(m<k\le K_*\) with \(a,b,q\) as on \pg{affine}.
+The whole region acts in each cell by (14), by composition or
+the same Taylor argument. Let \(\lambda_{CD}\) be its probability
+of sending \(C\) to \(D\). Call the pair heavy when
+\[
+                  \lambda_{CD}\ge 2^{-2a}q^{-0.0002}.
+\]
+The weight matrix has row and column sums one since each orientation
+permutes cells. The light weights in any row or column sum to at most
+\(q^{-0.0002}\). For a heavy pair use the conditional law of its maps
+on the high coordinates as \(\mu\) in (16).
+
+\fresh{Why both probability bounds hold}{heavy}
+\lead{Linear parts.}
+Condition first on all orientations in the region except those of its
+extra block. Put \(q_0\) equal to the largest power of two at most
+\(\min(q,\sqrt M)\). The earlier linear part of (14) is invertible.
+Hence specifying the final linear part determines that of the last block
+modulo \(q_0\). Also the destination fixes both output coordinates
+modulo \(2^a\). Apply \pg{joint} to that block, average, and only then
+divide by \(\lambda_{CD}\). The conditional probability is at most
+\[
+        C 2^{2a}q^{0.0002}(2^{-a}+M^{-1/2})^2 q_0^{-3}.
+\]
+Here \(2^k\le L^{1+\delta}\) with \(\delta=1/256\), while
+\(q\gg\sqrt L/\log L\). The factors
+\(2^{2a}(2^{-a}+M^{-1/2})^2\) and \((q/q_0)^3\) are \(O(L^\delta)\)
+and \(O(L^{3\delta/2})\). Since \(5\delta+0.0002<0.02\), the
+resulting bound is at most \(q^{-3+\alpha}\) for large \(L\).
+
+\lead{Scaled actions.}
+Fix \(0\le v\le 0.145b\) and \(x\in(\Z/q\Z)^2\). Perturb the source
+representative's projected coordinates by \(2^{a-v}x\), using integer
+lifts of \(x\). Since \(a-v\ge4\), this is a point of the full source
+space. It may be outside \(C\). Use the same deterministic history
+that defined the representative. Its preimage agrees with the earlier
+preimage modulo \(2^{a-v}\). The argument of (13) thus gives the
+base change \(2^{a-v}u_C x_1\) modulo \(2^{k-2v}\), because
+\(2(a-v)-1\ge k-2v\).
+
+Expand again through the whole region at the original representative.
+For each orientation sending \(C\) to \(D\), the perturbed output
+relative to the representative of \(D\) is
+\[
+            2^{a-v}(L_gx+2^v b_g)\pmod {2^{k-2v}}.
+\]
+The perturbed input was fixed before averaging. Prescribing the
+scaled action therefore forces a given projected output at level
+\(k-2v\). The unconditional transition bound on \pg{long}, divided
+by the heavy weight, is at most
+\[
+ C\,2^{2a}q^{0.0002}4^{-\min(H,k-2v)}
+     = C\,q^{-2+0.0002}4^{\max(k-H,2v)}\le q^{-1.4}
+\]
+for large \(L\), since \(4^{k-H}=O(L^{2\delta})\) and
+\(2^{4v}\le q^{0.58}\). This proves the second part of (16).
+
+\fresh{The exponent 257/256}{strong}
+At level \(k\), functions changing sign under addition of \(2^{k-1}\)
+in the scalar coordinate have exactly the odd second frequencies.
+These functions form an invariant space for both directions of (14).
+For a heavy pair the conditional operator has norm at most
+\(q^{-0.0001}\) by (17). For a light pair use one. The norm of
+the whole middle region on this space is consequently at most
+\[
+                  q^{-0.0001}+q^{-0.0002}.
+\]
+Indeed, bound the output norm on each cell by the sum of the input
+cell norms times their weighted operator bounds. The resulting
+nonnegative matrix has row and column sums at most the displayed
+number, so Cauchy--Schwarz gives the same Euclidean norm bound.
+
+Write \(s=\min(k,H)\). By the coarse estimate on \pg{long}, the first
+region takes a point to a distribution of maximum mass \(O(4^{-s})\).
+Its density in uniform measure at level \(k\) has norm \(O(2^{k-s})\),
+by bounding the sum of squared masses by the maximum mass.
+The last region takes the test for \(p_k-\tfrac12p_{k-1}\) backwards
+to a function of norm \(O(2^{-s})\). In fact the probability of each
+of the two indicated scalar residues is bounded pointwise by
+\(O(2^{-s})\), by summing the level-\(s\) bound over the base.
+The test changes sign under the half-period scalar shift.
+
+Multiply the 200 independent middle bounds between these two norms.
+Restoring the exceptional probability and averaging over records gives
+\[
+ \left|p_k-\tfrac12p_{k-1}\right|
+    \ll 2^{k-2s}q^{-0.02}+e^{-c\sqrt L}
+    \ll L^{-1.005},\qquad m<k\le K_* .
+\]
+Here \(2^{k-2s}\ll L^{-1+1/256}\) and \(q\gg\sqrt L/\log L\).
+At level \(m\) the error on \pg{finish} decreases faster than any
+fixed inverse power of \(L\), since \(L/2^m\ge(\log_2 L)^2\).
+The recurrence now has a geometric sum of errors. For \(k>K_*\)
+bound by the event at \(K_*\). Thus (9) holds with error
+\(O(L^{-257/256})\), uniformly in the precision.
+
+\lead{Conclusion.}
+The same aligned blocks on \pg{finish} give (2) with error
+\(O((\log N)^{-257/256})\), since the two discarded portions
+are smaller. Taking an arbitrarily high threshold gives
+\(\#\{1\le n\le N:D_n=0\}=O(N/(\log N)^{257/256})\).
+
+\fresh{Reproduction and credits}{refs}
+Run both commands from the extracted supplement with standard
+Python 3.13, leaving assertions enabled.
+\begin{quote}\ttfamily\small
+python -I -B code/word\_checks.py\\
+python -I -B code/five.py
+\end{quote}
+The first script uses \fn{dynamics.py} for Checks A and B.
+It also repeats a loop comparison from the earlier paper that is
+unnecessary here. The second implements the binary recurrence
+separately, using conjugation to invert a series.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{.24\linewidth}p{.69\linewidth}@{}}
+\toprule
+\tabhead Calculation & \tabhead Expected evidence\\
+\midrule
+\pg{finite} & The weighted closed class, its ninth power and the
+derivative columns at all reachable residues.\\[3pt]
+\pg{words} & All 1,002 steering states, the 13 predecessor counts
+and the two complete comparisons in (10).\\[3pt]
+\pg{masks} & The five singleton masks at both precisions, including
+zero scalar tangent change modulo eight for \(\mathsf A\).\\[3pt]
+\pg{fixed} & The two short scalar replacements and the equal
+derivatives of \(P,Q\) modulo two.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Sources.}
+Guo-Niu Han, \href{https://arxiv.org/abs/2612.26228v3}{\emph{Nonvanishing of the Hankel determinants of Stern's diatomic sequence}},
+v3, Theorem 1.1 and Section 5.1, supplies (5). The shifted input is
+cited there from his \href{https://arxiv.org/abs/1406.1593}{\emph{Hankel continued fraction and its applications}},
+Proposition 1.4. The \href{\reglink}{registered statement} credits
+\texttt{@cenyejinxi}. The transfer on \pg{denoms}--\pageref*{finite}
+adapts our \href{\parenturl}{earlier paper}, including the public parity
+ideas of Harry-Jing and IvanTrendafilov.
+
+The basis on \pg{subset} is due to T.~Bier, \emph{Remarks on recent
+formulas of Wilson and Frankl}, European J.\ Combin.\ 14 (1993), 1--8.
+See also R.~Plaza and Q.~Xiang,
+\href{https://doi.org/10.1007/s10801-017-0791-1}{\emph{Resilience of ranks of higher inclusion matrices}},
+Definition 7 and Theorem 8. Their rank condition is \(t_i\ge2i\)
+in our notation.
+
+\reason{Mathematics and code by OpenAI Codex using GPT-6.3 Astra. This paper adapts the Boolean lemma and transfer from our \href{\counturl}{counting supplement} and adds the five switches, derivative estimates, affine averaging and the quantitative argument for the stronger exponent. No external peer review, Lean verification of this supplement or official acceptance is claimed.}
+\end{document}

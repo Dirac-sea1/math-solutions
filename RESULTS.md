@@ -10,6 +10,7 @@ For [Guo-Niu Han's Conjecture 5.1](https://arxiv.org/abs/2612.26228v3), write $D
 
 - The [paper](Han51/Han51.pdf) proves nonvanishing except at four for every $m2^k$ and $m2^k+1$ with $m$ positive, odd and at most 4,095, for all $k\ge0$. A separate valuation law bounds the number of zeros through $N$ by $O(N/\log\log N)$. This permits isolated additional zeros.
 - The [counting supplement](Han51/Counting/Counting.pdf) improves the upper bound for the number of zeros to $(\sqrt{7/(3\pi)}+o(1))N/\sqrt{\log_2 N}$. It also bounds the tail of the excess valuation uniformly in the threshold. The proof uses the exact [word-pair check](Han51/Counting/code/mixed_words.py) at 502 starting states. [Reproduction](Han51/Counting/VERIFICATION.md) · [Sources](Han51/Counting/SOURCES.md) · [ZIP](Han51/Counting.zip). The universal nonvanishing question remains open.
+- The [smoothing supplement](Han51/Smoothing/Smoothing.pdf) bounds the number of zeros by $O(N/(\log N)^{257/256})$. For the excess valuation $E(n)=\nu_2(D_n)-(n-2)$, the fraction through $N$ with $E(n)\ge h$ is $2^{-h}+O((\log N)^{-257/256})$, uniformly in the positive integer $h$. The proof uses [five pairs of words](Han51/Smoothing/code/five.py) and averaging over triangular affine maps. These estimates still allow further isolated zeros. [Reproduction](Han51/Smoothing/VERIFICATION.md) · [Sources](Han51/Smoothing/SOURCES.md) · [ZIP](Han51/Smoothing.zip).
 - The [Lean proof](Han51/lean/Han51Rays.lean) establishes the propagation argument and checks the 16 odd starts through 31. The remaining 2,032 starts and the valuation law use the written argument and exact computations. See the [build guide](Han51/lean/README.md), [verification record](Han51/VERIFICATION.md) and [ZIP](Han51.zip).
 - The [source history](Han51/SOURCES.md) distinguishes earlier AFTD work on OP-3910, related shifts and the statement by @cenyejinxi. The [first edition](https://github.com/Dirac-sea1/math-solutions/tree/0218820a52dd26b9d4f21419e07c111271b1eff5/Han51) predates the formal addendum.
 
@@ -121,7 +122,7 @@ Earlier work by vidvudsc gives [exact results through order 19](https://github.c
 
 ## Left to Solve submissions
 
-These are dated public records checked on 26 December 2026 UTC. Each link leads to the current discussion. A merged reduction can leave the original question open. Personal editions also contain work outside the scope of those submissions.
+These are dated public records checked on 27 December 2026 UTC. Each link leads to the current discussion. A merged reduction can leave the original question open. Personal editions also contain work outside the scope of those submissions.
 
 | Question | Record | Verified scope at the check |
 |---|---|---|
