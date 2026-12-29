@@ -1,0 +1,28 @@
+{
+  "files": {
+    "check.py": {
+      "bytes": 4878,
+      "sha256": "cf6969e2761c9082e61116930e8fd494da272fc5965d2a95d3afaa952c4abeb0"
+    },
+    "examples.json": {
+      "bytes": 17269,
+      "sha256": "ff74990a36bbbcc0bee5437186845440ba0b30f177bf0d6b0ed16eb3397ea594"
+    },
+    "README.md": {
+      "bytes": 1271,
+      "sha256": "0ab5093b6883321982f4860a1dd28e2b88f87f072a600a05a4b9568784ea0f72"
+    },
+    "SOURCES.md": {
+      "bytes": 2113,
+      "sha256": "b038a67d946b820bcd570de502405ec38df9dc581260ba23df8cf96bbecc4963"
+    },
+    "THEOREM.md": {
+      "bytes": 17550,
+      "sha256": "546ac77b318a6d1998abba976fd1e0cd124a15b6a1e2a3d605b595ab8041b2da"
+    },
+    "VERIFICATION.md": {
+      "bytes": 2238,
+      "sha256": "b845b8f953cc1d91e7b0e39075b964cdeb7a4e5eb0eeddb807b548c2b99da64e"
+    }
+  }
+}

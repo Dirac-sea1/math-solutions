@@ -1,0 +1,36 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 4364,
+      "sha256": "08a3c5b0f27b32ed0d8b4c2538faefb86d997a50ae8a1b089e713339053e185b"
+    },
+    "SOURCES.md": {
+      "bytes": 3890,
+      "sha256": "87d4fa538c340cbd58318b676f133f639d2dec9bb1343f16c2642b0ec38a7fab"
+    },
+    "VERIFICATION.md": {
+      "bytes": 2949,
+      "sha256": "1a79720f4bab90a79a37aad1b2726011187375cedf81dd2b45ce214089fc64f1"
+    },
+    "proof/Annihilators.md": {
+      "bytes": 19205,
+      "sha256": "272914e2c0eb282ac235ae9208a072db4cefd454baa81eecc15676e4974b1db2"
+    },
+    "proof/Apache-2.0.md": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "proof/Periods.lean": {
+      "bytes": 25857,
+      "sha256": "5f272c871c044aecfa44b944f5bc35d48dd368c66e9269b0e3e2debcbe58c305"
+    },
+    "proof/Refinement.lean": {
+      "bytes": 6137,
+      "sha256": "68b2d11cd5e8e6d32d6fe7502922127a4e5cafe28c5ebd5b53bb6a1e13e1f689"
+    },
+    "verification/verify.py": {
+      "bytes": 8030,
+      "sha256": "49e3d645ee10eb4219b1ed9efbb11c9c186c83c7a751032ce01880b37672ff52"
+    }
+  }
+}

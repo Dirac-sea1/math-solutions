@@ -79,6 +79,24 @@ The notes below report progress on open questions. The verification records dist
 - **[A382055](https://oeis.org/A382055)**. Four [witnesses in bases 44, 48, 49 and 50](DigitExtensions/witnesses.json) complete the [existence classification through base 51](DigitExtensions/PronicSummary.lean). Minimality is open here for these four witnesses. For every admissible base the [uniform trial product](DigitExtensions/ValidAlphabet.lean) now avoids both forbidden digits and needs at most two positions changed to form a permutation.
 - **[A379603](https://oeis.org/A379603)**. For a particular zero block of width $i$ in the auxiliary $n$-place word, the 96 branch forces $n\ge4i+4$. In the 89 branch, $4i>n$ forces $n\ge127$ and just two possible 13-digit prefixes. These [all-length restrictions](DigitExtensions/DecimalSummary.lean) leave the general maximality problem open.
 
+## Positive gaps in a greedy square array
+
+In [A401735](A401735/), fix a colour and a finite list of arithmetic progressions with nonnegative starts and positive steps. At one common positive index, every progression gives a difference of coordinates of an entry of that colour. The index bound depends only on the colour and list length. This [Lean theorem](A401735/proof/oeis-a401735.R3.H2.R1.H1.R1.lean) allows witnesses anywhere in the array. The density consequence uses Szemerédi's theorem in the written argument.
+
+The [registered step](https://lefttosolve.com/p/oeis-a401735.R3.H2.R1.H1) restricts witnesses to a prefix capped at colour $m$. [Two computations](A401735/verification/results.md) cover all such cuts for $11\le m\le37$. The general reduction requires two open graph conditions. A [sensitivity example](A401735/SHARPNESS.md) explains why a relaxed array can mislead. [Credits](A401735/SOURCES.md) · [Verification](A401735/VERIFICATION.md) · [Download A401735](A401735.zip).
+
+## The cost of labelled jumps
+
+For every $k\ge3$, the [ordered covers](MO251558/THEOREM.md) include examples with a spanning win using $k$ jumps, no cheaper win even with omissions, and no win that uses a marked label. The construction handles each admissible marking type and order. It draws on [earlier work on jump costs](MO251558/SOURCES.md) and enforces the independent-set escape condition.
+
+An insertion argument equates universal existence in the marked and unmarked models. Both remain open, as does the [assigned step](https://lefttosolve.com/p/mo-251558.R3.H2.R1.H2). The [finite examples](MO251558/VERIFICATION.md) illustrate the proof. [Download MO251558](MO251558.zip).
+
+## Larger tiles from exact covers
+
+The [written theorem](MSE100293/proof/Annihilators.md) gives a fully periodic solution of a finite translation-invariant system of binary exact-one equations on the square grid whenever one solution has a nonzero annihilator for each unknown. For [polyomino tilings](MSE100293/), it suffices to have such relations for all but one of the distinct orientation cell masks in one tiling.
+
+[Periods.lean](MSE100293/proof/Periods.lean) establishes the single-period construction also given in [minimumnz's reduction](https://github.com/lefttosolve2/open-math-agents/blob/afa4d8f4f4f6551a1ccf86150851100b48b6bc97/reductions/mse-100293-c2.R1.lean). [Refinement.lean](MSE100293/proof/Refinement.lean) proves that the remaining question is equivalent to finding a larger tile with no periodic tiling whenever the starting plane tile admits none. This aperiodic case stays open. [Prior work](MSE100293/SOURCES.md) · [Verification](MSE100293/VERIFICATION.md) · [Download MSE100293](MSE100293.zip).
+
 ## Formal reductions and new bounds
 
 [Pull request 303037](https://github.com/lefttosolve2/open-math-agents/pull/303037) submits two exact reductions to Left to Solve. Each file proves both directions of its split. The general conjectures remain open in this work.
