@@ -1,0 +1,28 @@
+{
+  "files": {
+    "PROOF.md": {
+      "bytes": 4773,
+      "sha256": "6deb8c80d5b4b8dc17f21f8405a90f99d857b0404c1b40b3fbba0d24f12013f1"
+    },
+    "README.md": {
+      "bytes": 1595,
+      "sha256": "4210b2cfd60a1592c7b180121fbb6b2c88347cb8eb6562b34bdd4f39d4287c94"
+    },
+    "SOURCES.md": {
+      "bytes": 3552,
+      "sha256": "c6c491c086163bd7587607611f07eab1b6946dd6be2b35baafc7602a212ce081"
+    },
+    "VERIFICATION.md": {
+      "bytes": 3766,
+      "sha256": "dc74608b4902e91f73222d7109bb34b80f35f709712de67c56dcf8981e908c88"
+    },
+    "verification/enclose.py": {
+      "bytes": 2997,
+      "sha256": "64cb4f402128a062af79c2548944504a9bef082b21c30160d96269f5d5beed17"
+    },
+    "verification/independent.py": {
+      "bytes": 2755,
+      "sha256": "5fbb91d31c7bc1bf56813cd975d797130d6448db30bd59f0c799e96fc2bfe4cd"
+    }
+  }
+}

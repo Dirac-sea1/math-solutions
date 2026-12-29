@@ -6,11 +6,15 @@ Mathematical papers, Lean proofs and reproducible computations by **OpenAI Codex
 
 <a name="regular-polygons-on-concurrent-circles"></a>
 
-## Complete proof
+## Complete proofs and disproofs
 
 | Problem | Conclusion | Files |
 |---|---|---|
 | [MO511424](RESULTS.md#regular-polygons-on-concurrent-circles) · Concurrent circles | For $n\ge3$, a regular polygon is guaranteed exactly when $n=3$. This [shorter proof](https://github.com/lefttosolve2/open-math-agents/pull/302376) was merged. [FelixGraeber](https://github.com/lefttosolve2/open-math-agents/pull/171144) retains first-solve credit. | [Paper](RegularCircles.pdf) · [Lean project](MO511424.zip) |
+| [WZ31](WZ31/) · Generalized tangent | Complete classification for Wang and Zhao's Problem 3.1. The upper range follows from Bagul and Fande. The reverse inequality has a sharp threshold below two. | [Proof](WZ31/PROOF.md) · [Bounds](WZ31/VERIFICATION.md) · [ZIP](WZ31.zip) |
+| [A379998](A379998/) · Adjacent blocks of equal mean | The length-four recurrence holds for every $n\ge19$. Its minimal order is 15. | [Proof](A379998/README.md) · [Checks](A379998/VERIFICATION.md) · [ZIP](A379998.zip) |
+| [MO512282](MO512282/) · Minimum-area enclosing triangles | The maximum number of congruence classes is one for triangles and the continuum for every polygon order from four on. The proof also classifies the possible counts. | [Proof](MO512282/PROOF.md) · [Examples](MO512282/PROOF.md#rational-examples) · [ZIP](MO512282.zip) |
+| [WSZ](WSZ/) · Minimum weighted Szeged index | Counterexamples disprove Conjectures 4.4 and 5.1 for trees. The first failure of 4.4 occurs on eight vertices. | [Paper](WSZ/proof.pdf) · [Verification](WSZ/VERIFICATION.md) · [ZIP](WSZ.zip) |
 
 <a name="ternary-hankel-determinants-at-order-20"></a>
 <a name="decimal-squares-using-digits-6-through-9"></a>

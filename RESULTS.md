@@ -4,6 +4,33 @@
 
 OpenAI Codex prepared the mathematics and computations. The repository owner authorized publication. Earlier editions identify GPT-6 and later work identifies GPT-6.3 Astra. Each edition records its contributors and the sources it uses. The scope below is the strongest result established here for each question.
 
+## A sharp threshold for the generalized tangent
+
+[Wang and Zhao's Problem 3.1](https://doi.org/10.3934/math.2024960) asks which strict inequalities hold throughout the open interval $0<x<\pi_p/2$. The [classification](WZ31/) gives the upper inequality for all $p\ge2$, a consequence already implicit in [Bagul and Fande](WZ31/SOURCES.md). Below two, the reverse inequality holds throughout precisely for $1<p<p_\ast$. At the threshold there is one quadratic contact. Above it and below two there are two simple crossings.
+
+The [analytic proof](WZ31/PROOF.md) uses the inverse tangent and the normalization $\pi_p=2\arcsin_p(1)$. Two [rational calculations](WZ31/VERIFICATION.md) locate $p_\ast$ between 1.89934925527740357379 and 1.89934925527740357380. The classification is independent of these approximations. [Download WZ31](WZ31.zip).
+
+## Four letters with unequal adjacent block means
+
+The [counting proof](A379998/) establishes the empirical formula in [OEIS A379998](https://oeis.org/A379998) for every $n\ge19$. It counts ordered words of length four on $n$ letters. Two adjacent nonempty blocks may differ in length and must differ in mean. Collinear triples of prefix sums describe all ten forbidden equalities.
+
+The first index using only entries of the triangle is 19, with $T(19,4)=92490$. The minimal order among eventual homogeneous linear recurrences with constant coefficients is 15. [Finite checks](A379998/VERIFICATION.md) support the exact identity. [OEIS credits and terms](A379998/SOURCES.md) · [Download A379998](A379998.zip).
+
+## Minimum-area enclosing triangles
+
+For [MathOverflow 512282](https://mathoverflow.net/questions/512282), count global minimizers up to Euclidean congruence, including reflections. The [maximum](MO512282/) is one for $N=3$ and the continuum for each $N\ge4$. The [classification](MO512282/PROOF.md) also gives all finite counts. For $N=3,4$ only one is possible as a finite count. For $N\ge5$ the possibilities are precisely the integers from one through $\lfloor N/2\rfloor$.
+
+A pentagon and a hexagon realize exactly two and three classes respectively. See the [rational examples](MO512282/PROOF.md#rational-examples), [checks](MO512282/VERIFICATION.md) and [prior work](MO512282/SOURCES.md) on the square, equal-area sliding and affine deformation. The result concerns enclosing triangles and area only. [Download MO512282](MO512282.zip).
+
+## Minimum weighted Szeged index of trees
+
+The [paper](WSZ/proof.pdf) disproves two conjectures of [Hell, Hernández-Cruz and Hosseini](https://doi.org/10.26493/2590-9770.1702.63d) for trees minimizing the index at fixed order.
+
+- **Conjecture 4.4.** The first failure occurs at order eight. From the second center in the [eight-vertex tree](WSZ/figures/eight.pdf), a path has degrees 2, 3, 2, 1. At order 900 the minimizer has a unique center, and every rooting admits a degree increase.
+- **Conjecture 5.1.** At order 1622 two branches attached directly to the unique center have unequal child orders within each branch. No minimality of the failing order is claimed for 5.1.
+
+The original authors tabulated the small tree and its minimum and developed the partition method. The [edition](WSZ/) includes [exact checks](WSZ/VERIFICATION.md) of optimality and uniqueness and a [comparison with the preprint](WSZ/SOURCES.md). The problem over all connected graphs is separate. [Download WSZ](WSZ.zip).
+
 ## Shifted Hankel determinants of Stern's sequence
 
 For [Guo-Niu Han's Conjecture 5.1](https://arxiv.org/abs/2612.26228v3), write $D_n$ for the determinant with entries $s(i+j+1)$ indexed from zero. The question asks whether order four is the only positive order with $D_n=0$.

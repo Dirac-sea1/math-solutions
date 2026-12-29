@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=14pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{amsmath,newtxtext,newtxmath}
+
+\usepackage{booktabs,graphicx,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{172F46}
+\definecolor{accent}{HTML}{006A67}
+\definecolor{muted}{HTML}{4B6273}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=accent,linkcolor=accent]{hyperref}
+\hypersetup{pdftitle={Two conjectures on trees of minimum weighted Szeged index},
+ pdfauthor={OpenAI Codex},pdfsubject={Counterexamples to Conjectures 4.4 and 5.1 of Hell, Hernandez-Cruz and Hosseini}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}WEIGHTED SZEGED INDEX}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}TREES AND EXTREMAL GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}OpenAI Codex \enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{ink}\thepage\enspace / \enspace 3}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\newcommand{\heading}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{ink}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}}
+\newcommand{\wh}{\operatorname{wSz}}
+\newcommand{\yes}[1]{\textbf{\color{accent}#1}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\raggedbottom
+\begin{document}
+
+{\fontsize{23}{25}\selectfont\bfseries\color{ink}Two conjectures on trees of minimum\\weighted Szeged index\par}
+\vspace{3pt}
+\lead{Conjectures 4.4 and 5.1 of Hell, Hernández-Cruz and Hosseini [1] are false.}
+Conjecture 4.4 first fails on eight vertices. At order 900 a path from the unique center starts with degrees $6,4,5$. At order 1622 two branches directly attached to the unique center are irregular, contradicting Conjecture 5.1. The larger examples also settle the earlier formulations [2].
+
+\heading{The first failure of degree monotonicity}
+A center minimizes the maximum distance to any vertex. Conjecture 4.4 requires nonincreasing degrees along every path from any center to a leaf in a minimizing tree. Consider three paths of lengths $2,2,3$ joined at a common endpoint $x$. This tree appears in [1, Table 2].
+
+\par{\centering
+\includegraphics[width=.62\linewidth]{figures/eight.pdf}\\[-1pt]
+{\small\color{muted}Numbers give degrees. The two filled vertices $x$ and $y$ are the centers.}
+\par}
+
+Both centers have eccentricity three. The highlighted path from $y$ has degrees $2,3,2,1$.
+
+\heading{A calculation by hand}
+Fix the order $n$ and write $q(i)=i(n-i)$. Deleting an edge $uv$ gives two components, precisely the vertices closer to $u$ and those closer to $v$. If one has order $i$, the edge contributes $(d_u+d_v)q(i)$ to $\wh$, where $d_u,d_v$ are degrees in the whole tree. Minimize over all trees of order $n$.
+
+Root at a \emph{centroid}, where each incident component has size at most $h=\lfloor n/2\rfloor$. Moving into a larger component would decrease the sum of distances, so a vertex minimizing that sum works.
+
+Charge $d_vq(i)$ to each endpoint $v$ of an edge with cut sizes $i,n-i$. Let $b(s)$ be the least sum of charges in an attached branch of size $s\le h$, including its own charge on the attaching edge. Write $b(n)$ for the minimum whole-tree index. Given child sizes $i_1,\ldots,i_k$ summing to $s-1$, the best cost is
+\begin{equation}
+ d\,q(s) + \sum_{a=1}^{k}\bigl(b(i_a)+d\,q(i_a)\bigr),
+ \qquad d=k+\mathbf{1}_{s<n}.
+\end{equation}
+Each child can be optimized separately, then the pieces joined at one vertex. This is the partition recurrence of [1, §2], with parts limited to $[1,h]$ by the centroid choice.
+
+For $3\le n\le8$ the needed branch costs, in order, are $n-1$, $7n-11$, $17n-37$, and, only at $n=8$, $157$. At size three the path rooted at one end beats the fork by two. At size four the three partition minima are $157,161,169$. At the root, (1) gives the following minima by degree. The last column lists all winning partitions.
+\par{\centering
+\small
+\vspace{3pt}\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}crrrrrrl@{}}
+\toprule
+$n$ & $d=2$ & $3$ & $4$ & $5$ & $6$ & $7$ & Child sizes\\
+\midrule
+3 & \yes{12} & & & & & & $1,1$\\
+4 & \yes{34} & 36 & & & & & $1,2$\\
+5 & \yes{72} & 74 & 80 & & & & $2,2$\\
+6 & \yes{130} & \yes{130} & 138 & 150 & & & $2,3$ or $1,2,2$\\
+7 & 212 & \yes{204} & 216 & 232 & 252 & & $2,2,2$\\
+8 & 318 & \yes{306} & 314 & 336 & 362 & 392 & $2,2,3$\\
+\bottomrule
+\end{tabular*}
+\par}\smallskip
+Through order seven the winners are paths or three arms of lengths $1,2,2$ or $2,2,2$. All satisfy 4.4, including the trivial orders one and two. At order eight the tree drawn above is the unique minimizer up to isomorphism.
+
+\newpage
+{\fontsize{20}{23}\selectfont\bfseries\color{ink}Two witnesses with a unique center\par}
+\medskip
+In the preprint [2, §2] a maximum-degree vertex serves as the root. Conjecture 7 requires nonincreasing degrees on every path from the root to a leaf. Conjecture 6 allows at most one irregular branch directly attached to the root. For both examples below, the unique center is the only vertex of maximum degree.
+
+\heading{Building the trees}
+Build $B_s$ on $s$ vertices by joining a new root to the roots of fresh copies of $B_i$ for the listed orders $i$. Height is the maximum distance from this root in edges.
+
+\par{\centering
+\vspace{4pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rlcrlc@{}}
+\toprule
+$s$ & Child orders & Height & $s$ & Child orders & Height\\
+\midrule
+1 & none & 0 & 60 & $11,16,16,16$ & 4\\
+2 & $1$ & 1 & 65 & $16,16,16,16$ & 4\\
+3 & $2$ & 2 & 66 & $16,16,16,17$ & 5\\
+5 & $2,2$ & 2 & 103 & $34,34,34$ & 5\\
+6 & $2,3$ & 3 & 108 & $34,34,39$ & 5\\
+11 & $5,5$ & 3 & 148 & $49,49,49$ & 5\\
+16 & $5,5,5$ & 3 & \yes{159} & $49,49,60$ & 5\\
+17 & $5,5,6$ & 4 & 261 & $65,65,65,65$ & 5\\
+34 & $11,11,11$ & 4 & \yes{262} & $65,65,65,66$ & 6\\
+39 & $11,11,16$ & 4 & \yes{315} & $103,103,108$ & 6\\
+49 & $16,16,16$ & 4 & & &\\
+\bottomrule
+\end{tabular*}
+\par}\smallskip
+
+Join the following six branches at a new vertex $r$. Page 3 proves optimality and uniqueness.
+\par{\centering
+\vspace{4pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rllr@{}}
+\toprule
+$n$ & Branch orders at $r$ & Greatest depths by branch & $\min\wh$\\
+\midrule
+900 & $148,148,148,148,148,159$ & $6,6,6,6,6,6$ & $28\,056\,932$\\
+1622 & $261,261,261,261,262,315$ & $6,6,6,6,7,7$ & $102\,363\,804$\\
+\bottomrule
+\end{tabular*}
+\par}\smallskip
+
+In each tree at least two branches reach maximum depth. Every vertex other than $r$ is farther than $r$ from a deepest leaf in another branch. Hence $r$ is the unique center. Only $r$ has degree six. All other degrees are smaller.
+
+\heading{Conjecture 4.4 and preprint Conjecture 7}
+At order 900, the path from $r$ through orders $159,60,11,5,2,1$ has degrees $6,4,\mathbf{5},3,3,2,1$. The degree-four vertex on this path has neighbors of degrees six and five. In any rooting at most one of those neighbors can be its parent. A root-to-leaf path through the other therefore has a rise from four to five or six.
+
+\heading{Conjecture 5.1 and preprint Conjecture 6}
+Conjecture 5.1 requires every branch to be regular, with at most one main branch excepted. Regularity requires equal child orders. Already in the tree of order 900, $B_{159}$ and its child $B_{60}$ both have unequal child orders.
+
+To test the narrower claim about branches attached directly to the root, take the tree of order 1622. Its branches $B_{262}$ and $B_{315}$ have respective child orders
+\[
+ (65,65,65,66) \qquad\text{and}\qquad (103,103,108).
+\]
+Both are irregular. This disproves Conjecture 6 of [2] as well.
+
+In [1, §2] both sides of a cut edge are branches, and §5 describes main branches as rooted at the center. Cut the two attachment edges \emph{separately}. The sides rooted at $r$ have child orders $(261,261,261,261,315)$ and $(261,261,261,261,262)$. This literal reading also gives two irregular main branches.
+
+\newpage
+{\fontsize{20}{23}\selectfont\bfseries\color{ink}Certifying the two minima\par}
+\medskip
+We give a finite integer calculation for each order on page 2. The accompanying \code{verify.py} performs it and recomputes the indices and eccentricities by graph distances. We use no conjectured structure or external degree bound.
+
+\heading{The table for small degrees}
+First use (1) with degrees at most eight, writing $b$ for the provisional minima and taking $b(1)=n-1$. For $2\le d\le8$, set $C_d(i)=b(i)+d\,q(i)$ for $1\le i\le h$. Let $F_d(j,t)$ be the minimum sum of $C_d$ over $j$ parts totalling $t$. Separate the first part to get
+\begin{align*}
+ F_d(1,t)&=C_d(t),\\
+ F_d(j,t)&=\min_{\max(1,t-(j-1)h)\le i\le\min(h,t-j+1)}
+                 \{C_d(i)+F_d(j-1,t-i)\}.
+\end{align*}
+Only feasible entries are used. For $s=2,\ldots,h$ and finally $s=n$, put $e=\mathbf{1}_{s<n}$ and compute
+\[
+ b(s)=\min_{2\le d\le8}\{d\,q(s)+F_d(d-e,s-1)\}
+\]
+over feasible degrees. The parts never exceed $s-1$, so increasing total size suffices. Permutations of a partition do not change its cost.
+
+\heading{Checking all larger degrees at once}
+A nonroot vertex has $d\le s$. For $9\le s\le h$ and for $s=n$ define
+\[
+\begin{array}{c|cc}
+ & L & R\\ \hline
+ s<n & q(s) & b(s)-q(s)\\
+ s=n & (n-h)(n-1) & b(n)+9L
+\end{array}
+\]
+The verifier checks, for every $1\le i\le\min(h,s-1)$,
+\begin{equation}
+  (s-1)\bigl(b(i)+9q(i)+L\bigr)>iR.
+\end{equation}
+The table reports the minimum of the left side minus the right side.
+\par{\centering
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$n$ & Tests of (2) & Least difference & Winning root degree\\
+\midrule
+900 & $101\,447$ & $46\,494$ & 6\\
+1622 & $329\,238$ & $84\,038$ & 6\\
+\bottomrule
+\end{tabular*}
+\par}
+
+To see why this works, assume by induction that smaller branch minima are exact. For any feasible degree $d\ge9$, let $Q=q(s)+\sum_a q(i_a)$. We have $Q\ge L$, since at the root each $q(i_a)\ge (n-h)i_a$ and the parts sum to $n-1$. The cost is at least
+\begin{align*}
+ dQ+\sum_a b(i_a)
+ &\ge 9q(s)+(d-9)L+\sum_a \bigl(b(i_a)+9q(i_a)\bigr)\\
+ &> 9q(s)+(d-9)L+R-(d-e)L = b(s).
+\end{align*}
+The strict step sums (2) over the $d-e$ children and divides by $s-1$. This proves exactness, since each small-degree minimum is attained by joining optimal children. The centroid argument covers every tree.
+
+\heading{Checking ties}
+Tracing the optimum from $s=n$ gives just one minimizing degree at each nonleaf size reached. For $j=d-e\ge2$, a possible child size $i$ must attain the minimum in $F_d(j,s-1)$ because it can be put first. For $j=1$ it must be $s-1$. The verifier enumerates the multisets of $j$ such sizes summing to $s-1$. In every reached case there is exactly one, and its cost is checked. Recursing gives precisely the trees on page 2. This proves uniqueness even after forgetting the centroid.
+
+\vfill
+{\small
+\textbf{[1]} P. Hell, C. Hernández-Cruz and S. A. Hosseini, \href{https://doi.org/10.26493/2590-9770.1702.63d}{Trees with minimum weighted Szeged index}, \emph{Art Discrete Appl. Math.} 7 (2024), \#P2.09. See Proposition 2.5, Theorem 2.6, Corollary 2.7 and pp. 11--12.\par
+\textbf{[2]} The same authors, \href{https://arxiv.org/abs/2007.10510v1}{Minimum Weighted Szeged Index Trees}, arXiv:2007.10510v1 (2020), pp. 2, 9--10.\par}
+\end{document}
